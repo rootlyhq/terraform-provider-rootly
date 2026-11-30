@@ -49,7 +49,7 @@ jobs:
 
     - name: Canvas regression tests
       run: |
-        go test ./internal/sdkutils ./provider -run '^(TestProvider$|TestWorkflowTaskSlackCanvas|TestWorkflowTaskObjects|TestCatalogExternalID)'
+        go test ./internal/sdkutils ./provider -run '^(TestProvider$|TestWorkflowTaskSlackCanvas|TestWorkflowTaskObjects|TestCatalogExternalID|TestAlertGroupIdsInEvaluationOrder)'
         node --test tools/*.test.js
 
   lint:

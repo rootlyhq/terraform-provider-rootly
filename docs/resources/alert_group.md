@@ -53,6 +53,7 @@ resource "rootly_alert_group" "example" {
 ### Read-Only
 
 - `id` (String) The ID of this resource.
+- `position` (Number) Where this alert group sits in the evaluation order, starting at 1. 0 until alert grouping rule ordering is enabled for the organization. Read-only: set the order with `rootly_alert_group_order`.
 
 <a id="nestedblock--attributes"></a>
 ### Nested Schema for `attributes`
