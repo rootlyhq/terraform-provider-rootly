@@ -84,6 +84,17 @@ func resourceAlertGroup() *schema.Resource {
 				Description: "Time window for the alert grouping",
 			},
 
+			"position": &schema.Schema{
+				Type:        schema.TypeInt,
+				Computed:    true,
+				Required:    false,
+				Optional:    false,
+				Sensitive:   false,
+				ForceNew:    false,
+				WriteOnly:   false,
+				Description: "Where this alert group sits in the evaluation order, starting at 1. 0 until alert grouping rule ordering is enabled for the organization. Read-only: set the order with `rootly_alert_group_order`.",
+			},
+
 			"group_by_alert_title": &schema.Schema{
 				Type:        schema.TypeBool,
 				Computed:    true,
@@ -430,6 +441,7 @@ func resourceAlertGroupRead(ctx context.Context, d *schema.ResourceData, meta in
 	d.Set("slug", item.Slug)
 	d.Set("condition_type", item.ConditionType)
 	d.Set("time_window", item.TimeWindow)
+	d.Set("position", item.Position)
 	d.Set("group_by_alert_title", item.GroupByAlertTitle)
 	d.Set("group_by_alert_urgency", item.GroupByAlertUrgency)
 	d.Set("owner_group_ids", item.OwnerGroupIds)
