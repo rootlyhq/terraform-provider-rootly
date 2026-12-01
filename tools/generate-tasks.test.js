@@ -109,11 +109,9 @@ test("nested JSON fields generate compilable imports without changing flat maps"
     }}});
     const nested = fs.readFileSync("provider/resource_workflow_task_nested_json.go", "utf8");
     const flat = fs.readFileSync("provider/resource_workflow_task_flat_json.go", "utf8");
-    assert.match(nested, /"encoding\/json"/);
-    assert.match(nested, /"reflect"/);
-    assert.match(nested, /json\.Unmarshal/);
-    assert.match(nested, /reflect\.DeepEqual/);
-    assert.doesNotMatch(flat, /"encoding\/json"|"reflect"|json\.Unmarshal|reflect\.DeepEqual/);
+    assert.match(nested, /internal\/diffsuppressfunc"/);
+    assert.match(nested, /DiffSuppressFunc: diffsuppressfunc\.LiquidJSON,/);
+    assert.doesNotMatch(flat, /diffsuppressfunc/);
     for (const task of ["nested_json", "flat_json"]) {
       fs.unlinkSync(`provider/resource_workflow_task_${task}_test.go`);
     }
@@ -123,6 +121,7 @@ import (
   "github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
 func validateUniqueWorkflowTaskPosition(context.Context, *schema.ResourceDiff, interface{}) error { return nil }
+func readWorkflowTaskWithPositionWarning(read schema.ReadContextFunc) schema.ReadContextFunc { return read }
 `);
     const compiled = spawnSync("go", ["test", `./${path.basename(directory)}/provider`], {cwd: previous, encoding: "utf8"});
     assert.ifError(compiled.error);
