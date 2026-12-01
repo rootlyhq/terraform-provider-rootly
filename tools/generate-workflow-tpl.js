@@ -156,7 +156,7 @@ function setResourceFields({ resourceSchema, nameCamel }) {
 function omitUnsetDeprecatedTriggerParams(taskParamsSchema) {
   const keys = Object.keys(taskParamsSchema.properties).filter((key) => taskParamsSchema.properties[key].deprecated);
   if (keys.length === 0) return "";
-  return `\n\t\tsdkutils.OmitUnsetBlockParams(d, "trigger_params", s.TriggerParams, ${keys.map((key) => `"${key}"`).join(", ")})`;
+  return `\n\t\tsdkutils.OmitUnsetTriggerParams(d, s.TriggerParams, ${keys.map((key) => `"${key}"`).join(", ")})`;
 }
 
 function createResourceFields(resourceSchema, deprecatedFields, taskParamsSchema) {

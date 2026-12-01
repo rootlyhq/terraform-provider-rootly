@@ -11,6 +11,11 @@ func OmitUnsetTaskParams(data *schema.ResourceData, params map[string]interface{
 	OmitUnsetBlockParams(data, "task_params", params, keys...)
 }
 
+// OmitUnsetTriggerParams drops trigger params the configuration leaves unset.
+func OmitUnsetTriggerParams(data *schema.ResourceData, params map[string]interface{}, keys ...string) {
+	OmitUnsetBlockParams(data, "trigger_params", params, keys...)
+}
+
 // OmitUnsetBlockParams drops keys of a single nested block that the configuration leaves unset.
 func OmitUnsetBlockParams(data *schema.ResourceData, blockName string, params map[string]interface{}, keys ...string) {
 	config := data.GetRawConfig()
