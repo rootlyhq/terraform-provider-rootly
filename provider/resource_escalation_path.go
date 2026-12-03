@@ -517,7 +517,7 @@ func resourceEscalationPathCreate(ctx context.Context, d *schema.ResourceData, m
 		s.RepeatCount = value.(int)
 	}
 	if value, ok := d.GetOkExists("initial_delay"); ok {
-		s.InitialDelay = value.(int)
+		s.InitialDelay = tools.Int(value.(int))
 	}
 	// Pointer client field without omitempty: a nil pointer serializes as
 	// an explicit null, so take nullness from the raw config — an absent
@@ -685,9 +685,9 @@ func resourceEscalationPathUpdate(ctx context.Context, d *schema.ResourceData, m
 	if d.HasChange("repeat_count") {
 		s.RepeatCount = d.Get("repeat_count").(int)
 	}
-	// Always sent: the client field has no omitempty, so skipping it would
-	// PATCH initial_delay=0 on every update that doesn't change it.
-	s.InitialDelay = d.Get("initial_delay").(int)
+	if d.HasChange("initial_delay") {
+		s.InitialDelay = tools.Int(d.Get("initial_delay").(int))
+	}
 	// Pointer client field without omitempty: a nil pointer serializes as
 	// an explicit null, so take nullness from the raw config — an absent
 	// attribute reads as the zero value in state, which GetOkExists
