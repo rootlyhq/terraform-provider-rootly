@@ -11,7 +11,7 @@ import (
 func TestAccResourceOnCallRole(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-on-call-role")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -47,7 +47,7 @@ resource "rootly_on_call_role" "%s" {
 }
 
 func TestAccResourceOnCallRoleWithPermissions(t *testing.T) {
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

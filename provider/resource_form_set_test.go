@@ -11,7 +11,7 @@ import (
 func TestAccResourceFormSet(t *testing.T) {
 	randomName := acctest.RandomWithPrefix("tf-test-form-set")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

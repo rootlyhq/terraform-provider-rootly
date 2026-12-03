@@ -11,7 +11,7 @@ import (
 func TestAccResourceWorkflowIncident(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-inc")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -78,7 +78,7 @@ resource "rootly_workflow_incident" "foo3" {
 func TestAccResourceWorkflowIncidentFailureNotifications(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-inc-fn")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -165,7 +165,7 @@ func TestAccResourceWorkflowIncidentConditionCause(t *testing.T) {
 		)
 	}
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

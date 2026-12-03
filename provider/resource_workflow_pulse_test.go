@@ -11,7 +11,7 @@ import (
 func TestAccResourceWorkflowPulse(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-pulse")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

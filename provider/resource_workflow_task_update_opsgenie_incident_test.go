@@ -11,7 +11,7 @@ import (
 func TestAccResourceWorkflowTaskUpdateOpsgenieIncident(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-opsgenie")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

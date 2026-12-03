@@ -12,8 +12,7 @@ import (
 func TestAccResourceSLA_basic(t *testing.T) {
 	name := acctest.RandomWithPrefix("tf-test-sla")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest:        false,
+	resource.Test(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -45,8 +44,7 @@ func TestAccResourceSLA_update(t *testing.T) {
 	name := acctest.RandomWithPrefix("tf-test-sla")
 	updatedName := name + "-updated"
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest:        false,
+	resource.Test(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -79,8 +77,7 @@ func TestAccResourceSLA_update(t *testing.T) {
 func TestAccResourceSLA_withConditions(t *testing.T) {
 	name := acctest.RandomWithPrefix("tf-test-sla-cond")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest:        false,
+	resource.Test(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -103,8 +100,7 @@ func TestAccResourceSLA_withConditions(t *testing.T) {
 func TestAccResourceSLA_withNotifications(t *testing.T) {
 	name := acctest.RandomWithPrefix("tf-test-sla-notif")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest:        false,
+	resource.Test(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -228,8 +224,7 @@ resource "rootly_sla" "test" {
 func TestAccResourceSLA_example(t *testing.T) {
 	suffix := acctest.RandomWithPrefix("tf-test-sla-ex")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest:        false,
+	resource.Test(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

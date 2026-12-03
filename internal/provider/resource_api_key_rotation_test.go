@@ -45,7 +45,7 @@ func TestAccResourceApiKeyRotation_Basic(t *testing.T) {
 	tokenFile := filepath.Join(t.TempDir(), "token")
 	var lastToken string
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{

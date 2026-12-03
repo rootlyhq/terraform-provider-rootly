@@ -12,7 +12,7 @@ func TestAccResourceScheduleRotationUser(t *testing.T) {
 	scheduleName := acctest.RandomWithPrefix("tf-sched")
 	rotationName := acctest.RandomWithPrefix("tf-rotation")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{

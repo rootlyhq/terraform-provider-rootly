@@ -11,7 +11,7 @@ import (
 func TestAccResourceScheduleRotationMembers(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-sched-rm")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -115,7 +115,7 @@ func TestAccResourceScheduleRotationMembersScheduleType(t *testing.T) {
 	t.Skip("CI uses a user-less API key; schedule creation requires owner_user")
 	rName := acctest.RandomWithPrefix("tf-sched-rm-s")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -173,7 +173,7 @@ resource "rootly_schedule_rotation" "tf" {
 func TestAccResourceScheduleRotationMembersValidation(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-sched-rm-v")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{

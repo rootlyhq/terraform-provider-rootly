@@ -20,7 +20,7 @@ func TestAccResourceIncidentPermissionSetBoolean(t *testing.T) {
 		resource.TestCheckResourceAttrPair("rootly_incident_permission_set_boolean.test", "severity_params.0.severity_ids.0", "rootly_severity.sev0", "id"),
 	)
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

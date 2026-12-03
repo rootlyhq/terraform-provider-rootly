@@ -12,7 +12,7 @@ func TestAccResourceEscalationLevel(t *testing.T) {
 	epName := acctest.RandomWithPrefix("tf-ep")
 	teamName := acctest.RandomWithPrefix("tf-team")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -40,7 +40,7 @@ func TestAccResourceEscalationLevelDelayPartialUpdate(t *testing.T) {
 	teamName := acctest.RandomWithPrefix("tf-team")
 	team2Name := acctest.RandomWithPrefix("tf-team")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -132,7 +132,7 @@ resource "rootly_escalation_level" "test" {
 func TestAccResourceEscalationLevelCycleRoundRobin(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-el")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -198,7 +198,7 @@ func TestAccResourceEscalationLevelAiSreTarget(t *testing.T) {
 	epName := acctest.RandomWithPrefix("tf-ep")
 	teamName := acctest.RandomWithPrefix("tf-team")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

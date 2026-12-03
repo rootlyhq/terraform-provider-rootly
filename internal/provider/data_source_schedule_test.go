@@ -13,7 +13,7 @@ import (
 func TestAccDataSourceSchedule(t *testing.T) {
 	name := acctest.RandomWithPrefix("tf-test-ds-schedule")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{

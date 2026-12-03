@@ -27,7 +27,7 @@ func TestAccResourceStatusPageAnnouncement(t *testing.T) {
 	statusPageName := acctest.RandomWithPrefix("tf-status-page")
 	resourceName := "rootly_status_page_announcement.test"
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

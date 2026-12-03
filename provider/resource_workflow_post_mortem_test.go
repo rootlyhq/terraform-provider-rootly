@@ -11,7 +11,7 @@ import (
 func TestAccResourceWorkflowPostMortem(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-pm")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -69,7 +69,7 @@ resource "rootly_workflow_post_mortem" "foo" {
 func TestAccResourceWorkflowPostMortemConditionCause(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-pm-cause")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

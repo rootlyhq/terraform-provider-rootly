@@ -11,7 +11,7 @@ import (
 func TestAccResourceAlertUrgency(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-urgency")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

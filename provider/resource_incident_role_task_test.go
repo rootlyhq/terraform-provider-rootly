@@ -11,7 +11,7 @@ import (
 func TestAccResourceIncidentRoleTask(t *testing.T) {
 	roleName := acctest.RandomWithPrefix("tf-role")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -28,7 +28,7 @@ func TestAccResourceIncidentRoleTask(t *testing.T) {
 func TestAccResourceIncidentRoleTask_position(t *testing.T) {
 	roleName := acctest.RandomWithPrefix("tf-role")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

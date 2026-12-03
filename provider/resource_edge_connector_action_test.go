@@ -13,7 +13,7 @@ func TestAccResourceEdgeConnectorAction(t *testing.T) {
 	randomActionName := acctest.RandomWithPrefix("tf-test-edge-action")
 	randomActionNameUpdated := acctest.RandomWithPrefix("tf-test-edge-action-updated")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

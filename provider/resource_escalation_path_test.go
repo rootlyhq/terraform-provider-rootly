@@ -11,7 +11,7 @@ import (
 func TestAccResourceEscalationPath(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-ep")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -117,7 +117,7 @@ resource "rootly_escalation_path" "test" {
 func TestAccResourceEscalationPathDeferral(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-test")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -208,7 +208,7 @@ resource "rootly_escalation_path" "deferral" {
 func TestAccResourceEscalationPathDeferralExecutePath(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-test")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -273,7 +273,7 @@ resource "rootly_escalation_path" "deferral_exec" {
 func TestAccResourceEscalationPathServiceRule(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-test")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -317,7 +317,7 @@ resource "rootly_escalation_path" "service_rule" {
 func TestAccResourceEscalationPathWithAllRuleTypes(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-test")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -445,7 +445,7 @@ func TestAccResourceEscalationPathSourceAndRelatedIncidentsRules(t *testing.T) {
 
 	rName := acctest.RandomWithPrefix("tf-test")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -520,7 +520,7 @@ func TestAccResourceEscalationPathNotificationTypeRules(t *testing.T) {
 
 	rName := acctest.RandomWithPrefix("tf-test")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

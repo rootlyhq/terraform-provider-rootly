@@ -11,7 +11,7 @@ import (
 func TestAccResourceSubStatus(t *testing.T) {
 	rName := "tf-ss-" + acctest.RandString(10)
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

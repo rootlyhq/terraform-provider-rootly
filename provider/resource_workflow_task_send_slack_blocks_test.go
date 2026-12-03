@@ -9,10 +9,9 @@ import (
 )
 
 func TestAccResourceWorkflowTaskSendSlackBlocks(t *testing.T) {
-	t.Parallel()
 	rName := acctest.RandomWithPrefix("tf-wf-task")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -81,10 +80,9 @@ retry_wait_time = 1
 // value is not valid JSON (e.g. it contains Liquid tags). This must not cause a
 // perpetual diff.
 func TestAccResourceWorkflowTaskSendSlackBlocks_liquidHeredoc(t *testing.T) {
-	t.Parallel()
 	rName := acctest.RandomWithPrefix("tf-wf-task")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

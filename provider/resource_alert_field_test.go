@@ -11,8 +11,7 @@ import (
 func TestAccResourceAlertField(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-alert-field")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest: false,
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

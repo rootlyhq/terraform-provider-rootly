@@ -13,7 +13,7 @@ func TestAccResourceWorkflowCustomFieldSelection(t *testing.T) {
 	field1Name := acctest.RandomWithPrefix("tf-custom-field-1")
 	field2Name := acctest.RandomWithPrefix("tf-custom-field-2")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

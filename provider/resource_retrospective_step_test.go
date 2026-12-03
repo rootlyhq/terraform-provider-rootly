@@ -11,7 +11,7 @@ import (
 func TestAccResourceRetrospectiveStep(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-retro-step")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

@@ -9,7 +9,7 @@ import (
 // Assigns the seed user their own current on-call role so the test is
 // self-contained and does not depend on knowing a specific role id.
 func TestAccResourceUserOnCallRole(t *testing.T) {
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

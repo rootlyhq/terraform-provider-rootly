@@ -19,8 +19,7 @@ func TestAccResourceAlertRoute(t *testing.T) {
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 	alertRouteName := acctest.RandomWithPrefix("tf-alert-route")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest: false,
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -109,7 +108,7 @@ func TestAccResourceAlertRoute(t *testing.T) {
 }
 
 func TestAccResourceAlertRoute_Validation(t *testing.T) {
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -302,8 +301,7 @@ func TestAccResourceAlertRouteWithMultipleTeams(t *testing.T) {
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 	alertRouteName := acctest.RandomWithPrefix("tf-alert-route")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest: false,
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -339,8 +337,7 @@ func TestAccResourceAlertRouteDisabled(t *testing.T) {
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 	alertRouteName := acctest.RandomWithPrefix("tf-alert-route")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest: false,
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -375,8 +372,7 @@ func TestAccResourceAlertRouteWithMultipleRules(t *testing.T) {
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 	alertRouteName := acctest.RandomWithPrefix("tf-alert-route")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest: false,
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -468,8 +464,7 @@ func TestAccResourceAlertRouteRulesUpdate(t *testing.T) {
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 	alertRouteName := acctest.RandomWithPrefix("tf-alert-route")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest: false,
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -581,8 +576,7 @@ func TestAccResourceAlertRouteConditionTypes(t *testing.T) {
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 	alertRouteName := acctest.RandomWithPrefix("tf-alert-route")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest: false,
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

@@ -11,7 +11,7 @@ import (
 func TestAccResourceIncidentPermissionSet(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-incident-permission-set")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

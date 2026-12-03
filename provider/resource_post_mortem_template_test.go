@@ -11,7 +11,7 @@ import (
 func TestAccResourcePostmortemTemplate(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-pm-tpl")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -37,7 +37,7 @@ func TestAccResourcePostmortemTemplate(t *testing.T) {
 func TestAccResourcePostmortemTemplate_MarkdownNoDrift(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-pm-md")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

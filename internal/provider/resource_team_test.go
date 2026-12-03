@@ -72,7 +72,7 @@ func TestAccResourceTeam_UpgradeFromVersion(t *testing.T) {
 		statecheck.ExpectKnownValue(addr, tfjsonpath.New("slug"), knownvalue.NotNull()),
 	}
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() { testAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
@@ -107,7 +107,7 @@ func TestAccResourceTeam(t *testing.T) {
 		statecheck.ExpectKnownValue(addr, tfjsonpath.New("slug"), knownvalue.NotNull()),
 	}
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -133,7 +133,7 @@ func TestAccResourceTeam_WithAlertBroadcast(t *testing.T) {
 	addr := "rootly_team.test"
 	name := acctest.RandomWithPrefix("tf-team")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{

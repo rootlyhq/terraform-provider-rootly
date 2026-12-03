@@ -15,7 +15,7 @@ import (
 func TestAccResourceUserIncidentResponseRole_Basic(t *testing.T) {
 	addr := "rootly_user_incident_response_role.test"
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{

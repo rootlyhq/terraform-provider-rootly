@@ -69,7 +69,7 @@ func TestAccResourceAlertsSource_Basic(t *testing.T) {
 	alertUrgencyName := acctest.RandomWithPrefix("tf-alert-urgency")
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -149,7 +149,7 @@ func TestAccResourceAlertsSource_WithAlertSourceFieldsAttributes(t *testing.T) {
 	alertUrgencyName := acctest.RandomWithPrefix("tf-alert-urgency")
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -292,7 +292,7 @@ func TestAccResourceAlertsSource_AlertSourceFieldsAttributesOmitted(t *testing.T
 	alertUrgencyName := acctest.RandomWithPrefix("tf-alert-urgency")
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -371,7 +371,7 @@ func TestAccResourceAlertsSource_AlertTemplateAttributesErrorWhenAlertFieldsEnab
 	alertUrgencyName := acctest.RandomWithPrefix("tf-alert-urgency")
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -416,7 +416,7 @@ func TestAccResourceAlertsSource_SecretGenerated(t *testing.T) {
 	alertUrgencyName := acctest.RandomWithPrefix("tf-alert-urgency")
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -495,7 +495,7 @@ func TestAccResourceAlertsSource_WithResolutionRulePayloadDedup(t *testing.T) {
 		})),
 	}
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{

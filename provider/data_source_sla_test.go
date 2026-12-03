@@ -12,8 +12,7 @@ import (
 func TestAccDataSourceSLA_byName(t *testing.T) {
 	name := acctest.RandomWithPrefix("tf-test-ds-sla")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest:        false,
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -40,8 +39,7 @@ func TestAccDataSourceSLA_byName(t *testing.T) {
 func TestAccDataSourceSLA_bySlug(t *testing.T) {
 	name := acctest.RandomWithPrefix("tf-test-ds-sla-slug")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest:        false,
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

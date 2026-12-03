@@ -11,7 +11,7 @@ import (
 func TestAccResourceWorkflowGroup(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-workflow-group")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

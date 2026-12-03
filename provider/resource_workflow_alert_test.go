@@ -11,7 +11,7 @@ import (
 func TestAccResourceWorkflowAlert_Basic(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-alert")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -62,7 +62,7 @@ resource "rootly_workflow_alert" "foo" {
 func TestAccResourceWorkflowAlert_WithPayloadConditions(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-alert-pc")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -151,7 +151,7 @@ resource "rootly_workflow_alert" "test_payload" {
 func TestAccResourceWorkflowAlert_WithRegexpConditions(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-alert-re")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -196,7 +196,7 @@ resource "rootly_workflow_alert" "test_regexp" {
 func TestAccResourceWorkflowAlert_WithAlertSourceIds(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-alert-src")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -241,7 +241,7 @@ resource "rootly_workflow_alert" "test" {
 func TestAccResourceWorkflowAlert_WithAlertFieldConditions(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-alert-afc")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -335,7 +335,7 @@ resource "rootly_workflow_alert" "test_afc" {
 func TestAccResourceWorkflowAlert_WithGroupAssignmentIds(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-alert-ga")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

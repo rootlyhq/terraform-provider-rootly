@@ -15,7 +15,7 @@ func TestAccResourceApiKey(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-apikey")
 	expiresAt := time.Now().AddDate(1, 0, 0).UTC().Format(time.RFC3339)
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -34,7 +34,7 @@ func TestAccResourceApiKeyTeamScoped(t *testing.T) {
 	expiresAt := time.Now().AddDate(1, 0, 0).UTC().Format(time.RFC3339)
 	var firstID, firstToken string
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

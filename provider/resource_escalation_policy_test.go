@@ -14,7 +14,7 @@ func TestAccResourceEscalationPolicy(t *testing.T) {
 	resName := "rootly_escalation_policy.test"
 	escalationPolicyName := acctest.RandomWithPrefix("tf-ep")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
