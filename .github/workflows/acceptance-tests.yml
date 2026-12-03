@@ -59,5 +59,5 @@ jobs:
           ROOTLY_API_TOKEN: ${{ secrets.ROOTLY_API_TOKEN }}
         run: |
           go tool gotestsum --format github-actions -- \
-            -v -cover -timeout 45m -parallel 16 -p 2 \
+            -v -cover -timeout 45m -parallel 32 -p 4 \
             ./...
