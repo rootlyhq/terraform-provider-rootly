@@ -87,23 +87,23 @@ jobs:
     uses: ./.github/workflows/acceptance-tests.yml
     concurrency:
       # Acquire the shared-org lock only after environment approval. The lease
-      # covers the complete reusable workflow, including sweep and all shards.
+      # covers the complete reusable workflow, including sweep and the tests.
       group: tests
       queue: max
     secrets:
       ROOTLY_API_TOKEN: ${{ secrets.ROOTLY_API_TOKEN }}
 
-  # Gate job for branch protection — succeeds only when all shards pass
+  # Gate job for branch protection — succeeds only when the acceptance tests pass. Keep the name: branch protection requires it
   test-summary:
     name: "Matrix Test (1.13.*)"
     needs: acceptance-tests
     runs-on: blacksmith-2vcpu-ubuntu-2404
     if: always()
     steps:
-      - name: Check shard results
+      - name: Check test results
         run: |
           if [ "${{ needs.acceptance-tests.result }}" != "success" ]; then
-            echo "Test shards failed: ${{ needs.acceptance-tests.result }}"
+            echo "Acceptance tests failed: ${{ needs.acceptance-tests.result }}"
             exit 1
           fi
-          echo "All test shards passed."
+          echo "Acceptance tests passed."
