@@ -139,7 +139,7 @@ const excluded = {
   ],
   clients: [
     "escalation_level", // manual fix: delay is a nullable *int so it can be both omitted and explicitly 0 (TER-182, #351)
-    "escalation_path", // manual fix: initial_delay must not use omitempty so 0 is sent (c74784b)
+    "escalation_path", // manual fix: initial_delay is a nullable *int so it can be both omitted and explicitly 0 (c74784b)
     "user", // hand-maintained: exposes on_call_role/role relations + on_call_role update
   ],
   workflowTasks: [

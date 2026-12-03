@@ -639,3 +639,50 @@ resource "rootly_escalation_path" "notification_type" {
 }
 `, rName, rName)
 }
+
+// An update that doesn't touch initial_delay must not reset it to 0.
+func TestAccResourceEscalationPathInitialDelayPreservedOnUpdate(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-ep")
+
+	resource.UnitTest(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+		},
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceEscalationPathInitialDelayConfig(rName, "a"),
+				Check:  resource.TestCheckResourceAttr("rootly_escalation_path.test", "initial_delay", "7"),
+			},
+			{
+				Config: testAccResourceEscalationPathInitialDelayConfig(rName, "b"),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("rootly_escalation_path.test", "name", rName+"-path-b"),
+					resource.TestCheckResourceAttr("rootly_escalation_path.test", "initial_delay", "7"),
+				),
+			},
+		},
+	})
+}
+
+func testAccResourceEscalationPathInitialDelayConfig(rName, suffix string) string {
+	return fmt.Sprintf(`
+resource "rootly_escalation_policy" "test" {
+	name = "%s-ep"
+}
+
+resource "rootly_escalation_path" "test" {
+	name = "%s-path-%s"
+	default = false
+	escalation_policy_id = rootly_escalation_policy.test.id
+	initial_delay = 7
+	time_restriction_time_zone = "America/New_York"
+	time_restrictions {
+		start_day = "monday"
+		start_time = "17:00"
+		end_day = "tuesday"
+		end_time = "07:00"
+	}
+}
+`, rName, rName, suffix)
+}
