@@ -63,4 +63,4 @@ jobs:
         run: |
           gotestsum --format github-actions -- \
             -v -cover -timeout 45m -parallel 4 \
-            ./internal/... ./provider/
+            ./...
