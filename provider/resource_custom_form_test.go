@@ -11,7 +11,7 @@ import (
 func TestAccResourceCustomForm(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-custom-form")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

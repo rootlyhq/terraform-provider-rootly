@@ -12,7 +12,7 @@ func TestAccResourceAlertsSource_Basic(t *testing.T) {
 	resName := "rootly_alerts_source.test"
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -40,7 +40,7 @@ func TestAccResourceAlertsSource_GenericWebhook(t *testing.T) {
 	resName := "rootly_alerts_source.test"
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -70,7 +70,7 @@ func TestAccResourceAlertsSource_Update(t *testing.T) {
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 	alertsSourceNameUpdated := alertsSourceName + "-updated"
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -103,7 +103,7 @@ func TestAccResourceAlertsSource_WithDeduplication(t *testing.T) {
 	resName := "rootly_alerts_source.test"
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -132,7 +132,7 @@ func TestAccResourceAlertsSource_WithUrgencyRules(t *testing.T) {
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 	alertUrgencyName := acctest.RandomWithPrefix("tf-alert-urgency")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -163,7 +163,7 @@ func TestAccResourceAlertsSource_WithOwnerGroups(t *testing.T) {
 	team1Name := acctest.RandomWithPrefix("tf-team-1")
 	team2Name := acctest.RandomWithPrefix("tf-team-2")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -189,7 +189,7 @@ func TestAccResourceAlertsSource_WithSourceableAttributes(t *testing.T) {
 	resName := "rootly_alerts_source.test"
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -217,7 +217,7 @@ func TestAccResourceAlertsSource_WithResolutionRule(t *testing.T) {
 	resName := "rootly_alerts_source.test"
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -245,7 +245,7 @@ func TestAccResourceAlertsSource_AlertSourceFieldsAttributesOmitted(t *testing.T
 	resName := "rootly_alerts_source.test"
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -272,7 +272,7 @@ func TestAccResourceAlertsSource_MultipleSourceTypes(t *testing.T) {
 	resName := "rootly_alerts_source.test"
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

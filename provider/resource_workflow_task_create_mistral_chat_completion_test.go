@@ -11,7 +11,7 @@ import (
 func TestAccResourceWorkflowTaskCreateMistralChatCompletion(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-mistral")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

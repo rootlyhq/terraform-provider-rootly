@@ -11,7 +11,7 @@ import (
 func TestAccResourceFormFieldOption(t *testing.T) {
 	randomName := acctest.RandomWithPrefix("tf-test-form-field")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

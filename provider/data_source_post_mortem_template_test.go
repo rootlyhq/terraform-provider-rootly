@@ -11,7 +11,7 @@ import (
 func TestAccDataSourcePostmortemTemplate(t *testing.T) {
 	name := acctest.RandomWithPrefix("tf-pm-tpl")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

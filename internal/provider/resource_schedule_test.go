@@ -70,7 +70,7 @@ func TestAccResourceSchedule_UpgradeFromVersion(t *testing.T) {
 		statecheck.ExpectKnownValue(addr, tfjsonpath.New("shift_report_time_zone"), knownvalue.StringExact("Australia/Sydney")),
 	}
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() { testAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
@@ -96,7 +96,7 @@ func TestAccResourceSchedule_WithBusinessHours(t *testing.T) {
 	addr := "rootly_schedule.tf"
 	name := acctest.RandomWithPrefix("tf-schedule")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -184,7 +184,7 @@ func TestAccResourceSchedule_Basic(t *testing.T) {
 	addr := "rootly_schedule.tf"
 	name := acctest.RandomWithPrefix("tf-schedule")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{

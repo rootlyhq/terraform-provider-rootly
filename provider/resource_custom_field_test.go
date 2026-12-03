@@ -11,7 +11,7 @@ import (
 func TestAccResourceCustomField(t *testing.T) {
 	rLabel := acctest.RandomWithPrefix("tf-custom-field")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

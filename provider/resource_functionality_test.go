@@ -11,7 +11,7 @@ import (
 func TestAccResourceFunctionality(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-functionality")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

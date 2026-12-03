@@ -12,7 +12,7 @@ import (
 func TestAccResourceTeam(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-team")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -38,7 +38,7 @@ func TestAccResourceTeam(t *testing.T) {
 func TestAccResourceTeam_ScheduleOverridePolicy(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-team-sop")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -62,7 +62,7 @@ func TestAccResourceTeam_ScheduleOverridePolicy(t *testing.T) {
 func TestAccResourceTeam_AdminIdsValidation(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-team-adm")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

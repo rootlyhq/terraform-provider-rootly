@@ -15,7 +15,7 @@ func TestAccDataSourceServices(t *testing.T) {
 	rn := "data.rootly_services.test"
 	name := acctest.RandomWithPrefix("tf-service")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -38,7 +38,7 @@ func TestAccDataSourceServices_ByName(t *testing.T) {
 	rn := "data.rootly_services.test"
 	name := acctest.RandomWithPrefix("tf-service")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{

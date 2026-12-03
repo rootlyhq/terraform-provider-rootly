@@ -11,7 +11,7 @@ import (
 func TestAccResourceCatalogProperty(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-catalog-prop")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -45,7 +45,7 @@ func TestAccResourceCatalogProperty(t *testing.T) {
 func TestAccResourceCatalogPropertyWithCatalogType(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-catalog-prop")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{

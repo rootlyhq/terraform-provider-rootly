@@ -11,7 +11,7 @@ import (
 func TestAccResourcePlaybook(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-playbook")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

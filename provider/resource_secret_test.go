@@ -12,7 +12,7 @@ func TestAccResourceSecret(t *testing.T) {
 	rName := "tf_secret_" + acctest.RandString(8)
 	rSecret := "tf_secret_value_" + acctest.RandString(8)
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

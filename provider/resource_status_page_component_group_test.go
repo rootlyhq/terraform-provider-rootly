@@ -12,7 +12,7 @@ func TestAccResourceStatusPageComponentGroup(t *testing.T) {
 	statusPageName := acctest.RandomWithPrefix("tf-status-page")
 	groupName := acctest.RandomWithPrefix("tf-component-group")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

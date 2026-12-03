@@ -11,7 +11,7 @@ import (
 func TestAccResourceWorkflowTaskAddTeam(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-add-team")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

@@ -11,7 +11,7 @@ import (
 func TestAccResourceCommunicationsType(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-communications-type")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

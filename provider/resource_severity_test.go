@@ -11,7 +11,7 @@ import (
 func TestAccResourceSeverity(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-severity")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

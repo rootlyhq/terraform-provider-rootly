@@ -12,8 +12,7 @@ func TestAccResourceAlertRoutingRule(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-alert-rr")
 	t.Skip("Alert routing rule resource is deprecated - routing rules are now managed through alert routes")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest: false,
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

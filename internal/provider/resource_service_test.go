@@ -16,7 +16,7 @@ func TestAccResourceService(t *testing.T) {
 	addr := "rootly_service.test"
 	name := acctest.RandomWithPrefix("tf-service")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -75,7 +75,7 @@ func TestAccResourceService_WithEscalationPolicyId(t *testing.T) {
 	addr := "rootly_service.test"
 	name := acctest.RandomWithPrefix("tf-service")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -101,7 +101,7 @@ func TestAccResourceService_WithAlertBroadcast(t *testing.T) {
 	addr := "rootly_service.test"
 	name := acctest.RandomWithPrefix("tf-service")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{

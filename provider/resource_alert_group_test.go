@@ -11,8 +11,7 @@ import (
 func TestAccResourceAlertGroup(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-alert-group")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest: false,
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

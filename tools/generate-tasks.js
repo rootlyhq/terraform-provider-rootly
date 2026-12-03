@@ -555,10 +555,9 @@ import (
 )
 
 func TestAccResourceWorkflowTask${task_name_camel}(t *testing.T) {
-	${taskTestSkips[task_name] ? `t.Skip("${taskTestSkips[task_name]}")` : "t.Parallel()"}
-	rName := acctest.RandomWithPrefix("tf-wf-task")
+	${taskTestSkips[task_name] ? `t.Skip("${taskTestSkips[task_name]}")\n\t` : ""}rName := acctest.RandomWithPrefix("tf-wf-task")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.${taskTestSkips[task_name] ? "Test" : "ParallelTest"}(t, resource.TestCase{
 		PreCheck:          func() {
 			testAccPreCheck(t)
 		},

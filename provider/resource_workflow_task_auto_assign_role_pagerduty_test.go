@@ -11,7 +11,7 @@ import (
 func TestAccResourceWorkflowTaskAutoAssignRolePagerduty(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-wf-aar-pd")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

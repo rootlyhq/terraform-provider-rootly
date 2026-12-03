@@ -118,11 +118,13 @@ The version flows through: `git tag` → `GoReleaser` → `meta.GetVersion()` �
 
 **All acceptance tests MUST use randomized resource names** via `acctest.RandomWithPrefix("tf-...")` or `acctest.RandString()`. Never use hardcoded names like `name = "test"` in test HCL configs — concurrent CI runs share the same API and hardcoded names cause `422 Name has already been taken` failures.
 
+Use `resource.ParallelTest` for tests that are safe to run concurrently (randomized names, no shared singleton), `resource.Test` otherwise. Both require `TF_ACC=1`. Reserve `resource.UnitTest` for tests backed by an `httptest` mock server, never the live API; never also call `t.Parallel()` alongside `ParallelTest`.
+
 Pattern to follow:
 ```go
 func TestAccResourceFoo(t *testing.T) {
     rName := acctest.RandomWithPrefix("tf-foo")
-    resource.UnitTest(t, resource.TestCase{
+    resource.ParallelTest(t, resource.TestCase{
         Steps: []resource.TestStep{{
             Config: testAccResourceFooConfig(rName),
         }},

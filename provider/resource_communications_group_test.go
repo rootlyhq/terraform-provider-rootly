@@ -19,8 +19,7 @@ func TestAccResourceCommunicationsGroup(t *testing.T) {
 	communicationsTypeName := acctest.RandomWithPrefix("tf-comm-type")
 	communicationsGroupName := acctest.RandomWithPrefix("tf-comm-group")
 
-	resource.UnitTest(t, resource.TestCase{
-		IsUnitTest: false,
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

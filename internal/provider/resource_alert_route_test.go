@@ -73,7 +73,7 @@ func TestAccResourceAlertRoute_RemovePropertyFieldName(t *testing.T) {
 	resName := "rootly_alert_route.test"
 	rName := acctest.RandomWithPrefix("tf-alert-route")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -124,7 +124,7 @@ func TestAccResourceAlertRoute_RemoveConditionable(t *testing.T) {
 	resName := "rootly_alert_route.test"
 	rName := acctest.RandomWithPrefix("tf-alert-route")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -172,7 +172,7 @@ func TestAccResourceAlertRoute_DynamicDestinations(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-alert-route")
 	uuidPattern := regexp.MustCompile(`^[0-9a-f-]{36}$`)
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -292,7 +292,7 @@ func TestAccResourceAlertRoute_StaticCatalogEntityDestination(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-alert-route")
 	uuidPattern := regexp.MustCompile(`^[0-9a-f-]{36}$`)
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -339,7 +339,7 @@ func TestAccResourceAlertRoute_NonPaging(t *testing.T) {
 	resName := "rootly_alert_route.test"
 	rName := acctest.RandomWithPrefix("tf-alert-route")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -412,7 +412,7 @@ func TestAccResourceAlertRoute_UpgradeWithStaticDestinations(t *testing.T) {
 		}
 	`)
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() { testAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{

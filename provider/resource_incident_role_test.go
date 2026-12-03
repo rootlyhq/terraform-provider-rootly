@@ -11,7 +11,7 @@ import (
 func TestAccResourceIncidentRole(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-incident-role")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
