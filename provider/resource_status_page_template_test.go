@@ -12,7 +12,7 @@ func TestAccResourceStatusPageTemplate(t *testing.T) {
 	statusPageName := acctest.RandomWithPrefix("tf-status-page")
 	templateTitle := acctest.RandomWithPrefix("tf-template")
 
-	resource.ParallelTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
@@ -60,7 +60,7 @@ func TestAccResourceStatusPageTemplateWithLiquidVariables(t *testing.T) {
 	statusPageName := acctest.RandomWithPrefix("tf-status-page")
 	templateTitle := acctest.RandomWithPrefix("tf-template")
 
-	resource.ParallelTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},

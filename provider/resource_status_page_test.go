@@ -11,7 +11,7 @@ import (
 func TestAccResourceStatusPage(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-status-page")
 
-	resource.ParallelTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -36,7 +36,7 @@ func TestAccResourceStatusPage(t *testing.T) {
 func TestAccResourceStatusPage_sectionOrderDefault(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-status-page")
 
-	resource.ParallelTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -58,7 +58,7 @@ func TestAccResourceStatusPage_sectionOrderDefault(t *testing.T) {
 func TestAccResourceStatusPage_sectionOrderExplicit(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-status-page")
 
-	resource.ParallelTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
@@ -117,7 +117,7 @@ resource "rootly_status_page" "test" {
 func TestAccResourceStatusPage_subscriberSettings(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-status-page")
 
-	resource.ParallelTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
