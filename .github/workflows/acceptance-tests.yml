@@ -68,7 +68,7 @@ jobs:
           TF_ACC: "1"
           ROOTLY_API_TOKEN: ${{ secrets.ROOTLY_API_TOKEN }}
         run: |
-          gotestsum --format standard-verbose -- \
+          gotestsum --format github-actions -- \
             -v -cover -timeout 15m \
             ./internal/...
 
@@ -102,7 +102,7 @@ jobs:
           TF_ACC: "1"
           ROOTLY_API_TOKEN: ${{ secrets.ROOTLY_API_TOKEN }}
         run: |
-          gotestsum --format standard-verbose -- \
+          gotestsum --format github-actions -- \
             -v -cover -timeout 45m -parallel 4 \
             -run '${{ steps.shard.outputs.pattern }}' \
             ./provider/
