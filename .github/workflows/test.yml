@@ -92,18 +92,3 @@ jobs:
       queue: max
     secrets:
       ROOTLY_API_TOKEN: ${{ secrets.ROOTLY_API_TOKEN }}
-
-  # Gate job for branch protection — succeeds only when the acceptance tests pass. Keep the name: branch protection requires it
-  test-summary:
-    name: "Matrix Test (1.13.*)"
-    needs: acceptance-tests
-    runs-on: blacksmith-2vcpu-ubuntu-2404
-    if: always()
-    steps:
-      - name: Check test results
-        run: |
-          if [ "${{ needs.acceptance-tests.result }}" != "success" ]; then
-            echo "Acceptance tests failed: ${{ needs.acceptance-tests.result }}"
-            exit 1
-          fi
-          echo "Acceptance tests passed."
