@@ -425,6 +425,17 @@ func resourceTeam() *schema.Resource {
 				Description: "Auto add members to incident channel when team is attached. Value must be one of true or false",
 			},
 
+			"sync_members_with_slack_aliases": &schema.Schema{
+				Type:        schema.TypeBool,
+				Computed:    true,
+				Required:    false,
+				Optional:    true,
+				Sensitive:   false,
+				ForceNew:    false,
+				WriteOnly:   false,
+				Description: "Mirror team membership changes to the Slack user groups listed in `slack_aliases`. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false",
+			},
+
 			"schedule_override_policy": &schema.Schema{
 				Type:         schema.TypeString,
 				Computed:     true,
@@ -565,6 +576,9 @@ func resourceTeamCreate(ctx context.Context, d *schema.ResourceData, meta interf
 	if value, ok := d.GetOkExists("auto_add_members_when_attached"); ok {
 		s.AutoAddMembersWhenAttached = tools.Bool(value.(bool))
 	}
+	if value, ok := d.GetOkExists("sync_members_with_slack_aliases"); ok {
+		s.SyncMembersWithSlackAliases = tools.Bool(value.(bool))
+	}
 	if value, ok := d.GetOkExists("schedule_override_policy"); ok {
 		s.ScheduleOverridePolicy = value.(string)
 	}
@@ -683,6 +697,7 @@ func resourceTeamRead(ctx context.Context, d *schema.ResourceData, meta interfac
 	d.Set("incident_broadcast_channel", singleton_list_incident_broadcast_channel)
 
 	d.Set("auto_add_members_when_attached", item.AutoAddMembersWhenAttached)
+	d.Set("sync_members_with_slack_aliases", item.SyncMembersWithSlackAliases)
 	d.Set("schedule_override_policy", item.ScheduleOverridePolicy)
 
 	if item.Properties != nil {
@@ -829,6 +844,10 @@ func resourceTeamUpdate(ctx context.Context, d *schema.ResourceData, meta interf
 
 	if d.HasChange("auto_add_members_when_attached") {
 		s.AutoAddMembersWhenAttached = tools.Bool(d.Get("auto_add_members_when_attached").(bool))
+	}
+
+	if d.HasChange("sync_members_with_slack_aliases") {
+		s.SyncMembersWithSlackAliases = tools.Bool(d.Get("sync_members_with_slack_aliases").(bool))
 	}
 
 	if d.HasChange("schedule_override_policy") {
