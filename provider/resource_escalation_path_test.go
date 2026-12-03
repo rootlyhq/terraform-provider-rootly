@@ -676,6 +676,13 @@ resource "rootly_escalation_path" "test" {
 	default = false
 	escalation_policy_id = rootly_escalation_policy.test.id
 	initial_delay = 7
+	time_restriction_time_zone = "America/New_York"
+	time_restrictions {
+		start_day = "monday"
+		start_time = "17:00"
+		end_day = "tuesday"
+		end_time = "07:00"
+	}
 }
 `, rName, rName, suffix)
 }
