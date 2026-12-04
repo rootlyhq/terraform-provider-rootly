@@ -1,11 +1,18 @@
 package provider
 
 import (
+	"context"
+	"encoding/json"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/acctest"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/terraform"
+	"github.com/rootlyhq/terraform-provider-rootly/v5/client"
 )
 
 func TestAccResourceEscalationLevel(t *testing.T) {
@@ -241,4 +248,82 @@ resource "rootly_escalation_level" "test" {
 	}
 }
 `, teamName, epName)
+}
+
+// Position is a nullable *int so an explicit 0 reaches the wire while an untouched or unset
+// position is omitted. A plain int with omitempty dropped 0, producing an empty update body
+// that the API rejects with a 400.
+func TestEscalationLevelPositionOnWire(t *testing.T) {
+	var got map[string]interface{}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/vnd.api+json")
+		if r.Method != http.MethodGet {
+			var body struct {
+				Data struct {
+					Attributes map[string]interface{} `json:"attributes"`
+				} `json:"data"`
+			}
+			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+				t.Errorf("decoding %s request body: %v", r.Method, err)
+				w.WriteHeader(400)
+				return
+			}
+			got = body.Data.Attributes
+		}
+		json.NewEncoder(w).Encode(map[string]interface{}{
+			"data": map[string]interface{}{
+				"id": "1", "type": "escalation_levels", "attributes": map[string]interface{}{},
+			},
+		})
+	}))
+	t.Cleanup(server.Close)
+	api, err := client.NewClient(server.URL, "test-token", "escalation-level-test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := resourceEscalationLevel()
+	ctx := context.Background()
+
+	update := func(t *testing.T, diff map[string]*terraform.ResourceAttrDiff) {
+		t.Helper()
+		got = nil
+		state := &terraform.InstanceState{ID: "1", Attributes: map[string]string{"id": "1", "position": "1", "notification_target_params.#": "0"}}
+		data, err := schema.InternalMap(s.Schema).Data(state, &terraform.InstanceDiff{Attributes: diff})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if diags := resourceEscalationLevelUpdate(ctx, data, api); diags.HasError() {
+			t.Fatal(diags)
+		}
+	}
+
+	t.Run("update position to zero is sent", func(t *testing.T) {
+		update(t, map[string]*terraform.ResourceAttrDiff{"position": {Old: "1", New: "0"}})
+		if v, ok := got["position"]; !ok || v != float64(0) {
+			t.Fatalf("expected position 0 in request, got %#v", got)
+		}
+	})
+
+	t.Run("unrelated update omits position", func(t *testing.T) {
+		update(t, map[string]*terraform.ResourceAttrDiff{"delay": {Old: "5", New: "10"}})
+		if _, ok := got["position"]; ok {
+			t.Fatalf("expected position omitted, got %#v", got)
+		}
+	})
+
+	t.Run("create without position omits it", func(t *testing.T) {
+		got = nil
+		data, err := schema.InternalMap(s.Schema).Data(nil, &terraform.InstanceDiff{Attributes: map[string]*terraform.ResourceAttrDiff{
+			"escalation_policy_id": {New: "ep"},
+		}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if diags := resourceEscalationLevelCreate(ctx, data, api); diags.HasError() {
+			t.Fatal(diags)
+		}
+		if _, ok := got["position"]; ok {
+			t.Fatalf("expected position omitted, got %#v", got)
+		}
+	})
 }

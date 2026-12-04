@@ -59,6 +59,39 @@ func TestAccResourceTeam_ScheduleOverridePolicy(t *testing.T) {
 	})
 }
 
+func TestAccResourceTeam_SyncMembersWithSlackAliases(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-team-sync")
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceTeamConfigSyncMembersWithSlackAliases(rName, true),
+				Check:  resource.TestCheckResourceAttr("rootly_team.test", "sync_members_with_slack_aliases", "true"),
+			},
+			{
+				Config: testAccResourceTeamConfigSyncMembersWithSlackAliases(rName, false),
+				Check:  resource.TestCheckResourceAttr("rootly_team.test", "sync_members_with_slack_aliases", "false"),
+			},
+			{
+				ResourceName:      "rootly_team.test",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+		},
+	})
+}
+
+func testAccResourceTeamConfigSyncMembersWithSlackAliases(name string, enabled bool) string {
+	return fmt.Sprintf(`
+resource "rootly_team" "test" {
+	name                            = "%s"
+	sync_members_with_slack_aliases = %t
+}
+`, name, enabled)
+}
+
 func TestAccResourceTeam_AdminIdsValidation(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-team-adm")
 

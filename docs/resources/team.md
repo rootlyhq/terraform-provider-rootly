@@ -59,6 +59,7 @@ resource "rootly_team" "sre" {
 - `slack_aliases` (Block List) Slack Aliases associated with this team (see [below for nested schema](#nestedblock--slack_aliases))
 - `slack_channels` (Block List) Slack Channels associated with this team (see [below for nested schema](#nestedblock--slack_channels))
 - `slug` (String, Deprecated)
+- `sync_members_with_slack_aliases` (Boolean) Mirror team membership changes to the Slack user groups listed in `slack_aliases`. Only takes effect when the Slack user group sync feature is enabled for the organization. Value must be one of true or false
 - `user_ids` (List of Number) The user ids of the members of this team.
 - `victor_ops_id` (String) The VictorOps group id associated to this team
 
