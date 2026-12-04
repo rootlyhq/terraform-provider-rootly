@@ -271,7 +271,7 @@ func warnDuplicateEscalationLevelPosition(c *client.Client, d *schema.ResourceDa
 	var others []string
 	for _, item := range items {
 		l, ok := item.(*client.EscalationLevel)
-		if ok && l.ID != d.Id() && l.EscalationPolicyPathId == pathID && l.Position == position {
+		if ok && l.ID != d.Id() && l.EscalationPolicyPathId == pathID && l.Position != nil && *l.Position == position {
 			others = append(others, l.ID)
 		}
 	}
