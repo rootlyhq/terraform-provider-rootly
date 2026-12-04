@@ -92,7 +92,7 @@ func resourceAlertGroup() *schema.Resource {
 				Sensitive:   false,
 				ForceNew:    false,
 				WriteOnly:   false,
-				Description: "Where this alert group sits in the evaluation order, starting at 1. 0 until alert grouping rule ordering is enabled for the organization. Read-only: set the order with `rootly_alert_group_order`.",
+				Description: "The rule's position in the evaluation order, starting at 1, or 0 when the rule has no position. Positions decide the evaluation order only while alert grouping rule ordering is enabled for the organization. Set the order with `rootly_alert_group_order`.",
 			},
 
 			"group_by_alert_title": &schema.Schema{
