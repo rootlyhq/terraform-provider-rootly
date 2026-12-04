@@ -221,7 +221,6 @@ resource "rootly_escalation_level" "ai_sre" {
 
 - `escalation_policy_id` (String) The ID of the escalation policy
 - `notification_target_params` (Block List, Min: 1) Escalation level's notification targets (see [below for nested schema](#nestedblock--notification_target_params))
-- `position` (Number) Position of the escalation policy level
 
 ### Optional
 
@@ -233,6 +232,7 @@ resource "rootly_escalation_level" "ai_sre" {
 - `paging_strategy_configuration_rotation_scope` (String) Scope of rotation ordering: active rotation members only, or entire schedule.. Value must be one of `active_rotation`, `entire_schedule`.
 - `paging_strategy_configuration_schedule_strategy` (String) Value must be one of `on_call_only`, `everyone`.
 - `paging_strategy_configuration_strategy` (String) Value must be one of `default`, `random`, `cycle`, `alert`.
+- `position` (Number) Position of the escalation policy level
 
 ### Read-Only
 

@@ -1,5 +1,5 @@
 // Hand-maintained: escalation_level is excluded from codegen (see tools/generate.js) because
-// client.EscalationLevel.Delay is a nullable *int. Codegen emits plain ints for integer
+// client.EscalationLevel.Delay and Position are nullable *int. Codegen emits plain ints for integer
 // attributes, which cannot express "leave delay untouched on this update" separately from
 // "set delay to 0".
 
@@ -134,9 +134,9 @@ func resourceEscalationLevel() *schema.Resource {
 
 			"position": &schema.Schema{
 				Type:        schema.TypeInt,
-				Computed:    false,
-				Required:    true,
-				Optional:    false,
+				Computed:    true,
+				Required:    false,
+				Optional:    true,
 				Sensitive:   false,
 				ForceNew:    false,
 				WriteOnly:   false,
@@ -235,7 +235,7 @@ func resourceEscalationLevelCreate(ctx context.Context, d *schema.ResourceData, 
 	// to omit the attribute when the caller never touched it.
 	s.Delay = tools.Int(d.Get("delay").(int))
 	if value, ok := d.GetOkExists("position"); ok {
-		s.Position = value.(int)
+		s.Position = tools.Int(value.(int))
 	}
 	if value, ok := d.GetOkExists("notification_target_params"); ok {
 		s.NotificationTargetParams = value.([]interface{})
@@ -340,7 +340,7 @@ func resourceEscalationLevelUpdate(ctx context.Context, d *schema.ResourceData, 
 		s.Delay = tools.Int(d.Get("delay").(int))
 	}
 	if d.HasChange("position") {
-		s.Position = d.Get("position").(int)
+		s.Position = tools.Int(d.Get("position").(int))
 	}
 
 	if d.HasChange("notification_target_params") {

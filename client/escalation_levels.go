@@ -1,5 +1,5 @@
 // Hand-maintained: escalation_level is excluded from client codegen (see tools/generate.js)
-// because Delay must be a nullable *int. A plain int cannot distinguish "caller never set
+// because Delay and Position must be nullable *int. A plain int cannot distinguish "caller never set
 // delay" from "caller explicitly set delay to 0", and both cases need distinct wire behaviour:
 // the former must be omitted from the payload, the latter must be sent as 0.
 
@@ -24,7 +24,7 @@ type EscalationLevel struct {
 	PagingStrategyConfigurationRotationScope    string        `jsonapi:"attr,paging_strategy_configuration_rotation_scope,omitempty"`
 	PagingStrategyConfigurationPageUsersCount   int           `jsonapi:"attr,paging_strategy_configuration_page_users_count,omitempty"`
 	Delay                                       *int          `jsonapi:"attr,delay,omitempty"`
-	Position                                    int           `jsonapi:"attr,position,omitempty"`
+	Position                                    *int          `jsonapi:"attr,position,omitempty"`
 	NotificationTargetParams                    []interface{} `jsonapi:"attr,notification_target_params,omitempty"`
 }
 
