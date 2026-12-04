@@ -9,12 +9,14 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/client"
+	rootlygo "github.com/rootlyhq/terraform-provider-rootly/v5/schema"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/tools"
 )
 
@@ -249,7 +251,39 @@ func resourceEscalationLevelCreate(ctx context.Context, d *schema.ResourceData, 
 	d.SetId(res.ID)
 	tflog.Trace(ctx, fmt.Sprintf("created a escalation_level resource: %s", d.Id()))
 
-	return resourceEscalationLevelRead(ctx, d, meta)
+	return append(resourceEscalationLevelRead(ctx, d, meta), warnDuplicateEscalationLevelPosition(c, d)...)
+}
+
+// warnDuplicateEscalationLevelPosition returns a warning when another level on the same path
+// has this level's position. The API accepts duplicates, but they fire in parallel.
+// shortcut: SDKv2 CustomizeDiff cannot emit warnings, so this runs at apply time, not plan time.
+func warnDuplicateEscalationLevelPosition(c *client.Client, d *schema.ResourceData) diag.Diagnostics {
+	policyID, pathID, position := d.Get("escalation_policy_id").(string), d.Get("escalation_policy_path_id").(string), d.Get("position").(int)
+	if d.Id() == "" || policyID == "" || pathID == "" {
+		return nil
+	}
+	pageSize := 100
+	items, err := c.ListEscalationLevels(policyID, &rootlygo.ListEscalationLevelsParams{PageSize: &pageSize})
+	if err != nil {
+		// Best-effort check; never fail the apply over it.
+		return nil
+	}
+	var others []string
+	for _, item := range items {
+		l, ok := item.(*client.EscalationLevel)
+		if ok && l.ID != d.Id() && l.EscalationPolicyPathId == pathID && l.Position != nil && *l.Position == position {
+			others = append(others, l.ID)
+		}
+	}
+	if len(others) == 0 {
+		return nil
+	}
+	return diag.Diagnostics{{
+		Severity: diag.Warning,
+		Summary:  fmt.Sprintf("Multiple rootly_escalation_level resources at position %d on path %q", position, pathID),
+		Detail: fmt.Sprintf("Level %s shares position %d with level(s) %s. Rootly's API accepts this today, but the levels all fire in parallel, which is usually not intended. To notify multiple targets at the same escalation step, use multiple notification_target_params blocks on a single level resource instead.",
+			d.Id(), position, strings.Join(others, ", ")),
+	}}
 }
 
 func resourceEscalationLevelRead(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
@@ -356,7 +390,7 @@ func resourceEscalationLevelUpdate(ctx context.Context, d *schema.ResourceData, 
 		return diag.Errorf("Error updating escalation_level: %s", err.Error())
 	}
 
-	return resourceEscalationLevelRead(ctx, d, meta)
+	return append(resourceEscalationLevelRead(ctx, d, meta), warnDuplicateEscalationLevelPosition(c, d)...)
 }
 
 func resourceEscalationLevelDelete(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
