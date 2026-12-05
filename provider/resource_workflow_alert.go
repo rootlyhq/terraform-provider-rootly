@@ -141,6 +141,44 @@ func resourceWorkflowAlert() *schema.Resource {
 				Optional: true,
 			},
 
+			"run_once_per_resource": &schema.Schema{
+				Type:        schema.TypeBool,
+				Computed:    true,
+				Required:    false,
+				Optional:    true,
+				Description: "When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows. Value must be one of true or false",
+			},
+
+			"failure_notification_mode": &schema.Schema{
+				Type:        schema.TypeString,
+				Computed:    true,
+				Required:    false,
+				Optional:    true,
+				Description: "Where failure notifications for this workflow are sent. `inherit` uses the account default channel, `custom` uses `failure_notification_channels`, `off` suppresses them. Value must be one of `inherit`, `custom`, `off`.",
+			},
+
+			"failure_notification_channels": &schema.Schema{
+				Type:        schema.TypeList,
+				Computed:    true,
+				Required:    false,
+				Optional:    true,
+				Description: "Slack channels notified when a run of this workflow fails. Used when `failure_notification_mode` is `custom`.",
+				Elem: &schema.Resource{
+					Schema: map[string]*schema.Schema{
+						"id": &schema.Schema{
+							Type:        schema.TypeString,
+							Required:    true,
+							Description: "Slack channel ID. Liquid is allowed, for example `{{ incident.slack_channel_id }}` for the incident channel.",
+						},
+						"name": &schema.Schema{
+							Type:        schema.TypeString,
+							Required:    true,
+							Description: "Slack channel name",
+						},
+					},
+				},
+			},
+
 			"locked": &schema.Schema{
 				Type:        schema.TypeBool,
 				Computed:    true,
@@ -605,6 +643,15 @@ func resourceWorkflowAlertCreate(ctx context.Context, d *schema.ResourceData, me
 	if value, ok := d.GetOkExists("enabled"); ok {
 		s.Enabled = tools.Bool(value.(bool))
 	}
+	if value, ok := d.GetOkExists("run_once_per_resource"); ok {
+		s.RunOncePerResource = tools.Bool(value.(bool))
+	}
+	if value, ok := d.GetOkExists("failure_notification_mode"); ok {
+		s.FailureNotificationMode = value.(string)
+	}
+	if value, ok := d.GetOkExists("failure_notification_channels"); ok {
+		s.FailureNotificationChannels = value.([]interface{})
+	}
 	if value, ok := d.GetOkExists("locked"); ok {
 		s.Locked = tools.Bool(value.(bool))
 	}
@@ -694,6 +741,9 @@ func resourceWorkflowAlertRead(ctx context.Context, d *schema.ResourceData, meta
 	d.Set("continuously_repeat", item.ContinuouslyRepeat)
 	d.Set("repeat_on", item.RepeatOn)
 	d.Set("enabled", item.Enabled)
+	d.Set("run_once_per_resource", item.RunOncePerResource)
+	d.Set("failure_notification_mode", item.FailureNotificationMode)
+	d.Set("failure_notification_channels", item.FailureNotificationChannels)
 	d.Set("locked", item.Locked)
 	d.Set("position", item.Position)
 	d.Set("workflow_group_id", item.WorkflowGroupId)
@@ -765,6 +815,15 @@ func resourceWorkflowAlertUpdate(ctx context.Context, d *schema.ResourceData, me
 	}
 	if d.HasChange("enabled") {
 		s.Enabled = tools.Bool(d.Get("enabled").(bool))
+	}
+	if d.HasChange("run_once_per_resource") {
+		s.RunOncePerResource = tools.Bool(d.Get("run_once_per_resource").(bool))
+	}
+	if d.HasChange("failure_notification_mode") {
+		s.FailureNotificationMode = d.Get("failure_notification_mode").(string)
+	}
+	if d.HasChange("failure_notification_channels") {
+		s.FailureNotificationChannels = d.Get("failure_notification_channels").([]interface{})
 	}
 	if d.HasChange("locked") {
 		s.Locked = tools.Bool(d.Get("locked").(bool))
