@@ -6,6 +6,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -139,10 +140,18 @@ func (r *AlertConfigurationResource) ModifyPlan(ctx context.Context, req resourc
 		return
 	}
 
-	if plan.DefaultUserNotificationSettings.IsUnknown() && state.DefaultUserNotificationSettings.IsNull() {
+	// Only preserve null when the user left the attribute out; an unknown config value is a real (pending) value.
+	var configSettings, configUrgencyIds attr.Value
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("default_user_notification_settings"), &configSettings)...)
+	resp.Diagnostics.Append(req.Config.GetAttribute(ctx, path.Root("manual_paging_urgency_ids"), &configUrgencyIds)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	if plan.DefaultUserNotificationSettings.IsUnknown() && state.DefaultUserNotificationSettings.IsNull() && configSettings.IsNull() {
 		plan.DefaultUserNotificationSettings = supertypes.NewSingleNestedObjectValueOfNull[AlertConfigurationResourceDefaultUserNotificationSettingsModel](ctx)
 	}
-	if plan.ManualPagingUrgencyIds.IsUnknown() && state.ManualPagingUrgencyIds.IsNull() {
+	if plan.ManualPagingUrgencyIds.IsUnknown() && state.ManualPagingUrgencyIds.IsNull() && configUrgencyIds.IsNull() {
 		plan.ManualPagingUrgencyIds = supertypes.NewListValueOfNull[string](ctx)
 	}
 	resp.Diagnostics.Append(resp.Plan.Set(ctx, &plan)...)
