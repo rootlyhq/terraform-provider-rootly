@@ -379,3 +379,52 @@ resource "rootly_workflow_alert" "test_group_assignment" {
 }
 `, name, team)
 }
+
+func TestAccResourceWorkflowAlert_FailureNotifications(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-wf-alert-fn")
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceWorkflowAlertFailureNotificationsConfig(rName, "inherit", false),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("rootly_workflow_alert.fn", "run_once_per_resource", "false"),
+					resource.TestCheckResourceAttr("rootly_workflow_alert.fn", "failure_notification_mode", "inherit"),
+				),
+			},
+			{
+				Config: testAccResourceWorkflowAlertFailureNotificationsConfig(rName, "custom", true),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("rootly_workflow_alert.fn", "run_once_per_resource", "true"),
+					resource.TestCheckResourceAttr("rootly_workflow_alert.fn", "failure_notification_mode", "custom"),
+					resource.TestCheckResourceAttr("rootly_workflow_alert.fn", "failure_notification_channels.#", "1"),
+					resource.TestCheckResourceAttr("rootly_workflow_alert.fn", "failure_notification_channels.0.id", "C0123456789"),
+					resource.TestCheckResourceAttr("rootly_workflow_alert.fn", "failure_notification_channels.0.name", "workflow-failures"),
+				),
+			},
+		},
+	})
+}
+
+func testAccResourceWorkflowAlertFailureNotificationsConfig(name, mode string, runOnce bool) string {
+	channels := ""
+	if mode == "custom" {
+		channels = `
+  failure_notification_channels {
+    id   = "C0123456789"
+    name = "workflow-failures"
+  }`
+	}
+	return fmt.Sprintf(`
+resource "rootly_workflow_alert" "fn" {
+  name                      = "%s"
+  run_once_per_resource     = %t
+  failure_notification_mode = "%s"%s
+  trigger_params {
+    triggers = ["alert_created"]
+  }
+}
+`, name, runOnce, mode, channels)
+}
