@@ -57,7 +57,7 @@ func resourceRetrospectiveProcess() *schema.Resource {
 				Optional: true,
 				ForceNew: true,
 				DiffSuppressFunc: func(key, oldValue string, newValue string, d *schema.ResourceData) bool {
-					return (oldValue != "")
+					return oldValue != "" || newValue == "starter_template"
 				},
 				Default:     "starter_template",
 				Description: "Retrospective process ID from which retrospective steps have to be copied. To use starter template for retrospective steps provide value: 'starter_template'",
@@ -67,9 +67,9 @@ func resourceRetrospectiveProcess() *schema.Resource {
 				Type:     schema.TypeList,
 				MinItems: 1,
 				MaxItems: 1,
-				Required: true,
-				Computed: false,
-				Optional: false,
+				Required: false,
+				Computed: true,
+				Optional: true,
 				Elem: &schema.Resource{
 					Schema: map[string]*schema.Schema{
 						"severity_ids": &schema.Schema{
