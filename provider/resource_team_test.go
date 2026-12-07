@@ -62,7 +62,7 @@ func TestAccResourceTeam_ScheduleOverridePolicy(t *testing.T) {
 func TestAccResourceTeam_SyncMembersWithSlackAliases(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-team-sync")
 
-	resource.ParallelTest(t, resource.TestCase{
+	resource.Test(t, resource.TestCase{
 		PreCheck:          func() { testAccPreCheck(t) },
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
