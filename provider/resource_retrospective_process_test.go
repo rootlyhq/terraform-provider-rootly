@@ -19,16 +19,19 @@ func TestResourceRetrospectiveProcessSchemaImport(t *testing.T) {
 
 	suppress := s["copy_from"].DiffSuppressFunc
 	for _, tc := range []struct {
-		old, new string
-		want     bool
+		id, old, new string
+		want         bool
 	}{
-		{"", "starter_template", true},
-		{"abc", "starter_template", true},
-		{"abc", "other", true},
-		{"", "other", false},
+		{"", "", "starter_template", false},  // create must still send copy_from
+		{"id", "", "starter_template", true}, // import
+		{"id", "abc", "starter_template", true},
+		{"id", "abc", "other", true},
+		{"id", "", "other", false},
 	} {
-		if got := suppress("copy_from", tc.old, tc.new, nil); got != tc.want {
-			t.Errorf("copy_from suppress(%q, %q) = %v, want %v", tc.old, tc.new, got, tc.want)
+		d := resourceRetrospectiveProcess().TestResourceData()
+		d.SetId(tc.id)
+		if got := suppress("copy_from", tc.old, tc.new, d); got != tc.want {
+			t.Errorf("copy_from suppress(id=%q, %q, %q) = %v, want %v", tc.id, tc.old, tc.new, got, tc.want)
 		}
 	}
 }
