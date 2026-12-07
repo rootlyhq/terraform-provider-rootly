@@ -9,6 +9,7 @@ import (
 	"os"
 	"reflect"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -63,8 +64,8 @@ func TestAccResourceAlertGroupOrder(t *testing.T) {
 
 	// Safe to run in parallel: the test checks only the relative order of its own four alert groups. The API
 	// writes positions under a per-organization lock, appends new alert groups at the bottom, closes gaps on
-	// delete without reordering, and keeps unlisted alert groups in place on reorder, so concurrent alert group
-	// tests can't change that order. Moving a rule to the top does shift other rules' positions, but no other
+	// delete without reordering, and never changes the relative order of alert groups a reorder doesn't list,
+	// so concurrent alert group tests can't change that order. Moving a rule to the top does shift other rules' positions, but no other
 	// test checks `position` or sends alerts that evaluation order would affect.
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
@@ -201,8 +202,8 @@ func TestAlertGroupOrderRequestAndImport(t *testing.T) {
 				Config: mock.config(a, b, c),
 				Check: resource.ComposeTestCheckFunc(
 					mock.checkOrderRequests([]string{a, b, c}),
-					// The listed alert groups take the positions they held. The unlisted one keeps its place.
-					mock.checkPositions(map[string]int{a: 1, other: 2, b: 3, c: 4}),
+					// Only c moves, to just after b. a, b and the unlisted alert group stay where they are.
+					mock.checkPositions(map[string]int{other: 1, a: 2, b: 3, c: 4}),
 					checkAlertGroupOrderState(a, b, c),
 				),
 			},
@@ -211,7 +212,7 @@ func TestAlertGroupOrderRequestAndImport(t *testing.T) {
 				Config: mock.config(c, a, b),
 				Check: resource.ComposeTestCheckFunc(
 					mock.checkOrderRequests([]string{a, b, c}, []string{c, a, b}),
-					mock.checkPositions(map[string]int{c: 1, other: 2, a: 3, b: 4}),
+					mock.checkPositions(map[string]int{other: 1, c: 2, a: 3, b: 4}),
 					checkAlertGroupOrderState(c, a, b),
 				),
 			},
@@ -670,13 +671,56 @@ func alertGroupOrderRequestIds(body interface{}) ([]string, error) {
 	return alertGroupIds, nil
 }
 
-// reorder rearranges the listed alert groups among the positions they hold, as the API does.
+// reorder puts the listed alert groups in the requested order while moving as few as possible, as the API does:
+// listed alert groups already in that order stay, each other one moves to just after the one before it in the
+// list (the first to just before the earliest one that stays), and when several sets could stay, those nearest
+// the top do.
 func (m *alertGroupOrderAPI) reorder(alertGroupIds []string) {
-	listed := make(map[string]bool, len(alertGroupIds))
-	for _, alertGroupId := range alertGroupIds {
-		listed[alertGroupId] = true
+	rank := make(map[string]int, len(alertGroupIds))
+	for i, alertGroupId := range alertGroupIds {
+		rank[alertGroupId] = i
 	}
 
+	all := m.inEvaluationOrder()
+	listedNow := make([]string, 0, len(alertGroupIds))
+	for _, alertGroupId := range all {
+		if _, listed := rank[alertGroupId]; listed {
+			listedNow = append(listedNow, alertGroupId)
+		}
+	}
+	staying := alertGroupsStayingNearestTop(listedNow, rank)
+
+	arranged := make([]string, 0, len(all))
+	for _, alertGroupId := range all {
+		if _, listed := rank[alertGroupId]; !listed || staying[alertGroupId] {
+			arranged = append(arranged, alertGroupId)
+		}
+	}
+
+	firstStaying := ""
+	for _, alertGroupId := range alertGroupIds {
+		if staying[alertGroupId] {
+			firstStaying = alertGroupId
+			break
+		}
+	}
+	for i, alertGroupId := range alertGroupIds {
+		if staying[alertGroupId] {
+			continue
+		}
+		at := slices.Index(arranged, firstStaying)
+		if i > 0 {
+			at = slices.Index(arranged, alertGroupIds[i-1]) + 1
+		}
+		arranged = slices.Insert(arranged, at, alertGroupId)
+	}
+
+	for i, alertGroupId := range arranged {
+		m.positions[alertGroupId] = i + 1
+	}
+}
+
+func (m *alertGroupOrderAPI) inEvaluationOrder() []string {
 	all := make([]string, 0, len(m.positions))
 	for alertGroupId := range m.positions {
 		all = append(all, alertGroupId)
@@ -692,16 +736,33 @@ func (m *alertGroupOrderAPI) reorder(alertGroupIds []string) {
 		return all[i] < all[j]
 	})
 
-	next := 0
-	for i, alertGroupId := range all {
-		if listed[alertGroupId] {
-			all[i] = alertGroupIds[next]
-			next++
+	return all
+}
+
+func alertGroupsStayingNearestTop(listedNow []string, rank map[string]int) map[string]bool {
+	lengths := make([]int, len(listedNow))
+	longest := 0
+	for i := len(listedNow) - 1; i >= 0; i-- {
+		lengths[i] = 1
+		for j := i + 1; j < len(listedNow); j++ {
+			if rank[listedNow[j]] > rank[listedNow[i]] && lengths[j]+1 > lengths[i] {
+				lengths[i] = lengths[j] + 1
+			}
+		}
+		longest = max(longest, lengths[i])
+	}
+
+	staying := make(map[string]bool, longest)
+	needed, lastRank := longest, -1
+	for i, alertGroupId := range listedNow {
+		if lengths[i] == needed && rank[alertGroupId] > lastRank {
+			staying[alertGroupId] = true
+			needed--
+			lastRank = rank[alertGroupId]
 		}
 	}
-	for i, alertGroupId := range all {
-		m.positions[alertGroupId] = i + 1
-	}
+
+	return staying
 }
 
 func (m *alertGroupOrderAPI) list(w http.ResponseWriter, r *http.Request) {

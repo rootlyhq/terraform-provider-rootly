@@ -18,7 +18,8 @@ import (
 
 func resourceAlertGroupOrder() *schema.Resource {
 	return &schema.Resource{
-		Description: "Sets the order in which alert groups are evaluated. The listed alert groups are rearranged among the positions they already hold, so alert groups that are not listed, such as ones made in the UI, keep their place. " +
+		Description: "Sets the order in which alert groups are evaluated. Rootly puts the listed alert groups in the given order while moving as few alert groups as possible: listed ones already in that order stay where they are, and each other one moves to just after the alert group before it in the list. " +
+			"Alert groups that are not listed, such as ones made in the UI, keep their place relative to the ones that stay. " +
 			"Alert grouping rule ordering must be enabled for the organization. Removing this resource leaves the current order unchanged. " +
 			"A reorder of the listed alert groups made in the Rootly UI shows as a change on the next plan and is undone by the next apply. " +
 			"List each alert group in only one `rootly_alert_group_order`; two resources that list the same alert group undo each other's order on every apply.",

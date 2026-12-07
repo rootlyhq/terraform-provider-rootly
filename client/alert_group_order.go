@@ -38,8 +38,8 @@ type alertGroupPositionsPage struct {
 	} `json:"meta"`
 }
 
-// UpdateAlertGroupOrder puts the given alert groups in that evaluation order. The API rearranges them
-// among the positions they already hold, so alert groups that are not listed keep their place.
+// UpdateAlertGroupOrder puts the given alert groups in that evaluation order. The API moves as few alert
+// groups as possible, so alert groups that are not listed keep their place relative to the ones that don't move.
 func (c *Client) UpdateAlertGroupOrder(alertGroupIds []string) error {
 	body, err := json.Marshal(alertGroupOrderRequest{
 		Data: alertGroupOrderRequestData{
