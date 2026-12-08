@@ -191,8 +191,8 @@ func resourceAlertsSource() *schema.Resource {
 				Sensitive:        false,
 				ForceNew:         false,
 				WriteOnly:        false,
-				Description:      "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload",
-				DiffSuppressFunc: tools.EqualIgnoringOrder,
+				Description:      "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source",
+				DiffSuppressFunc: suppressSeededKibanaUrgencyRules,
 				Elem: &schema.Resource{
 					Schema: map[string]*schema.Schema{
 
@@ -633,6 +633,25 @@ func resourceAlertsSource() *schema.Resource {
 			},
 		},
 	}
+}
+
+func suppressSeededKibanaUrgencyRules(key, oldValue, newValue string, d *schema.ResourceData) bool {
+	if d.Get("source_type").(string) == "kibana" && !urgencyRulesConfigured(d) {
+		return true
+	}
+
+	return tools.EqualIgnoringOrder(key, oldValue, newValue, d)
+}
+
+func urgencyRulesConfigured(d *schema.ResourceData) bool {
+	rawConfig := d.GetRawConfig()
+	if rawConfig.IsNull() || !rawConfig.IsKnown() {
+		return true
+	}
+
+	rules := rawConfig.GetAttr("alert_source_urgency_rules_attributes")
+
+	return !rules.IsKnown() || (!rules.IsNull() && rules.LengthInt() > 0)
 }
 
 func resourceAlertsSourceCreate(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
