@@ -29,6 +29,7 @@ const swagger = v2MigrationUtils.SchemaMods.reduce((schema, mod) => mod(schema),
 
 const excluded = {
   dataSources: [
+    "investigation_rule", // hand-maintained as rootly_ai_investigation_rule: write schemas are not new_/update_, conditions are nested objects
     "alert",
     "alert_event",
     "alert_group",
@@ -76,6 +77,7 @@ const excluded = {
     "workflow_task",
   ],
   resources: [
+    "investigation_rule", // hand-maintained as rootly_ai_investigation_rule: write schemas are not new_/update_, conditions are nested objects
     "alert",
     "alert_event",
     "alert_route",
@@ -138,6 +140,7 @@ const excluded = {
     "workflow_task",
   ],
   clients: [
+    "investigation_rule", // hand-maintained as rootly_ai_investigation_rule: write schemas are not new_/update_, conditions are nested objects
     "escalation_level", // manual fix: delay is a nullable *int so it can be both omitted and explicitly 0 (TER-182, #351)
     "escalation_path", // manual fix: initial_delay is a nullable *int so it can be both omitted and explicitly 0 (c74784b)
     "user", // hand-maintained: exposes on_call_role/role relations + on_call_role update
