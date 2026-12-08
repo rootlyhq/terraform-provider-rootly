@@ -35,6 +35,10 @@ func TestNotFoundResponseMatchesFrameworkResourceCheck(t *testing.T) {
 			_, err := apiClient.GetSchedule(ctx, "missing")
 			return err
 		},
+		"GetIncident": func() error {
+			_, err := apiClient.GetIncident(ctx, "missing")
+			return err
+		},
 		"GetScheduleRotation": func() error {
 			_, err := apiClient.GetScheduleRotation(ctx, "missing")
 			return err
