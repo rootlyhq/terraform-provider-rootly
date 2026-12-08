@@ -458,7 +458,11 @@ func TestAccResourceAlertRoute_RouteSettingsKeptOnUpdate(t *testing.T) {
 	resName := "rootly_alert_route.test"
 	rName := acctest.RandomWithPrefix("tf-alert-route")
 	sources := "alerts_source_ids = [rootly_alerts_source.second.id]"
-	config := func(paymentsTeam, ruleSources string) string {
+	normalizers := `ignore_case       = false
+						ignore_whitespace = false
+						strip_prefix      = "svc-"
+						strip_suffix      = "-prod"`
+	config := func(paymentsTeam, ruleSources, matchKeyNormalizers string) string {
 		return testAccResourceAlertRouteTwoSourcesConfig(rName, fmt.Sprintf(`
 			rules {
 				name     = "Owning service"
@@ -475,8 +479,7 @@ func TestAccResourceAlertRoute_RouteSettingsKeptOnUpdate(t *testing.T) {
 						property_ref = "builtin:name"
 						source_kind  = "payload"
 						source_ref   = "$.service"
-						ignore_case  = false
-						strip_prefix = "svc-"
+						%s
 					}
 				}
 
@@ -508,18 +511,18 @@ func TestAccResourceAlertRoute_RouteSettingsKeptOnUpdate(t *testing.T) {
 					}
 				}
 			}
-		`, ruleSources, paymentsTeam))
+		`, ruleSources, matchKeyNormalizers, paymentsTeam))
 	}
 
-	resource.Test(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: config("payments", sources),
+				Config: config("payments", sources, normalizers),
 			},
 			{
-				Config: config("billing", sources),
+				Config: config("billing", sources, normalizers),
 				ConfigPlanChecks: resource.ConfigPlanChecks{
 					PreApply: []plancheck.PlanCheck{
 						plancheck.ExpectResourceAction(resName, plancheck.ResourceActionUpdate),
@@ -529,7 +532,9 @@ func TestAccResourceAlertRoute_RouteSettingsKeptOnUpdate(t *testing.T) {
 					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.fallback_target_type", "EscalationPolicy"),
 					resource.TestCheckResourceAttrPair(resName, "rules.0.destinations.0.fallback_target_id", "rootly_escalation_policy.fallback", "id"),
 					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.match_keys.0.ignore_case", "false"),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.match_keys.0.ignore_whitespace", "false"),
 					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.match_keys.0.strip_prefix", "svc-"),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.match_keys.0.strip_suffix", "-prod"),
 					resource.TestCheckResourceAttrPair(resName, "rules.0.alerts_source_ids.0", "rootly_alerts_source.second", "id"),
 					resource.TestCheckResourceAttr(resName, "rules.1.condition_groups.0.conditions.0.property_field_values.0", "billing"),
 				),
@@ -540,8 +545,14 @@ func TestAccResourceAlertRoute_RouteSettingsKeptOnUpdate(t *testing.T) {
 				ImportStateVerify: true,
 			},
 			{
-				Config: config("billing", ""),
-				Check:  resource.TestCheckResourceAttr(resName, "rules.0.alerts_source_ids.#", "0"),
+				Config: config("billing", "", ""),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(resName, "rules.0.alerts_source_ids.#", "0"),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.match_keys.0.ignore_case", "true"),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.match_keys.0.ignore_whitespace", "true"),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.match_keys.0.strip_prefix", ""),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.match_keys.0.strip_suffix", ""),
+				),
 			},
 		},
 	})
@@ -591,7 +602,7 @@ func TestAccResourceAlertRoute_TwoMatchKeysAndClearedSettings(t *testing.T) {
 		`, ruleSources, ruleFallback))
 	}
 
-	resource.Test(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -659,7 +670,7 @@ func TestAccResourceAlertRoute_UpgradeWithDynamicDestinations(t *testing.T) {
 		}
 	`)
 
-	resource.Test(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() { testAccPreCheck(t) },
 		Steps: []resource.TestStep{
 			{
