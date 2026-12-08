@@ -3,6 +3,8 @@ package provider
 import (
 	"encoding/json"
 	"reflect"
+	"sort"
+	"strings"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
@@ -291,6 +293,95 @@ func TestNextAlertRouteRuleMove(t *testing.T) {
 	assertAlertRouteJSON(t, nextAlertRouteRuleMove(live, map[string]int{"Payments": 1, "Infra": 2}), `{"id": "rule-payments", "position": 1}`)
 	assertAlertRouteJSON(t, nextAlertRouteRuleMove(live, map[string]int{"Infra": 1, "Payments": 2}), `null`)
 	assertAlertRouteJSON(t, nextAlertRouteRuleMove(live, map[string]int{"Fallback": 1}), `null`)
+}
+
+func TestAlertRouteRulePositions(t *testing.T) {
+	desired := alertRouteTestDesired(t, alertRouteTestConfig())
+
+	cases := []struct {
+		name       string
+		configured map[int]int
+		want       string
+	}{
+		{name: "without positions the rules keep their config order", configured: map[int]int{}, want: `{"0": 1, "1": 2}`},
+		{name: "configured positions decide the order", configured: map[int]int{0: 2, 1: 1}, want: `{"0": 2, "1": 1}`},
+		{name: "gaps between configured positions close up", configured: map[int]int{0: 4, 1: 2}, want: `{"0": 2, "1": 1}`},
+		{name: "a configured position wins a tie with config order", configured: map[int]int{1: 1}, want: `{"0": 2, "1": 1}`},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			assertAlertRouteJSON(t, alertRouteRulePositions(desired, tc.configured), tc.want)
+		})
+	}
+}
+
+func TestNextAlertRouteRuleMoveReachesTheTargetOrder(t *testing.T) {
+	cases := []struct {
+		name    string
+		live    string
+		targets map[string]int
+		want    []string
+	}{
+		{name: "a rule created at the top moves back to the end", live: "New Alpha Beta *", targets: map[string]int{"Alpha": 1, "Beta": 2, "New": 3}, want: []string{"Alpha", "Beta", "New", "*"}},
+		{name: "moving one rule down does not undo an earlier move", live: "Beta Other Alpha *", targets: map[string]int{"Other": 1, "Alpha": 2, "Beta": 3}, want: []string{"Other", "Alpha", "Beta", "*"}},
+		{name: "a fallback rule left in the middle ends up last", live: "Alpha * Gamma Delta", targets: map[string]int{"Alpha": 1, "Gamma": 2, "Delta": 3}, want: []string{"Alpha", "Gamma", "Delta", "*"}},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			live := alertRouteTestOrderedRules(tc.live)
+			for moves := 0; ; moves++ {
+				if moves > 2*len(tc.targets) {
+					t.Fatalf("no settled order after %d moves", moves)
+				}
+				move := nextAlertRouteRuleMove(alertRouteList(live), tc.targets)
+				if move == nil {
+					break
+				}
+				alertRouteTestMoveTo(live, move["id"], move["position"].(int))
+			}
+			assertAlertRouteJSON(t, alertRouteTestRuleOrder(live), alertRouteJSON(tc.want))
+		})
+	}
+}
+
+func alertRouteTestOrderedRules(names string) []map[string]interface{} {
+	rules := []map[string]interface{}{}
+	for i, name := range strings.Fields(names) {
+		rules = append(rules, map[string]interface{}{"id": name, "name": name, "position": i + 1, "fallback_rule": name == "*"})
+	}
+	return rules
+}
+
+func alertRouteTestMoveTo(rules []map[string]interface{}, id interface{}, position int) {
+	from := 0
+	for _, rule := range rules {
+		if rule["id"] == id {
+			from = alertRouteInt(rule["position"])
+		}
+	}
+	for _, rule := range rules {
+		current := alertRouteInt(rule["position"])
+		switch {
+		case rule["id"] == id:
+			rule["position"] = position
+		case position < from && current >= position && current < from:
+			rule["position"] = current + 1
+		case position > from && current > from && current <= position:
+			rule["position"] = current - 1
+		}
+	}
+}
+
+func alertRouteTestRuleOrder(rules []map[string]interface{}) []string {
+	sorted := append([]map[string]interface{}{}, rules...)
+	sort.Slice(sorted, func(a, b int) bool {
+		return alertRouteInt(sorted[a]["position"]) < alertRouteInt(sorted[b]["position"])
+	})
+	names := []string{}
+	for _, rule := range sorted {
+		names = append(names, alertRouteString(rule["name"]))
+	}
+	return names
 }
 
 func TestAlertRouteRulePositionTargetsSkipTheFallbackRule(t *testing.T) {

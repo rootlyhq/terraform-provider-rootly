@@ -630,39 +630,7 @@ func TestAccResourceAlertRoute_ReorderRules(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-alert-route")
 	ruleIDs := map[string]string{}
 	config := func(names ...string) string {
-		rules := ""
-		for i, name := range names {
-			rules += fmt.Sprintf(`
-			rules {
-				name     = "%[1]s"
-				position = %[2]d
-
-				destinations {
-					target_type = "EscalationPolicy"
-					target_id   = rootly_escalation_policy.test.id
-				}
-
-				condition_groups {
-					conditions {
-						property_field_condition_type = "is_one_of"
-						property_field_type           = "payload"
-						property_field_name           = "$.team"
-						property_field_values         = ["%[1]s"]
-					}
-				}
-			}
-			`, name, i+1)
-		}
-		return testAccResourceAlertRouteRulesConfig(rName, rules+`
-			rules {
-				fallback_rule = true
-
-				destinations {
-					target_type = "Group"
-					target_id   = rootly_team.test.id
-				}
-			}
-		`)
+		return testAccResourceAlertRouteNamedRulesConfig(rName, true, names...)
 	}
 
 	resource.Test(t, resource.TestCase{
@@ -693,6 +661,34 @@ func TestAccResourceAlertRoute_ReorderRules(t *testing.T) {
 			{
 				Config:   config("beta", "alpha", "gamma"),
 				PlanOnly: true,
+			},
+		},
+	})
+}
+
+func TestAccResourceAlertRoute_RulesFollowConfigOrder(t *testing.T) {
+	resName := "rootly_alert_route.test"
+	rName := acctest.RandomWithPrefix("tf-alert-route")
+	ruleIDs := map[string]string{}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceAlertRouteNamedRulesConfig(rName, false, "alpha", "beta"),
+				Check:  testAccRecordAlertRouteRuleIDs(resName, ruleIDs),
+			},
+			{
+				Config: testAccResourceAlertRouteNamedRulesConfig(rName, false, "alpha", "beta", "gamma"),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckAlertRouteRuleIDsKept(resName, ruleIDs),
+					testAccCheckAlertRoutePositions(resName, map[string]int{"alpha": 1, "beta": 2, "gamma": 3}),
+				),
+			},
+			{
+				Config: testAccResourceAlertRouteNamedRulesConfig(rName, false, "alpha", "delta", "gamma"),
+				Check:  testAccCheckAlertRoutePositions(resName, map[string]int{"alpha": 1, "delta": 2, "gamma": 3}),
 			},
 		},
 	})
@@ -992,4 +988,44 @@ resource "rootly_alert_route" "test" {
 	%[2]s
 }
 `, name, rules)
+}
+
+func testAccResourceAlertRouteNamedRulesConfig(name string, withPositions bool, names ...string) string {
+	rules := ""
+	for i, ruleName := range names {
+		position := ""
+		if withPositions {
+			position = fmt.Sprintf("position = %d", i+1)
+		}
+		rules += fmt.Sprintf(`
+		rules {
+			name = "%[1]s"
+			%[2]s
+
+			destinations {
+				target_type = "EscalationPolicy"
+				target_id   = rootly_escalation_policy.test.id
+			}
+
+			condition_groups {
+				conditions {
+					property_field_condition_type = "is_one_of"
+					property_field_type           = "payload"
+					property_field_name           = "$.team"
+					property_field_values         = ["%[1]s"]
+				}
+			}
+		}
+		`, ruleName, position)
+	}
+	return testAccResourceAlertRouteRulesConfig(name, rules+`
+		rules {
+			fallback_rule = true
+
+			destinations {
+				target_type = "Group"
+				target_id   = rootly_team.test.id
+			}
+		}
+	`)
 }

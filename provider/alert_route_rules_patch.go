@@ -257,6 +257,36 @@ func alertRoutePairInOrder(pairs [][2]int, added, removed []int) ([][2]int, []in
 	return pairs, added, removed
 }
 
+func alertRouteRulePositions(desired []interface{}, configured map[int]int) map[int]int {
+	type rankedRule struct {
+		index    int
+		key      int
+		explicit bool
+	}
+	var ranked []rankedRule
+	for i, rule := range alertRouteMaps(desired) {
+		if alertRouteBool(rule["fallback_rule"]) {
+			continue
+		}
+		position, explicit := configured[i]
+		if !explicit {
+			position = len(ranked) + 1
+		}
+		ranked = append(ranked, rankedRule{index: i, key: position, explicit: explicit})
+	}
+	sort.SliceStable(ranked, func(a, b int) bool {
+		if ranked[a].key != ranked[b].key {
+			return ranked[a].key < ranked[b].key
+		}
+		return ranked[a].explicit && !ranked[b].explicit
+	})
+	positions := make(map[int]int, len(ranked))
+	for rank, rule := range ranked {
+		positions[rule.index] = rank + 1
+	}
+	return positions
+}
+
 func alertRouteRulePositionTargets(desired []interface{}, positions map[int]int) map[string]int {
 	targets := map[string]int{}
 	for i, rule := range alertRouteMaps(desired) {

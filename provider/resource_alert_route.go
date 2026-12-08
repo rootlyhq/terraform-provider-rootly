@@ -551,12 +551,13 @@ func resourceAlertRouteUpdate(ctx context.Context, d *schema.ResourceData, meta 
 		}
 	}
 
+	positions := alertRouteRulePositions(d.Get("rules").([]interface{}), alertRouteConfiguredRulePositions(d))
 	if d.HasChange("rules") {
 		live, err := c.GetAlertRouteWithNestedIds(d.Id())
 		if err != nil {
 			return diag.Errorf("Error reading alert_route rules: %s", err.Error())
 		}
-		s.Rules = alertRouteRuleChanges(d.Get("rules").([]interface{}), live.Rules, alertRouteConfiguredRulePositions(d))
+		s.Rules = alertRouteRuleChanges(d.Get("rules").([]interface{}), live.Rules, positions)
 		if len(s.Rules) > 0 {
 			s.RequestId = polling.GenerateRequestId()
 			tflog.Debug(ctx, fmt.Sprintf("Including request_id %s for asynchronous rule update", s.RequestId))
@@ -568,7 +569,7 @@ func resourceAlertRouteUpdate(ctx context.Context, d *schema.ResourceData, meta 
 	}
 
 	if d.HasChange("rules") {
-		targets := alertRouteRulePositionTargets(d.Get("rules").([]interface{}), alertRouteConfiguredRulePositions(d))
+		targets := alertRouteRulePositionTargets(d.Get("rules").([]interface{}), positions)
 		if err := alignAlertRouteRulePositions(ctx, c, d.Id(), targets); err != nil {
 			return diag.Errorf("Error ordering alert route rules: %s", err.Error())
 		}
@@ -627,7 +628,7 @@ func waitForAlertRouteRules(ctx context.Context, c *client.Client, id, requestID
 }
 
 func alignAlertRouteRulePositions(ctx context.Context, c *client.Client, id string, targets map[string]int) error {
-	for range targets {
+	for moves := 0; moves <= 2*len(targets); moves++ {
 		route, err := c.GetAlertRoute(id)
 		if err != nil {
 			return err
@@ -641,7 +642,7 @@ func alignAlertRouteRulePositions(ctx context.Context, c *client.Client, id stri
 			return err
 		}
 	}
-	return nil
+	return fmt.Errorf("rules did not reach their configured order after %d moves", 2*len(targets)+1)
 }
 
 func alertRouteConfiguredRulePositions(d *schema.ResourceData) map[int]int {
