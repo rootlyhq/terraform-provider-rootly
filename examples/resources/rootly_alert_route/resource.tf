@@ -92,14 +92,18 @@ resource "rootly_alert_route" "production_route" {
   }
 
   rules {
-    name = "Owning Service Route"
+    name              = "Owning Service Route"
+    alerts_source_ids = [resource.rootly_alerts_source.monitoring_source.id]
     destinations {
-      target_type  = "dynamic"
-      catalog_type = "Service"
+      target_type          = "dynamic"
+      catalog_type         = "Service"
+      fallback_target_type = "EscalationPolicy"
+      fallback_target_id   = rootly_escalation_policy.production_ep.id
       match_keys {
         property_ref = "builtin:name"
         source_kind  = "payload"
         source_ref   = "$.service"
+        strip_prefix = "svc-"
       }
     }
     condition_groups {
