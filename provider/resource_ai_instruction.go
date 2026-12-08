@@ -15,7 +15,7 @@ import (
 
 func resourceAiInstruction() *schema.Resource {
 	return &schema.Resource{
-		Description:   "Manages the team-wide AI instruction for one surface. Requires a personal or organization API key (team API keys get a 404) and AI instructions enabled for the team; the `sre` surface also needs AI SRE enabled.",
+		Description:   "Manages the team-wide AI instruction for one surface. Requires a personal or organization API key (team API keys get a 404) and AI instructions enabled for the team; the `sre` surface also needs AI SRE enabled. Import with the surface as the ID: `global` or `sre`.",
 		CreateContext: resourceAiInstructionWrite,
 		ReadContext:   resourceAiInstructionRead,
 		UpdateContext: resourceAiInstructionWrite,

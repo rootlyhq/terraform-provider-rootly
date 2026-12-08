@@ -2,12 +2,12 @@
 page_title: "Resource rootly_ai_instruction - terraform-provider-rootly"
 subcategory:
 description: |-
-    Manages the team-wide AI instruction for one surface. Requires a personal or organization API key (team API keys get a 404) and AI instructions enabled for the team; the sre surface also needs AI SRE enabled.
+    Manages the team-wide AI instruction for one surface. Requires a personal or organization API key (team API keys get a 404) and AI instructions enabled for the team; the sre surface also needs AI SRE enabled. Import with the surface as the ID: global or sre.
 ---
 
 # Resource (rootly_ai_instruction)
 
-Manages the team-wide AI instruction for one surface. Requires a personal or organization API key (team API keys get a 404) and AI instructions enabled for the team; the `sre` surface also needs AI SRE enabled.
+Manages the team-wide AI instruction for one surface. Requires a personal or organization API key (team API keys get a 404) and AI instructions enabled for the team; the `sre` surface also needs AI SRE enabled. Import with the surface as the ID: `global` or `sre`.
 
 ## Example Usage
 
@@ -37,7 +37,7 @@ resource "rootly_ai_instruction" "sre" {
 rootly_ai_instruction can be imported using the [`import` command](https://developer.hashicorp.com/terraform/cli/commands/import).
 
 ```sh
-terraform import rootly_ai_instruction.primary sre
+terraform import rootly_ai_instruction.primary a816421c-6ceb-481a-87c4-585e47451f24
 ```
 
 Or using an [`import` block](https://developer.hashicorp.com/terraform/language/import).
@@ -45,11 +45,11 @@ Or using an [`import` block](https://developer.hashicorp.com/terraform/language/
 ```terraform
 import {
   to = rootly_ai_instruction.primary
-  id = "sre"
+  id = "a816421c-6ceb-481a-87c4-585e47451f24"
 }
 ```
 
-The import ID is the surface: `global` or `sre`. A surface still on Rootly's default instruction has nothing to import.
+Locate the resource id in the web app, or retrieve it by listing resources through the API if it's not visible in the web app.
 
 HCL can be generated from the import block using the `-generate-config-out` flag.
 
