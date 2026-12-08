@@ -34,7 +34,7 @@ resource "rootly_incident" "maintenance" {
 - `kind` (String) The kind of the incident. Value must be one of `test`, `test_sub`, `example`, `example_sub`, `normal`, `normal_sub`, `backfilled`, `scheduled`, `scheduled_sub`.
 - `labels` (Map of String) Labels to attach to the incident.
 - `muted_service_ids` (Set of String) The service IDs to mute alerts for during maintenance. Alerts for these services are still triggered and attached to the incident, but won't page responders.
-- `private` (Boolean) Create an incident as private. Value must be one of true or false.
+- `private` (Boolean) Whether the incident is private. Once an incident is private it cannot be made public again, so changing this from `true` to `false` is an error. Value must be one of true or false.
 - `public_title` (String) The public title of the incident.
 - `scheduled_for` (String) Date of when the maintenance begins, in RFC 3339 format.
 - `scheduled_until` (String) Date of when the maintenance ends, in RFC 3339 format.

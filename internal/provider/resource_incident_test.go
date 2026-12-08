@@ -2,6 +2,7 @@ package provider
 
 import (
 	"fmt"
+	"regexp"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
@@ -42,6 +43,39 @@ func TestAccResourceIncident_maintenanceWindow(t *testing.T) {
 			},
 		},
 	})
+}
+
+func TestAccResourceIncident_privateIsOneWay(t *testing.T) {
+	name := acctest.RandomWithPrefix("tf-incident")
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceIncidentPrivateConfig(name, true),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("rootly_incident.test", tfjsonpath.New("private"), knownvalue.Bool(true)),
+				},
+			},
+			{
+				Config:      testAccResourceIncidentPrivateConfig(name, false),
+				ExpectError: regexp.MustCompile("Private incident cannot be made public"),
+			},
+		},
+	})
+}
+
+func testAccResourceIncidentPrivateConfig(name string, private bool) string {
+	return fmt.Sprintf(`
+resource "rootly_incident" "test" {
+  title           = "%s"
+  kind            = "scheduled"
+  scheduled_for   = "2035-01-01T01:00:00Z"
+  scheduled_until = "2035-01-01T02:00:00Z"
+  private         = %t
+}
+`, name, private)
 }
 
 func testAccResourceIncidentConfig(name, extra, muted string) string {

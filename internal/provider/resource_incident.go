@@ -74,9 +74,10 @@ func (r *IncidentResource) Schema(ctx context.Context, _ resource.SchemaRequest,
 				},
 			},
 			"private": schema.BoolAttribute{
-				MarkdownDescription: "Create an incident as private. Value must be one of true or false.",
+				MarkdownDescription: "Whether the incident is private. Once an incident is private it cannot be made public again, so changing this from `true` to `false` is an error. Value must be one of true or false.",
 				Optional:            true,
 				Computed:            true,
+				PlanModifiers:       []planmodifier.Bool{incidentPrivateIsOneWay{}},
 			},
 			"public_title": schema.StringAttribute{
 				MarkdownDescription: "The public title of the incident.",
@@ -231,6 +232,24 @@ func (r *IncidentResource) Delete(ctx context.Context, req resource.DeleteReques
 
 func (r *IncidentResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	resource.ImportStatePassthroughID(ctx, path.Root("id"), req, resp)
+}
+
+// incidentPrivateIsOneWay rejects private = true -> false, which the API cannot undo.
+type incidentPrivateIsOneWay struct{}
+
+func (incidentPrivateIsOneWay) Description(context.Context) string {
+	return "Rejects changing private from true to false."
+}
+
+func (m incidentPrivateIsOneWay) MarkdownDescription(ctx context.Context) string {
+	return m.Description(ctx)
+}
+
+func (incidentPrivateIsOneWay) PlanModifyBool(ctx context.Context, req planmodifier.BoolRequest, resp *planmodifier.BoolResponse) {
+	if req.StateValue.ValueBool() && !req.PlanValue.IsUnknown() && !req.PlanValue.ValueBool() {
+		resp.Diagnostics.AddAttributeError(req.Path, "Private incident cannot be made public",
+			"Once an incident is private it cannot be made public again. Set private = true, or remove the attribute from the configuration.")
+	}
 }
 
 type IncidentResourceModel struct {
