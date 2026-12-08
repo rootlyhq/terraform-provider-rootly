@@ -647,7 +647,8 @@ func resourceAlertsSource() *schema.Resource {
 }
 
 func suppressSeededKibanaUrgencyRules(key, oldValue, newValue string, d *schema.ResourceData) bool {
-	if d.Get("source_type").(string) == "kibana" && !urgencyRulesConfigured(d) {
+	priorSourceType, _ := d.GetChange("source_type")
+	if priorSourceType.(string) == "kibana" && !urgencyRulesConfigured(d) {
 		return true
 	}
 
