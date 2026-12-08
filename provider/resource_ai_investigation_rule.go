@@ -108,7 +108,7 @@ func aiInvestigationRuleFromResourceData(d *schema.ResourceData) *client.AiInves
 	}
 	cooldown := d.Get("cooldown_seconds").(int)
 	rule.CooldownSeconds = &cooldown
-	if position := d.Get("position").(int); position > 0 {
+	if position := d.Get("position").(int); position > 0 && d.HasChange("position") {
 		rule.Position = &position
 	}
 	for _, raw := range d.Get("conditions").(*schema.Set).List() {
