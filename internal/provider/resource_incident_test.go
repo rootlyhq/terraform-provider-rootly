@@ -7,6 +7,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/internal/acctest"
@@ -32,6 +33,15 @@ func TestAccResourceIncident_maintenanceWindow(t *testing.T) {
 				Config: testAccResourceIncidentConfig(name, "scheduled_until = \"2035-01-01T03:00:00Z\"", "[rootly_service.a.id, rootly_service.b.id]"),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(addr, tfjsonpath.New("muted_service_ids"), knownvalue.SetSizeExact(2)),
+				},
+			},
+			{
+				Config: testAccResourceIncidentConfig(name, "scheduled_until = \"2035-01-01T03:00:00Z\"", "[]"),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(addr, tfjsonpath.New("muted_service_ids"), knownvalue.SetExact([]knownvalue.Check{})),
+				},
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PostApplyPostRefresh: []plancheck.PlanCheck{plancheck.ExpectEmptyPlan()},
 				},
 			},
 			{
