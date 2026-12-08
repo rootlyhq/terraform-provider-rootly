@@ -2,10 +2,10 @@ package provider
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"log"
 	"net/http"
-	"os"
 	"regexp"
 	"strings"
 	"testing"
@@ -167,7 +167,6 @@ func TestAccResourceAlertRoute_RemoveConditionable(t *testing.T) {
 }
 
 func TestAccResourceAlertRoute_DynamicDestinations(t *testing.T) {
-	testAccSkipUnlessDynamicAlertRouting(t)
 	resName := "rootly_alert_route.test"
 	rName := acctest.RandomWithPrefix("tf-alert-route")
 	uuidPattern := regexp.MustCompile(`^[0-9a-f-]{36}$`)
@@ -211,24 +210,32 @@ func TestAccResourceAlertRoute_DynamicDestinations(t *testing.T) {
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resName, tfjsonpath.New("rules").AtSliceIndex(0).AtMapKey("destinations"), knownvalue.SetExact([]knownvalue.Check{
 						knownvalue.ObjectExact(map[string]knownvalue.Check{
-							"target_type":  knownvalue.StringExact("dynamic"),
-							"target_id":    knownvalue.StringExact(""),
-							"catalog_type": knownvalue.StringExact("CatalogEntity"),
-							"catalog_id":   knownvalue.StringRegexp(uuidPattern),
+							"target_type":          knownvalue.StringExact("dynamic"),
+							"target_id":            knownvalue.StringExact(""),
+							"catalog_type":         knownvalue.StringExact("CatalogEntity"),
+							"catalog_id":           knownvalue.StringRegexp(uuidPattern),
+							"fallback_target_type": knownvalue.StringExact(""),
+							"fallback_target_id":   knownvalue.StringExact(""),
 							"match_keys": knownvalue.ListExact([]knownvalue.Check{
 								knownvalue.ObjectExact(map[string]knownvalue.Check{
-									"property_ref": knownvalue.StringExact("builtin:name"),
-									"source_kind":  knownvalue.StringExact("payload"),
-									"source_ref":   knownvalue.StringExact("$.service"),
+									"property_ref":      knownvalue.StringExact("builtin:name"),
+									"source_kind":       knownvalue.StringExact("payload"),
+									"source_ref":        knownvalue.StringExact("$.service"),
+									"ignore_case":       knownvalue.Bool(true),
+									"ignore_whitespace": knownvalue.Bool(true),
+									"strip_prefix":      knownvalue.StringExact(""),
+									"strip_suffix":      knownvalue.StringExact(""),
 								}),
 							}),
 						}),
 						knownvalue.ObjectExact(map[string]knownvalue.Check{
-							"target_type":  knownvalue.StringExact("EscalationPolicy"),
-							"target_id":    knownvalue.StringRegexp(uuidPattern),
-							"catalog_type": knownvalue.StringExact(""),
-							"catalog_id":   knownvalue.StringExact(""),
-							"match_keys":   knownvalue.ListExact([]knownvalue.Check{}),
+							"target_type":          knownvalue.StringExact("EscalationPolicy"),
+							"target_id":            knownvalue.StringRegexp(uuidPattern),
+							"catalog_type":         knownvalue.StringExact(""),
+							"catalog_id":           knownvalue.StringExact(""),
+							"fallback_target_type": knownvalue.StringExact(""),
+							"fallback_target_id":   knownvalue.StringExact(""),
+							"match_keys":           knownvalue.ListExact([]knownvalue.Check{}),
 						}),
 					})),
 				},
@@ -262,15 +269,21 @@ func TestAccResourceAlertRoute_DynamicDestinations(t *testing.T) {
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resName, tfjsonpath.New("rules").AtSliceIndex(0).AtMapKey("destinations"), knownvalue.ListExact([]knownvalue.Check{
 						knownvalue.ObjectExact(map[string]knownvalue.Check{
-							"target_type":  knownvalue.StringExact("dynamic"),
-							"target_id":    knownvalue.StringExact(""),
-							"catalog_type": knownvalue.StringExact("Service"),
-							"catalog_id":   knownvalue.StringExact(""),
+							"target_type":          knownvalue.StringExact("dynamic"),
+							"target_id":            knownvalue.StringExact(""),
+							"catalog_type":         knownvalue.StringExact("Service"),
+							"catalog_id":           knownvalue.StringExact(""),
+							"fallback_target_type": knownvalue.StringExact(""),
+							"fallback_target_id":   knownvalue.StringExact(""),
 							"match_keys": knownvalue.ListExact([]knownvalue.Check{
 								knownvalue.ObjectExact(map[string]knownvalue.Check{
-									"property_ref": knownvalue.StringExact("builtin:name"),
-									"source_kind":  knownvalue.StringExact("attribute"),
-									"source_ref":   knownvalue.StringExact("summary"),
+									"property_ref":      knownvalue.StringExact("builtin:name"),
+									"source_kind":       knownvalue.StringExact("attribute"),
+									"source_ref":        knownvalue.StringExact("summary"),
+									"ignore_case":       knownvalue.Bool(true),
+									"ignore_whitespace": knownvalue.Bool(true),
+									"strip_prefix":      knownvalue.StringExact(""),
+									"strip_suffix":      knownvalue.StringExact(""),
 								}),
 							}),
 						}),
@@ -287,7 +300,6 @@ func TestAccResourceAlertRoute_DynamicDestinations(t *testing.T) {
 }
 
 func TestAccResourceAlertRoute_StaticCatalogEntityDestination(t *testing.T) {
-	testAccSkipUnlessDynamicAlertRouting(t)
 	resName := "rootly_alert_route.test"
 	rName := acctest.RandomWithPrefix("tf-alert-route")
 	uuidPattern := regexp.MustCompile(`^[0-9a-f-]{36}$`)
@@ -316,11 +328,13 @@ resource "rootly_catalog_entity" "test" {
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resName, tfjsonpath.New("rules").AtSliceIndex(0).AtMapKey("destinations"), knownvalue.ListExact([]knownvalue.Check{
 						knownvalue.ObjectExact(map[string]knownvalue.Check{
-							"target_type":  knownvalue.StringExact("CatalogEntity"),
-							"target_id":    knownvalue.StringRegexp(uuidPattern),
-							"catalog_type": knownvalue.StringExact(""),
-							"catalog_id":   knownvalue.StringExact(""),
-							"match_keys":   knownvalue.ListExact([]knownvalue.Check{}),
+							"target_type":          knownvalue.StringExact("CatalogEntity"),
+							"target_id":            knownvalue.StringRegexp(uuidPattern),
+							"catalog_type":         knownvalue.StringExact(""),
+							"catalog_id":           knownvalue.StringExact(""),
+							"fallback_target_type": knownvalue.StringExact(""),
+							"fallback_target_id":   knownvalue.StringExact(""),
+							"match_keys":           knownvalue.ListExact([]knownvalue.Check{}),
 						}),
 					})),
 				},
@@ -335,7 +349,6 @@ resource "rootly_catalog_entity" "test" {
 }
 
 func TestAccResourceAlertRoute_NonPaging(t *testing.T) {
-	testAccSkipUnlessDynamicAlertRouting(t)
 	resName := "rootly_alert_route.test"
 	rName := acctest.RandomWithPrefix("tf-alert-route")
 
@@ -437,9 +450,393 @@ func TestAccResourceAlertRoute_UpgradeWithStaticDestinations(t *testing.T) {
 	})
 }
 
-func testAccSkipUnlessDynamicAlertRouting(t *testing.T) {
-	if os.Getenv("ROOTLY_ACC_DYNAMIC_ALERT_ROUTING") == "" {
-		t.Skip("Skipped: dynamic alert routing is not enabled on the CI test org; set ROOTLY_ACC_DYNAMIC_ALERT_ROUTING=1 to run")
+func TestAccResourceAlertRoute_UpdateKeepsUntouchedRules(t *testing.T) {
+	resName := "rootly_alert_route.test"
+	rName := acctest.RandomWithPrefix("tf-alert-route")
+	ruleIDs := map[string]string{}
+	sources := "alerts_source_ids = [rootly_alerts_source.second.id]"
+	config := func(paymentsTeam, ruleSources string) string {
+		return testAccResourceAlertRouteTwoSourcesConfig(rName, fmt.Sprintf(`
+			rules {
+				name     = "Owning service"
+				position = 1
+				%s
+
+				destinations {
+					target_type          = "dynamic"
+					catalog_type         = "Service"
+					fallback_target_type = "EscalationPolicy"
+					fallback_target_id   = rootly_escalation_policy.fallback.id
+
+					match_keys {
+						property_ref = "builtin:name"
+						source_kind  = "payload"
+						source_ref   = "$.service"
+						ignore_case  = false
+						strip_prefix = "svc-"
+					}
+				}
+
+				condition_groups {
+					conditions {
+						property_field_condition_type = "is_one_of"
+						property_field_type           = "payload"
+						property_field_name           = "$.team"
+						property_field_values         = ["infra"]
+					}
+				}
+			}
+
+			rules {
+				name     = "Payments"
+				position = 2
+
+				destinations {
+					target_type = "EscalationPolicy"
+					target_id   = rootly_escalation_policy.test.id
+				}
+
+				condition_groups {
+					conditions {
+						property_field_condition_type = "is_one_of"
+						property_field_type           = "payload"
+						property_field_name           = "$.team"
+						property_field_values         = ["%s"]
+					}
+				}
+			}
+		`, ruleSources, paymentsTeam))
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: config("payments", sources),
+				Check:  testAccRecordAlertRouteRuleIDs(resName, ruleIDs),
+			},
+			{
+				Config: config("billing", sources),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction(resName, plancheck.ResourceActionUpdate),
+					},
+				},
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckAlertRouteRuleIDsKept(resName, ruleIDs),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.fallback_target_type", "EscalationPolicy"),
+					resource.TestCheckResourceAttrPair(resName, "rules.0.destinations.0.fallback_target_id", "rootly_escalation_policy.fallback", "id"),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.match_keys.0.ignore_case", "false"),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.match_keys.0.strip_prefix", "svc-"),
+					resource.TestCheckResourceAttrPair(resName, "rules.0.alerts_source_ids.0", "rootly_alerts_source.second", "id"),
+					resource.TestCheckResourceAttr(resName, "rules.1.condition_groups.0.conditions.0.property_field_values.0", "billing"),
+				),
+			},
+			{
+				ResourceName:      resName,
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+			{
+				Config: config("billing", ""),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckAlertRouteRuleIDsKept(resName, ruleIDs),
+					resource.TestCheckResourceAttr(resName, "rules.0.alerts_source_ids.#", "0"),
+				),
+			},
+		},
+	})
+}
+
+func TestAccResourceAlertRoute_TwoMatchKeysAndClearedSettings(t *testing.T) {
+	resName := "rootly_alert_route.test"
+	rName := acctest.RandomWithPrefix("tf-alert-route")
+	ruleIDs := map[string]string{}
+	sources := "alerts_source_ids = [rootly_alerts_source.second.id]"
+	fallback := `fallback_target_type = "EscalationPolicy"
+					fallback_target_id   = rootly_escalation_policy.fallback.id`
+	config := func(ruleSources, ruleFallback string) string {
+		return testAccResourceAlertRouteTwoSourcesConfig(rName, fmt.Sprintf(`
+			rules {
+				name     = "Owning service in region"
+				position = 1
+				%s
+
+				destinations {
+					target_type  = "dynamic"
+					catalog_type = "Service"
+					%s
+
+					match_keys {
+						property_ref = "builtin:name"
+						source_kind  = "payload"
+						source_ref   = "$.service"
+					}
+
+					match_keys {
+						property_ref = "builtin:external_id"
+						source_kind  = "payload"
+						source_ref   = "$.region"
+					}
+				}
+
+				condition_groups {
+					conditions {
+						property_field_condition_type = "is_one_of"
+						property_field_type           = "payload"
+						property_field_name           = "$.team"
+						property_field_values         = ["infra"]
+					}
+				}
+			}
+		`, ruleSources, ruleFallback))
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: config(sources, fallback),
+				Check: resource.ComposeTestCheckFunc(
+					testAccRecordAlertRouteRuleIDs(resName, ruleIDs),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.match_keys.#", "2"),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.fallback_target_type", "EscalationPolicy"),
+					resource.TestCheckResourceAttr(resName, "rules.0.alerts_source_ids.#", "1"),
+				),
+			},
+			{
+				ResourceName:      resName,
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+			{
+				Config: config("", ""),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckAlertRouteRuleIDsKept(resName, ruleIDs),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.match_keys.#", "2"),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.fallback_target_type", ""),
+					resource.TestCheckResourceAttr(resName, "rules.0.destinations.0.fallback_target_id", ""),
+					resource.TestCheckResourceAttr(resName, "rules.0.alerts_source_ids.#", "0"),
+				),
+			},
+		},
+	})
+}
+
+func TestAccResourceAlertRoute_ReorderRules(t *testing.T) {
+	resName := "rootly_alert_route.test"
+	rName := acctest.RandomWithPrefix("tf-alert-route")
+	ruleIDs := map[string]string{}
+	config := func(names ...string) string {
+		rules := ""
+		for i, name := range names {
+			rules += fmt.Sprintf(`
+			rules {
+				name     = "%[1]s"
+				position = %[2]d
+
+				destinations {
+					target_type = "EscalationPolicy"
+					target_id   = rootly_escalation_policy.test.id
+				}
+
+				condition_groups {
+					conditions {
+						property_field_condition_type = "is_one_of"
+						property_field_type           = "payload"
+						property_field_name           = "$.team"
+						property_field_values         = ["%[1]s"]
+					}
+				}
+			}
+			`, name, i+1)
+		}
+		return testAccResourceAlertRouteRulesConfig(rName, rules+`
+			rules {
+				fallback_rule = true
+
+				destinations {
+					target_type = "Group"
+					target_id   = rootly_team.test.id
+				}
+			}
+		`)
+	}
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:                 func() { testAccPreCheck(t) },
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: config("alpha", "beta"),
+				Check: resource.ComposeTestCheckFunc(
+					testAccRecordAlertRouteRuleIDs(resName, ruleIDs),
+					testAccCheckAlertRoutePositions(resName, map[string]int{"alpha": 1, "beta": 2}),
+				),
+			},
+			{
+				Config: config("gamma", "alpha", "beta"),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckAlertRouteRuleIDsKept(resName, ruleIDs),
+					testAccCheckAlertRoutePositions(resName, map[string]int{"gamma": 1, "alpha": 2, "beta": 3}),
+				),
+			},
+			{
+				Config: config("beta", "alpha", "gamma"),
+				Check: resource.ComposeTestCheckFunc(
+					testAccCheckAlertRouteRuleIDsKept(resName, ruleIDs),
+					testAccCheckAlertRoutePositions(resName, map[string]int{"beta": 1, "alpha": 2, "gamma": 3}),
+				),
+			},
+			{
+				Config:   config("beta", "alpha", "gamma"),
+				PlanOnly: true,
+			},
+		},
+	})
+}
+
+func TestAccResourceAlertRoute_UpgradeWithDynamicDestinations(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-alert-route")
+	config := testAccResourceAlertRouteRulesConfig(rName, `
+		rules {
+			name = "Owning service"
+
+			destinations {
+				target_type  = "dynamic"
+				catalog_type = "Service"
+
+				match_keys {
+					property_ref = "builtin:name"
+					source_kind  = "payload"
+					source_ref   = "$.service"
+				}
+			}
+
+			condition_groups {
+				conditions {
+					property_field_condition_type = "is_one_of"
+					property_field_type           = "payload"
+					property_field_name           = "$.team"
+					property_field_values         = ["infra"]
+				}
+			}
+		}
+
+		rules {
+			fallback_rule = true
+
+			destinations {
+				target_type = "Group"
+				target_id   = rootly_team.test.id
+			}
+		}
+	`)
+
+	resource.Test(t, resource.TestCase{
+		PreCheck: func() { testAccPreCheck(t) },
+		Steps: []resource.TestStep{
+			{
+				ExternalProviders: map[string]resource.ExternalProvider{
+					"rootly": {
+						Source:            "rootlyhq/rootly",
+						VersionConstraint: "5.28.0",
+					},
+				},
+				Config: config,
+			},
+			{
+				ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+				Config:                   config,
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectEmptyPlan(),
+					},
+				},
+			},
+		},
+	})
+}
+
+func testAccAlertRouteRules(s *terraform.State, resName string) ([]map[string]interface{}, error) {
+	rs, ok := s.RootModule().Resources[resName]
+	if !ok {
+		return nil, fmt.Errorf("not found: %s", resName)
+	}
+
+	httpResp, err := acctest.SharedClient.GetAlertRouteWithResponse(context.Background(), rs.Primary.ID, nil)
+	if err != nil {
+		return nil, fmt.Errorf("Error getting alert route, got error: %s", err)
+	} else if httpResp.StatusCode() != http.StatusOK {
+		return nil, fmt.Errorf("Error getting alert route, got status code: %d", httpResp.StatusCode())
+	}
+
+	var body struct {
+		Data struct {
+			Attributes struct {
+				Rules []map[string]interface{} `json:"rules"`
+			} `json:"attributes"`
+		} `json:"data"`
+	}
+	if err := json.Unmarshal(httpResp.Body, &body); err != nil {
+		return nil, fmt.Errorf("Error decoding alert route: %s", err)
+	}
+	return body.Data.Attributes.Rules, nil
+}
+
+func testAccRecordAlertRouteRuleIDs(resName string, ids map[string]string) resource.TestCheckFunc {
+	return func(s *terraform.State) error {
+		rules, err := testAccAlertRouteRules(s, resName)
+		if err != nil {
+			return err
+		}
+		for _, rule := range rules {
+			if rule["fallback_rule"] != true {
+				ids[fmt.Sprint(rule["name"])] = fmt.Sprint(rule["id"])
+			}
+		}
+		return nil
+	}
+}
+
+func testAccCheckAlertRouteRuleIDsKept(resName string, ids map[string]string) resource.TestCheckFunc {
+	return func(s *terraform.State) error {
+		rules, err := testAccAlertRouteRules(s, resName)
+		if err != nil {
+			return err
+		}
+		current := map[string]string{}
+		for _, rule := range rules {
+			current[fmt.Sprint(rule["name"])] = fmt.Sprint(rule["id"])
+		}
+		for name, id := range ids {
+			if current[name] != id {
+				return fmt.Errorf("expected rule %q to keep ID %s, got %q", name, id, current[name])
+			}
+		}
+		return nil
+	}
+}
+
+func testAccCheckAlertRoutePositions(resName string, positions map[string]int) resource.TestCheckFunc {
+	return func(s *terraform.State) error {
+		rules, err := testAccAlertRouteRules(s, resName)
+		if err != nil {
+			return err
+		}
+		for _, rule := range rules {
+			name := fmt.Sprint(rule["name"])
+			want, ok := positions[name]
+			if !ok {
+				continue
+			}
+			if got, _ := rule["position"].(float64); int(got) != want {
+				return fmt.Errorf("expected rule %q at position %d, got %v", name, want, rule["position"])
+			}
+		}
+		return nil
 	}
 }
 
@@ -554,6 +951,43 @@ resource "rootly_alerts_source" "test" {
 resource "rootly_alert_route" "test" {
 	name              = "%[1]s"
 	alerts_source_ids = [rootly_alerts_source.test.id]
+
+	%[2]s
+}
+`, name, rules)
+}
+
+func testAccResourceAlertRouteTwoSourcesConfig(name, rules string) string {
+	return testAccResourceTeamConfig(name, "") + testAccResourceAlertUrgencyConfig(name, name+" description") + fmt.Sprintf(`
+resource "rootly_escalation_policy" "test" {
+	name      = "%[1]s"
+	group_ids = [rootly_team.test.id]
+}
+
+resource "rootly_escalation_policy" "fallback" {
+	name      = "%[1]s-fallback"
+	group_ids = [rootly_team.test.id]
+}
+
+resource "rootly_alerts_source" "test" {
+	depends_on = [rootly_alert_urgency.test]
+
+	name            = "%[1]s"
+	source_type     = "generic_webhook"
+	owner_group_ids = [rootly_team.test.id]
+}
+
+resource "rootly_alerts_source" "second" {
+	depends_on = [rootly_alert_urgency.test]
+
+	name            = "%[1]s-second"
+	source_type     = "generic_webhook"
+	owner_group_ids = [rootly_team.test.id]
+}
+
+resource "rootly_alert_route" "test" {
+	name              = "%[1]s"
+	alerts_source_ids = [rootly_alerts_source.test.id, rootly_alerts_source.second.id]
 
 	%[2]s
 }

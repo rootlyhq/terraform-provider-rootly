@@ -106,14 +106,18 @@ resource "rootly_alert_route" "production_route" {
   }
 
   rules {
-    name = "Owning Service Route"
+    name              = "Owning Service Route"
+    alerts_source_ids = [resource.rootly_alerts_source.monitoring_source.id]
     destinations {
-      target_type  = "dynamic"
-      catalog_type = "Service"
+      target_type          = "dynamic"
+      catalog_type         = "Service"
+      fallback_target_type = "EscalationPolicy"
+      fallback_target_id   = rootly_escalation_policy.production_ep.id
       match_keys {
         property_ref = "builtin:name"
         source_kind  = "payload"
         source_ref   = "$.service"
+        strip_prefix = "svc-"
       }
     }
     condition_groups {
@@ -174,6 +178,7 @@ resource "rootly_alert_route" "production_route" {
 
 Optional:
 
+- `alerts_source_ids` (List of String) The alert sources this rule applies to. Each must be one of the route's `alerts_source_ids`. Leave empty to apply the rule to every source on the route. Can't be set on the fallback rule. Only available when dynamic alert routing is enabled for the organization.
 - `condition_groups` (Block List) Must be specified if `fallback_rule` is `false`. (see [below for nested schema](#nestedblock--rules--condition_groups))
 - `destinations` (Block List) (see [below for nested schema](#nestedblock--rules--destinations))
 - `fallback_rule` (Boolean) Whether this is a fallback rule. Must be `true` if `condition_groups` is not specified.
@@ -212,7 +217,9 @@ Optional:
 
 - `catalog_id` (String) Dynamic destinations only. The custom catalog's ID when `catalog_type` is `CatalogEntity`.
 - `catalog_type` (String) Dynamic destinations only. The catalog the matched entity belongs to: `CatalogEntity` for a custom catalog. Value must be one of `Service`, `Group`, `Functionality`, `CatalogEntity`.
-- `match_keys` (Block List, Max: 1) Dynamic destinations only. How an alert value is matched to a catalog entity property. (see [below for nested schema](#nestedblock--rules--destinations--match_keys))
+- `fallback_target_id` (String) Dynamic destinations only. The ID of the fallback destination. Set together with `fallback_target_type`.
+- `fallback_target_type` (String) Dynamic destinations only. The type of the destination paged when no catalog entity matches, more than one matches, or the lookup fails. Set together with `fallback_target_id`. Only available when dynamic alert routing is enabled for the organization. Value must be one of `Service`, `Group`, `Functionality`, `EscalationPolicy`, `CatalogEntity`.
+- `match_keys` (Block List, Max: 2) Dynamic destinations only. How an alert value is matched to a catalog entity property. A second match key narrows the match to entities that match both. A second match key is only available when dynamic alert routing is enabled for the organization. (see [below for nested schema](#nestedblock--rules--destinations--match_keys))
 - `target_id` (String) The ID of the target. Required for every `target_type` except `dynamic`.
 - `target_type` (String) The type of the target. `CatalogEntity` pages the escalation policy of a custom catalog entity. `dynamic` pages the escalation policy of the catalog entity matched from the alert and takes `catalog_type`, `catalog_id` and `match_keys` instead of `target_id`. `CatalogEntity` and `dynamic` are only available when dynamic alert routing is enabled for the organization. Value must be one of `Service`, `Group`, `Functionality`, `EscalationPolicy`, `CatalogEntity`, `dynamic`.
 
@@ -224,6 +231,13 @@ Required:
 - `property_ref` (String) The catalog property to match: `builtin:<name>` (for example `builtin:name` or `builtin:external_id`) or the ID of a text catalog field.
 - `source_kind` (String) Where the alert value comes from. Value must be one of `payload`, `attribute`, `alert_field`.
 - `source_ref` (String) A JSONPath into the payload for `payload`, an alert attribute name for `attribute`, or an alert field ID for `alert_field`.
+
+Optional:
+
+- `ignore_case` (Boolean) Whether letter case is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.
+- `ignore_whitespace` (Boolean) Whether surrounding whitespace is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.
+- `strip_prefix` (String) Text removed from the start of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.
+- `strip_suffix` (String) Text removed from the end of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.
 
 ## Import
 

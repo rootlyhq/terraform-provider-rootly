@@ -274,6 +274,53 @@ func TestAccResourceAlertRoute_Validation(t *testing.T) {
             alerts_source_ids = ["alert-source-id"]
 
             rules {
+              name = "Static destination with a fallback"
+              fallback_rule = true
+
+              destinations {
+                target_type          = "EscalationPolicy"
+                target_id            = "escalation-policy-id"
+                fallback_target_type = "EscalationPolicy"
+                fallback_target_id   = "fallback-escalation-policy-id"
+              }
+            }
+          }
+        `,
+				ExpectError: regexp.MustCompile("`fallback_target_type` and `fallback_target_id` can only be set on a\\s+`dynamic` destination"),
+			},
+			{
+				Config: `
+          resource "rootly_alert_route" "test" {
+            name              = "Test Alert Route"
+            alerts_source_ids = ["alert-source-id"]
+
+            rules {
+              name = "Dynamic destination with half a fallback"
+              fallback_rule = true
+
+              destinations {
+                target_type          = "dynamic"
+                catalog_type         = "Service"
+                fallback_target_type = "EscalationPolicy"
+
+                match_keys {
+                  property_ref = "builtin:name"
+                  source_kind  = "payload"
+                  source_ref   = "$.service"
+                }
+              }
+            }
+          }
+        `,
+				ExpectError: regexp.MustCompile("`fallback_target_type` and `fallback_target_id` must be set together"),
+			},
+			{
+				Config: `
+          resource "rootly_alert_route" "test" {
+            name              = "Test Alert Route"
+            alerts_source_ids = ["alert-source-id"]
+
+            rules {
               name = "Static catalog entity destination"
               fallback_rule = true
 

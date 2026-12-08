@@ -171,6 +171,16 @@ func resourceAlertRoute() *schema.Resource {
 							Description: "Whether alerts matching this rule are left unpaged. A non-paging rule takes no destinations. Only available when dynamic alert routing is enabled for the organization.",
 						},
 
+						"alerts_source_ids": &schema.Schema{
+							Type: schema.TypeList,
+							Elem: &schema.Schema{
+								Type: schema.TypeString,
+							},
+							Optional:         true,
+							DiffSuppressFunc: tools.EqualIgnoringOrder,
+							Description:      "The alert sources this rule applies to. Each must be one of the route's `alerts_source_ids`. Leave empty to apply the rule to every source on the route. Can't be set on the fallback rule. Only available when dynamic alert routing is enabled for the organization.",
+						},
+
 						"destinations": &schema.Schema{
 							Type:             schema.TypeList,
 							Computed:         false,
@@ -223,8 +233,8 @@ func resourceAlertRoute() *schema.Resource {
 									"match_keys": &schema.Schema{
 										Type:        schema.TypeList,
 										Optional:    true,
-										MaxItems:    1,
-										Description: "Dynamic destinations only. How an alert value is matched to a catalog entity property.",
+										MaxItems:    2,
+										Description: "Dynamic destinations only. How an alert value is matched to a catalog entity property. A second match key narrows the match to entities that match both. A second match key is only available when dynamic alert routing is enabled for the organization.",
 										Elem: &schema.Resource{
 											Schema: map[string]*schema.Schema{
 												"property_ref": &schema.Schema{
@@ -245,8 +255,47 @@ func resourceAlertRoute() *schema.Resource {
 													Required:    true,
 													Description: "A JSONPath into the payload for `payload`, an alert attribute name for `attribute`, or an alert field ID for `alert_field`.",
 												},
+
+												"ignore_case": &schema.Schema{
+													Type:        schema.TypeBool,
+													Optional:    true,
+													Default:     true,
+													Description: "Whether letter case is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.",
+												},
+
+												"ignore_whitespace": &schema.Schema{
+													Type:        schema.TypeBool,
+													Optional:    true,
+													Default:     true,
+													Description: "Whether surrounding whitespace is ignored when matching. Turning it off is only available when dynamic alert routing is enabled for the organization.",
+												},
+
+												"strip_prefix": &schema.Schema{
+													Type:        schema.TypeString,
+													Optional:    true,
+													Description: "Text removed from the start of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.",
+												},
+
+												"strip_suffix": &schema.Schema{
+													Type:        schema.TypeString,
+													Optional:    true,
+													Description: "Text removed from the end of the alert value before matching. Only available when dynamic alert routing is enabled for the organization.",
+												},
 											},
 										},
+									},
+
+									"fallback_target_type": &schema.Schema{
+										Type:         schema.TypeString,
+										Optional:     true,
+										Description:  "Dynamic destinations only. The type of the destination paged when no catalog entity matches, more than one matches, or the lookup fails. Set together with `fallback_target_id`. Only available when dynamic alert routing is enabled for the organization. Value must be one of `Service`, `Group`, `Functionality`, `EscalationPolicy`, `CatalogEntity`.",
+										ValidateFunc: validation.StringInSlice(alertRouteFallbackTargetTypes, false),
+									},
+
+									"fallback_target_id": &schema.Schema{
+										Type:        schema.TypeString,
+										Optional:    true,
+										Description: "Dynamic destinations only. The ID of the fallback destination. Set together with `fallback_target_type`.",
 									},
 								},
 							},
@@ -423,10 +472,8 @@ func resourceAlertRouteCreate(ctx context.Context, d *schema.ResourceData, meta 
 		s.Rules = expandAlertRouteRules(value.([]interface{}))
 	}
 
-	var requestID string
 	if rules := d.Get("rules").([]interface{}); len(rules) > 0 {
-		requestID = polling.GenerateRequestId()
-		s.RequestId = requestID
+		s.RequestId = polling.GenerateRequestId()
 	}
 
 	res, err := c.CreateAlertRoute(s)
@@ -437,27 +484,8 @@ func resourceAlertRouteCreate(ctx context.Context, d *schema.ResourceData, meta 
 	d.SetId(res.ID)
 	tflog.Trace(ctx, fmt.Sprintf("created a alert_route resource: %s", d.Id()))
 
-	if requestID != "" {
-		tflog.Debug(ctx, fmt.Sprintf("Waiting for asynchronous rule creation to complete for alert route %s with request_id %s", d.Id(), requestID))
-
-		checkStatusFunc := func(alertRouteID, requestID string) (*polling.AsyncRuleCreationStatus, error) {
-			clientStatus, err := c.GetAsyncRuleCreationStatus(alertRouteID, requestID)
-			if err != nil {
-				return nil, err
-			}
-
-			return &polling.AsyncRuleCreationStatus{
-				Status: clientStatus.Status,
-				Error:  clientStatus.Error,
-			}, nil
-		}
-
-		err = polling.WaitForAsyncRuleCreation(ctx, d.Id(), requestID, checkStatusFunc)
-		if err != nil {
-			return diag.Errorf("Error waiting for alert route rules to be created: %s", err.Error())
-		}
-
-		tflog.Debug(ctx, fmt.Sprintf("Alert route rules creation completed for %s", d.Id()))
+	if err := waitForAlertRouteRules(ctx, c, d.Id(), s.RequestId); err != nil {
+		return diag.Errorf("Error waiting for alert route rules to be created: %s", err.Error())
 	}
 
 	return resourceAlertRouteRead(ctx, d, meta)
@@ -486,24 +514,7 @@ func resourceAlertRouteRead(ctx context.Context, d *schema.ResourceData, meta in
 	d.Set("owning_team_ids", item.OwningTeamIds)
 
 	if item.Rules != nil {
-		processed_items_rules := make([]map[string]interface{}, 0)
-
-		for _, c := range item.Rules {
-			if rawItem, ok := c.(map[string]interface{}); ok {
-				// Create a new map with only the fields defined in the schema
-				processed_item_rules := map[string]interface{}{
-					"name":             rawItem["name"],
-					"position":         rawItem["position"],
-					"fallback_rule":    rawItem["fallback_rule"],
-					"non_paging":       rawItem["non_paging"],
-					"destinations":     flattenAlertRouteDestinations(rawItem["destinations"]),
-					"condition_groups": rawItem["condition_groups"],
-				}
-				processed_items_rules = append(processed_items_rules, processed_item_rules)
-			}
-		}
-
-		d.Set("rules", processed_items_rules)
+		d.Set("rules", flattenAlertRouteRules(item.Rules))
 	} else {
 		d.Set("rules", nil)
 	}
@@ -540,45 +551,27 @@ func resourceAlertRouteUpdate(ctx context.Context, d *schema.ResourceData, meta 
 		}
 	}
 
-	var requestID string
 	if d.HasChange("rules") {
-		if value, ok := d.GetOk("rules"); value != nil && ok {
-			s.Rules = expandAlertRouteRules(value.([]interface{}))
-			if rules := value.([]interface{}); len(rules) > 0 {
-				requestID = polling.GenerateRequestId()
-				s.RequestId = requestID
-				tflog.Debug(ctx, fmt.Sprintf("Including request_id %s for asynchronous rule update", requestID))
-			}
-		} else {
-			s.Rules = []interface{}{}
+		live, err := c.GetAlertRouteWithNestedIds(d.Id())
+		if err != nil {
+			return diag.Errorf("Error reading alert_route rules: %s", err.Error())
+		}
+		s.Rules = alertRouteRuleChanges(d.Get("rules").([]interface{}), live.Rules, alertRouteConfiguredRulePositions(d))
+		if len(s.Rules) > 0 {
+			s.RequestId = polling.GenerateRequestId()
+			tflog.Debug(ctx, fmt.Sprintf("Including request_id %s for asynchronous rule update", s.RequestId))
 		}
 	}
 
-	_, err := c.UpdateAlertRoute(d.Id(), s)
-	if err != nil {
+	if err := patchAlertRoute(ctx, c, d.Id(), s); err != nil {
 		return diag.Errorf("Error updating alert_route: %s", err.Error())
 	}
 
-	if requestID != "" {
-		tflog.Debug(ctx, fmt.Sprintf("Waiting for asynchronous rule update to complete for alert route %s with request_id %s", d.Id(), requestID))
-
-		checkStatusFunc := func(alertRouteID, requestID string) (*polling.AsyncRuleCreationStatus, error) {
-			clientStatus, err := c.GetAsyncRuleCreationStatus(alertRouteID, requestID)
-			if err != nil {
-				return nil, err
-			}
-			return &polling.AsyncRuleCreationStatus{
-				Status: clientStatus.Status,
-				Error:  clientStatus.Error,
-			}, nil
+	if d.HasChange("rules") {
+		targets := alertRouteRulePositionTargets(d.Get("rules").([]interface{}), alertRouteConfiguredRulePositions(d))
+		if err := alignAlertRouteRulePositions(ctx, c, d.Id(), targets); err != nil {
+			return diag.Errorf("Error ordering alert route rules: %s", err.Error())
 		}
-
-		err = polling.WaitForAsyncRuleCreation(ctx, d.Id(), requestID, checkStatusFunc)
-		if err != nil {
-			return diag.Errorf("Error waiting for alert route rules to be updated: %s", err.Error())
-		}
-
-		tflog.Debug(ctx, fmt.Sprintf("Alert route rules update completed for %s", d.Id()))
 	}
 
 	return resourceAlertRouteRead(ctx, d, meta)
@@ -605,7 +598,72 @@ func resourceAlertRouteDelete(ctx context.Context, d *schema.ResourceData, meta 
 	return nil
 }
 
+func patchAlertRoute(ctx context.Context, c *client.Client, id string, s *client.AlertRoute) error {
+	if _, err := c.PatchAlertRoute(id, s); err != nil {
+		return err
+	}
+	return waitForAlertRouteRules(ctx, c, id, s.RequestId)
+}
+
+func waitForAlertRouteRules(ctx context.Context, c *client.Client, id, requestID string) error {
+	if requestID == "" {
+		return nil
+	}
+
+	tflog.Debug(ctx, fmt.Sprintf("Waiting for asynchronous rule changes on alert route %s with request_id %s", id, requestID))
+
+	checkStatusFunc := func(alertRouteID, requestID string) (*polling.AsyncRuleCreationStatus, error) {
+		clientStatus, err := c.GetAsyncRuleCreationStatus(alertRouteID, requestID)
+		if err != nil {
+			return nil, err
+		}
+		return &polling.AsyncRuleCreationStatus{
+			Status: clientStatus.Status,
+			Error:  clientStatus.Error,
+		}, nil
+	}
+
+	return polling.WaitForAsyncRuleCreation(ctx, id, requestID, checkStatusFunc)
+}
+
+func alignAlertRouteRulePositions(ctx context.Context, c *client.Client, id string, targets map[string]int) error {
+	for range targets {
+		route, err := c.GetAlertRoute(id)
+		if err != nil {
+			return err
+		}
+		move := nextAlertRouteRuleMove(route.Rules, targets)
+		if move == nil {
+			return nil
+		}
+		s := &client.AlertRoute{Rules: []interface{}{move}, RequestId: polling.GenerateRequestId()}
+		if err := patchAlertRoute(ctx, c, id, s); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func alertRouteConfiguredRulePositions(d *schema.ResourceData) map[int]int {
+	positions := map[int]int{}
+	rules := d.GetRawConfig().GetAttr("rules")
+	if !rules.IsKnown() || rules.IsNull() {
+		return positions
+	}
+	for i, rule := range rules.AsValueSlice() {
+		position := rule.GetAttr("position")
+		if !position.IsKnown() || position.IsNull() {
+			continue
+		}
+		value, _ := position.AsBigFloat().Int64()
+		positions[i] = int(value)
+	}
+	return positions
+}
+
 const alertRouteDynamicTargetType = "dynamic"
+
+var alertRouteFallbackTargetTypes = []string{"Service", "Group", "Functionality", "EscalationPolicy", "CatalogEntity"}
 
 func validateAlertRouteDestinationFields(ctx context.Context, req schema.ValidateResourceConfigFuncRequest, resp *schema.ValidateResourceConfigFuncResponse) {
 	rawRules := req.RawConfig.GetAttr("rules")
@@ -644,9 +702,15 @@ func alertRouteDestinationFieldsError(destinationCty cty.Value) string {
 		return ""
 	}
 
+	fallbackTypeSet := alertRouteDestinationFieldIsSet(destinationCty.GetAttr("fallback_target_type"))
+	fallbackIDSet := alertRouteDestinationFieldIsSet(destinationCty.GetAttr("fallback_target_id"))
+
 	if !targetTypeCty.IsNull() && targetTypeCty.AsString() == alertRouteDynamicTargetType {
 		if alertRouteDestinationFieldIsSet(destinationCty.GetAttr("target_id")) {
 			return "`target_id` can't be set on a `dynamic` destination"
+		}
+		if fallbackTypeSet != fallbackIDSet {
+			return "`fallback_target_type` and `fallback_target_id` must be set together"
 		}
 		return ""
 	}
@@ -655,6 +719,9 @@ func alertRouteDestinationFieldsError(destinationCty cty.Value) string {
 		if alertRouteDestinationFieldIsSet(destinationCty.GetAttr(field)) {
 			return "`catalog_type`, `catalog_id` and `match_keys` can only be set on a `dynamic` destination"
 		}
+	}
+	if fallbackTypeSet || fallbackIDSet {
+		return "`fallback_target_type` and `fallback_target_id` can only be set on a `dynamic` destination"
 	}
 	return ""
 }
@@ -681,97 +748,177 @@ var alertRouteConditionNullableFields = []string{
 	"conditionable_id",
 }
 
+var alertRouteConditionFields = []string{
+	"property_field_condition_type",
+	"property_field_name",
+	"property_field_type",
+	"property_field_value",
+	"property_field_values",
+	"alert_urgency_ids",
+	"conditionable_type",
+	"conditionable_id",
+}
+
 func expandAlertRouteRules(rules []interface{}) []interface{} {
-	for _, rule := range rules {
-		ruleMap, ok := rule.(map[string]interface{})
-		if !ok {
-			continue
-		}
-		ruleMap["destinations"] = expandAlertRouteDestinations(ruleMap["destinations"])
-		conditionGroups, _ := ruleMap["condition_groups"].([]interface{})
-		for _, conditionGroup := range conditionGroups {
-			conditionGroupMap, ok := conditionGroup.(map[string]interface{})
-			if !ok {
-				continue
-			}
-			conditions, _ := conditionGroupMap["conditions"].([]interface{})
-			for _, condition := range conditions {
-				conditionMap, ok := condition.(map[string]interface{})
-				if !ok {
-					continue
-				}
-				for _, field := range alertRouteConditionNullableFields {
-					if value, ok := conditionMap[field].(string); ok && value == "" {
-						conditionMap[field] = nil
-					}
-				}
-			}
-		}
+	expanded := make([]interface{}, 0, len(rules))
+	for _, rule := range alertRouteMaps(rules) {
+		expanded = append(expanded, expandAlertRouteRule(rule))
 	}
-	return rules
+	return expanded
+}
+
+func expandAlertRouteRule(rule map[string]interface{}) map[string]interface{} {
+	expanded := map[string]interface{}{
+		"name":             rule["name"],
+		"position":         rule["position"],
+		"fallback_rule":    rule["fallback_rule"],
+		"non_paging":       rule["non_paging"],
+		"destinations":     expandAlertRouteDestinations(rule["destinations"]),
+		"condition_groups": expandAlertRouteConditionGroups(rule["condition_groups"]),
+	}
+	if sources := alertRouteSortedStrings(rule["alerts_source_ids"]); len(sources) > 0 {
+		expanded["alerts_source_ids"] = sources
+	}
+	return expanded
+}
+
+func expandAlertRouteConditionGroups(groups interface{}) []interface{} {
+	items := alertRouteMaps(groups)
+	expanded := make([]interface{}, 0, len(items))
+	for _, group := range items {
+		expanded = append(expanded, expandAlertRouteConditionGroup(group))
+	}
+	return expanded
+}
+
+func expandAlertRouteConditionGroup(group map[string]interface{}) map[string]interface{} {
+	items := alertRouteMaps(group["conditions"])
+	conditions := make([]interface{}, 0, len(items))
+	for _, condition := range items {
+		conditions = append(conditions, expandAlertRouteCondition(condition))
+	}
+	return map[string]interface{}{
+		"position":   group["position"],
+		"conditions": conditions,
+	}
+}
+
+func expandAlertRouteCondition(condition map[string]interface{}) map[string]interface{} {
+	expanded := map[string]interface{}{}
+	for _, field := range alertRouteConditionFields {
+		expanded[field] = condition[field]
+	}
+	for _, field := range alertRouteConditionNullableFields {
+		expanded[field] = alertRouteNilIfBlank(condition[field])
+	}
+	return expanded
 }
 
 func expandAlertRouteDestinations(destinations interface{}) []interface{} {
-	items, _ := destinations.([]interface{})
+	items := alertRouteMaps(destinations)
 	expanded := make([]interface{}, 0, len(items))
-	for _, item := range items {
-		destination, ok := item.(map[string]interface{})
-		if !ok {
-			continue
+	for _, destination := range items {
+		expanded = append(expanded, expandAlertRouteDestination(destination))
+	}
+	return expanded
+}
+
+func expandAlertRouteDestination(destination map[string]interface{}) map[string]interface{} {
+	if destination["target_type"] != alertRouteDynamicTargetType {
+		return map[string]interface{}{
+			"target_type": destination["target_type"],
+			"target_id":   destination["target_id"],
 		}
-		if destination["target_type"] != alertRouteDynamicTargetType {
-			expanded = append(expanded, map[string]interface{}{
-				"target_type": destination["target_type"],
-				"target_id":   destination["target_id"],
-			})
-			continue
+	}
+	return map[string]interface{}{
+		"target_type":          alertRouteDynamicTargetType,
+		"catalog_type":         destination["catalog_type"],
+		"catalog_id":           alertRouteNilIfBlank(destination["catalog_id"]),
+		"match_keys":           expandAlertRouteMatchKeys(destination["match_keys"]),
+		"fallback_target_type": alertRouteNilIfBlank(destination["fallback_target_type"]),
+		"fallback_target_id":   alertRouteNilIfBlank(destination["fallback_target_id"]),
+	}
+}
+
+func expandAlertRouteMatchKeys(matchKeys interface{}) []interface{} {
+	items := alertRouteMaps(matchKeys)
+	expanded := make([]interface{}, 0, len(items))
+	for _, matchKey := range items {
+		values := alertRouteMatchKeyValues(matchKey)
+		normalizers := map[string]interface{}{
+			"ignore_case":       values["ignore_case"],
+			"ignore_whitespace": values["ignore_whitespace"],
 		}
-		var catalogID interface{}
-		if value, ok := destination["catalog_id"].(string); ok && value != "" {
-			catalogID = value
+		for _, affix := range []string{"strip_prefix", "strip_suffix"} {
+			if values[affix] != "" {
+				normalizers[affix] = values[affix]
+			}
 		}
 		expanded = append(expanded, map[string]interface{}{
-			"target_type":  alertRouteDynamicTargetType,
-			"catalog_type": destination["catalog_type"],
-			"catalog_id":   catalogID,
-			"match_keys":   destination["match_keys"],
+			"property_ref": values["property_ref"],
+			"source_kind":  values["source_kind"],
+			"source_ref":   values["source_ref"],
+			"normalizers":  normalizers,
 		})
 	}
 	return expanded
 }
 
-func flattenAlertRouteDestinations(destinations interface{}) []interface{} {
-	items, _ := destinations.([]interface{})
-	flattened := make([]interface{}, 0, len(items))
-	for _, item := range items {
-		destination, ok := item.(map[string]interface{})
-		if !ok {
-			continue
-		}
+func flattenAlertRouteRules(rules []interface{}) []map[string]interface{} {
+	items := alertRouteMaps(rules)
+	flattened := make([]map[string]interface{}, 0, len(items))
+	for _, rule := range items {
 		flattened = append(flattened, map[string]interface{}{
-			"target_type":  destination["target_type"],
-			"target_id":    destination["target_id"],
-			"catalog_type": destination["catalog_type"],
-			"catalog_id":   destination["catalog_id"],
-			"match_keys":   flattenAlertRouteMatchKeys(destination["match_keys"]),
+			"name":              rule["name"],
+			"position":          rule["position"],
+			"fallback_rule":     rule["fallback_rule"],
+			"non_paging":        rule["non_paging"],
+			"alerts_source_ids": alertRouteList(rule["alerts_source_ids"]),
+			"destinations":      flattenAlertRouteDestinations(rule["destinations"]),
+			"condition_groups":  rule["condition_groups"],
+		})
+	}
+	return flattened
+}
+
+func flattenAlertRouteDestinations(destinations interface{}) []interface{} {
+	items := alertRouteMaps(destinations)
+	flattened := make([]interface{}, 0, len(items))
+	for _, destination := range items {
+		flattened = append(flattened, map[string]interface{}{
+			"target_type":          destination["target_type"],
+			"target_id":            destination["target_id"],
+			"catalog_type":         destination["catalog_type"],
+			"catalog_id":           destination["catalog_id"],
+			"match_keys":           flattenAlertRouteMatchKeys(destination["match_keys"]),
+			"fallback_target_type": destination["fallback_target_type"],
+			"fallback_target_id":   destination["fallback_target_id"],
 		})
 	}
 	return flattened
 }
 
 func flattenAlertRouteMatchKeys(matchKeys interface{}) []interface{} {
-	items, _ := matchKeys.([]interface{})
+	items := alertRouteMaps(matchKeys)
 	flattened := make([]interface{}, 0, len(items))
-	for _, item := range items {
-		matchKey, ok := item.(map[string]interface{})
-		if !ok {
-			continue
-		}
-		flattened = append(flattened, map[string]interface{}{
-			"property_ref": matchKey["property_ref"],
-			"source_kind":  matchKey["source_kind"],
-			"source_ref":   matchKey["source_ref"],
-		})
+	for _, matchKey := range items {
+		flattened = append(flattened, alertRouteMatchKeyValues(matchKey))
 	}
 	return flattened
+}
+
+func alertRouteMatchKeyValues(matchKey map[string]interface{}) map[string]interface{} {
+	normalizers, nested := matchKey["normalizers"].(map[string]interface{})
+	if !nested {
+		normalizers = matchKey
+	}
+	return map[string]interface{}{
+		"property_ref":      alertRouteString(matchKey["property_ref"]),
+		"source_kind":       alertRouteString(matchKey["source_kind"]),
+		"source_ref":        alertRouteString(matchKey["source_ref"]),
+		"ignore_case":       normalizers["ignore_case"] != false,
+		"ignore_whitespace": normalizers["ignore_whitespace"] != false,
+		"strip_prefix":      alertRouteString(normalizers["strip_prefix"]),
+		"strip_suffix":      alertRouteString(normalizers["strip_suffix"]),
+	}
 }
