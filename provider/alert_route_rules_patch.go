@@ -258,31 +258,27 @@ func alertRoutePairInOrder(pairs [][2]int, added, removed []int) ([][2]int, []in
 }
 
 func alertRouteRulePositions(desired []interface{}, configured map[int]int) map[int]int {
-	type rankedRule struct {
-		index    int
-		key      int
-		explicit bool
-	}
-	var ranked []rankedRule
+	var explicit, unpositioned []int
 	for i, rule := range alertRouteMaps(desired) {
 		if alertRouteBool(rule["fallback_rule"]) {
 			continue
 		}
-		position, explicit := configured[i]
-		if !explicit {
-			position = len(ranked) + 1
+		if _, ok := configured[i]; ok {
+			explicit = append(explicit, i)
+		} else {
+			unpositioned = append(unpositioned, i)
 		}
-		ranked = append(ranked, rankedRule{index: i, key: position, explicit: explicit})
 	}
-	sort.SliceStable(ranked, func(a, b int) bool {
-		if ranked[a].key != ranked[b].key {
-			return ranked[a].key < ranked[b].key
+	sort.SliceStable(explicit, func(a, b int) bool { return configured[explicit[a]] < configured[explicit[b]] })
+	positions := make(map[int]int, len(explicit)+len(unpositioned))
+	for slot := 1; len(explicit)+len(unpositioned) > 0; slot++ {
+		if len(explicit) > 0 && (configured[explicit[0]] <= slot || len(unpositioned) == 0) {
+			positions[explicit[0]] = slot
+			explicit = explicit[1:]
+			continue
 		}
-		return ranked[a].explicit && !ranked[b].explicit
-	})
-	positions := make(map[int]int, len(ranked))
-	for rank, rule := range ranked {
-		positions[rule.index] = rank + 1
+		positions[unpositioned[0]] = slot
+		unpositioned = unpositioned[1:]
 	}
 	return positions
 }

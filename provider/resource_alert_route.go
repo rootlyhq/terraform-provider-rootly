@@ -628,7 +628,7 @@ func waitForAlertRouteRules(ctx context.Context, c *client.Client, id, requestID
 }
 
 func alignAlertRouteRulePositions(ctx context.Context, c *client.Client, id string, targets map[string]int) error {
-	for moves := 0; moves <= 2*len(targets); moves++ {
+	for moves := 0; ; moves++ {
 		route, err := c.GetAlertRoute(id)
 		if err != nil {
 			return err
@@ -637,12 +637,14 @@ func alignAlertRouteRulePositions(ctx context.Context, c *client.Client, id stri
 		if move == nil {
 			return nil
 		}
+		if moves > 2*len(targets) {
+			return fmt.Errorf("rules did not reach their configured order after %d moves", moves)
+		}
 		s := &client.AlertRoute{Rules: []interface{}{move}, RequestId: polling.GenerateRequestId()}
 		if err := patchAlertRoute(ctx, c, id, s); err != nil {
 			return err
 		}
 	}
-	return fmt.Errorf("rules did not reach their configured order after %d moves", 2*len(targets)+1)
 }
 
 func alertRouteConfiguredRulePositions(d *schema.ResourceData) map[int]int {

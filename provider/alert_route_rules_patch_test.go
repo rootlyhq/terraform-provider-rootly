@@ -296,21 +296,25 @@ func TestNextAlertRouteRuleMove(t *testing.T) {
 }
 
 func TestAlertRouteRulePositions(t *testing.T) {
-	desired := alertRouteTestDesired(t, alertRouteTestConfig())
+	twoRules := alertRouteTestDesired(t, alertRouteTestConfig())
+	threeRules := alertRouteTestDesired(t, []map[string]interface{}{{"name": "Alpha"}, {"name": "Beta"}, {"name": "Gamma"}})
 
 	cases := []struct {
 		name       string
+		desired    []interface{}
 		configured map[int]int
 		want       string
 	}{
-		{name: "without positions the rules keep their config order", configured: map[int]int{}, want: `{"0": 1, "1": 2}`},
-		{name: "configured positions decide the order", configured: map[int]int{0: 2, 1: 1}, want: `{"0": 2, "1": 1}`},
-		{name: "gaps between configured positions close up", configured: map[int]int{0: 4, 1: 2}, want: `{"0": 2, "1": 1}`},
-		{name: "a configured position wins a tie with config order", configured: map[int]int{1: 1}, want: `{"0": 2, "1": 1}`},
+		{name: "without positions the rules keep their config order", desired: twoRules, configured: map[int]int{}, want: `{"0": 1, "1": 2}`},
+		{name: "configured positions decide the order", desired: twoRules, configured: map[int]int{0: 2, 1: 1}, want: `{"0": 2, "1": 1}`},
+		{name: "gaps between configured positions close up", desired: twoRules, configured: map[int]int{0: 4, 1: 2}, want: `{"0": 2, "1": 1}`},
+		{name: "a configured position wins a tie with config order", desired: twoRules, configured: map[int]int{1: 1}, want: `{"0": 2, "1": 1}`},
+		{name: "a configured last position is kept ahead of rules without one", desired: threeRules, configured: map[int]int{0: 3}, want: `{"0": 3, "1": 1, "2": 2}`},
+		{name: "a configured middle position is kept between rules without one", desired: threeRules, configured: map[int]int{0: 2}, want: `{"0": 2, "1": 1, "2": 3}`},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			assertAlertRouteJSON(t, alertRouteRulePositions(desired, tc.configured), tc.want)
+			assertAlertRouteJSON(t, alertRouteRulePositions(tc.desired, tc.configured), tc.want)
 		})
 	}
 }
