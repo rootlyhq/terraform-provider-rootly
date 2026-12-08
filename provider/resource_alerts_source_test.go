@@ -455,3 +455,40 @@ resource "rootly_alerts_source" "test" {
 }
 `, name, sourceType)
 }
+
+func TestAccResourceAlertsSource_Enabled(t *testing.T) {
+	resName := "rootly_alerts_source.test"
+	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+		},
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceAlertsSourceConfigEnabled(alertsSourceName, false),
+				Check:  resource.TestCheckResourceAttr(resName, "enabled", "false"),
+			},
+			{
+				Config: testAccResourceAlertsSourceConfigEnabled(alertsSourceName, true),
+				Check:  resource.TestCheckResourceAttr(resName, "enabled", "true"),
+			},
+			{
+				ResourceName:      resName,
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+		},
+	})
+}
+
+func testAccResourceAlertsSourceConfigEnabled(name string, enabled bool) string {
+	return fmt.Sprintf(`
+resource "rootly_alerts_source" "test" {
+  name        = "%s"
+  source_type = "generic_webhook"
+  enabled     = %t
+}
+`, name, enabled)
+}

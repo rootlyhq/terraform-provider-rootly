@@ -110,6 +110,7 @@ resource "rootly_alerts_source" "example" {
 - `deduplication_key_path` (String) Path to deduplication key. This is a JSON Path to extract the deduplication key from the request body.
 - `deduplication_key_regexp` (String) Regular expression to extract key from value found at key path.
 - `email` (String) The email generated for email alert sources
+- `enabled` (Boolean) Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.
 - `owner_group_ids` (List of String) List of team IDs that will own the alert source
 - `resolution_rule_attributes` (Block List, Max: 1) Provide additional attributes for email alerts source (see [below for nested schema](#nestedblock--resolution_rule_attributes))
 - `source_type` (String) The alert source type. Value must be one of `email`, `app_dynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `google_cloud`, `grafana`, `sentry`, `generic_webhook`, `cloud_watch`, `aws_sns`, `checkly`, `azure`, `new_relic`, `splunk`, `chronosphere`, `app_optics`, `bug_snag`, `honeycomb`, `monte_carlo`, `nagios`, `prtg`.
