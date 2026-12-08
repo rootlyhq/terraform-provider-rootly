@@ -47,8 +47,8 @@ func resourceAlertsSource() *schema.Resource {
 				Sensitive:    false,
 				ForceNew:     true,
 				WriteOnly:    false,
-				Description:  "The alert source type. Value must be one of `email`, `app_dynamics`, `catchpoint`, `datadog`, `dynatrace`, `alertmanager`, `google_cloud`, `grafana`, `sentry`, `generic_webhook`, `cloud_watch`, `aws_sns`, `checkly`, `azure`, `new_relic`, `splunk`, `chronosphere`, `app_optics`, `bug_snag`, `honeycomb`, `monte_carlo`, `nagios`, `prtg`.",
-				ValidateFunc: validation.StringInSlice([]string{"email", "app_dynamics", "catchpoint", "datadog", "dynatrace", "alertmanager", "google_cloud", "grafana", "sentry", "generic_webhook", "cloud_watch", "aws_sns", "checkly", "azure", "new_relic", "splunk", "chronosphere", "app_optics", "bug_snag", "honeycomb", "monte_carlo", "nagios", "prtg"}, false),
+				Description:  "The alert source type. Value must be one of `email`, `app_dynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `google_cloud`, `grafana`, `sentry`, `generic_webhook`, `cloud_watch`, `aws_sns`, `checkly`, `azure`, `new_relic`, `splunk`, `chronosphere`, `app_optics`, `bug_snag`, `honeycomb`, `monte_carlo`, `nagios`, `prtg`.",
+				ValidateFunc: validation.StringInSlice([]string{"email", "app_dynamics", "catchpoint", "cloudflare", "kibana", "datadog", "dynatrace", "alertmanager", "google_cloud", "grafana", "sentry", "generic_webhook", "cloud_watch", "aws_sns", "checkly", "azure", "new_relic", "splunk", "chronosphere", "app_optics", "bug_snag", "honeycomb", "monte_carlo", "nagios", "prtg"}, false),
 			},
 
 			"alert_urgency_id": &schema.Schema{
@@ -133,6 +133,17 @@ func resourceAlertsSource() *schema.Resource {
 				Description: "Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.",
 			},
 
+			"enabled": &schema.Schema{
+				Type:        schema.TypeBool,
+				Computed:    true,
+				Required:    false,
+				Optional:    true,
+				Sensitive:   false,
+				ForceNew:    false,
+				WriteOnly:   false,
+				Description: "Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.",
+			},
+
 			"alert_template_attributes": &schema.Schema{
 				Type:          schema.TypeList,
 				Computed:      true,
@@ -191,8 +202,8 @@ func resourceAlertsSource() *schema.Resource {
 				Sensitive:        false,
 				ForceNew:         false,
 				WriteOnly:        false,
-				Description:      "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload",
-				DiffSuppressFunc: tools.EqualIgnoringOrder,
+				Description:      "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source",
+				DiffSuppressFunc: suppressSeededKibanaUrgencyRules,
 				Elem: &schema.Resource{
 					Schema: map[string]*schema.Schema{
 
@@ -635,6 +646,26 @@ func resourceAlertsSource() *schema.Resource {
 	}
 }
 
+func suppressSeededKibanaUrgencyRules(key, oldValue, newValue string, d *schema.ResourceData) bool {
+	priorSourceType, _ := d.GetChange("source_type")
+	if priorSourceType.(string) == "kibana" && !urgencyRulesConfigured(d) {
+		return true
+	}
+
+	return tools.EqualIgnoringOrder(key, oldValue, newValue, d)
+}
+
+func urgencyRulesConfigured(d *schema.ResourceData) bool {
+	rawConfig := d.GetRawConfig()
+	if rawConfig.IsNull() || !rawConfig.IsKnown() {
+		return true
+	}
+
+	rules := rawConfig.GetAttr("alert_source_urgency_rules_attributes")
+
+	return !rules.IsKnown() || (!rules.IsNull() && rules.LengthInt() > 0)
+}
+
 func resourceAlertsSourceCreate(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
 	c := meta.(*client.Client)
 
@@ -668,6 +699,9 @@ func resourceAlertsSourceCreate(ctx context.Context, d *schema.ResourceData, met
 	}
 	if value, ok := d.GetOkExists("attach_owner_groups_to_alerts"); ok {
 		s.AttachOwnerGroupsToAlerts = tools.Bool(value.(bool))
+	}
+	if value, ok := d.GetOkExists("enabled"); ok {
+		s.Enabled = tools.Bool(value.(bool))
 	}
 	if value, ok := d.GetOkExists("alert_template_attributes"); ok {
 		if valueList, ok := value.([]interface{}); ok && len(valueList) > 0 && valueList[0] != nil {
@@ -743,6 +777,7 @@ func resourceAlertsSourceRead(ctx context.Context, d *schema.ResourceData, meta 
 	d.Set("deduplication_key_regexp", item.DeduplicationKeyRegexp)
 	d.Set("owner_group_ids", item.OwnerGroupIds)
 	d.Set("attach_owner_groups_to_alerts", item.AttachOwnerGroupsToAlerts)
+	d.Set("enabled", item.Enabled)
 	singleton_list_alert_template_attributes := make([]interface{}, 1, 1)
 	processed_item_alert_template_attributes := map[string]interface{}{
 		"title":        item.AlertTemplateAttributes["title"],
@@ -973,6 +1008,9 @@ func resourceAlertsSourceUpdate(ctx context.Context, d *schema.ResourceData, met
 	}
 	if d.HasChange("attach_owner_groups_to_alerts") {
 		s.AttachOwnerGroupsToAlerts = tools.Bool(d.Get("attach_owner_groups_to_alerts").(bool))
+	}
+	if d.HasChange("enabled") {
+		s.Enabled = tools.Bool(d.Get("enabled").(bool))
 	}
 
 	if d.HasChange("alert_template_attributes") {
