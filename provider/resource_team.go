@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/hashicorp/go-cty/cty"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
@@ -263,15 +264,15 @@ func resourceTeam() *schema.Resource {
 						},
 
 						"name": &schema.Schema{
-							Type:        schema.TypeString,
-							Computed:    true,
-							Required:    false,
-							Optional:    true,
-							Sensitive:   false,
-							ForceNew:    false,
-							WriteOnly:   false,
-							Deprecated:  "`name` is resolved by Rootly from `id` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.",
-							Description: "Slack channel name, resolved by Rootly from `id`.",
+							Type:             schema.TypeString,
+							Computed:         true,
+							Required:         false,
+							Optional:         true,
+							Sensitive:        false,
+							ForceNew:         false,
+							WriteOnly:        false,
+							Description:      "Slack channel name. Rootly looks it up from `id`, so any configured value is ignored. It will become read-only in the next major version.",
+							ValidateDiagFunc: warnTeamSlackChannelName,
 						},
 					},
 				},
@@ -869,6 +870,15 @@ func resourceTeamUpdate(ctx context.Context, d *schema.ResourceData, meta interf
 	}
 
 	return resourceTeamRead(ctx, d, meta)
+}
+
+func warnTeamSlackChannelName(_ interface{}, path cty.Path) diag.Diagnostics {
+	return diag.Diagnostics{{
+		Severity:      diag.Warning,
+		Summary:       "Slack channel name is ignored",
+		Detail:        "Rootly looks up the Slack channel name from `id`, so the configured `name` is ignored. Remove `name` from your configuration; it will become read-only in the next major version.",
+		AttributePath: path,
+	}}
 }
 
 // teamSlackChannelIds sends only channel ids so Rootly resolves each name from Slack.

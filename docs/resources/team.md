@@ -109,7 +109,7 @@ Optional:
 Optional:
 
 - `id` (String) Slack channel ID
-- `name` (String, Deprecated) Slack channel name, resolved by Rootly from `id`.
+- `name` (String) Slack channel name. Rootly looks it up from `id`, so any configured value is ignored. It will become read-only in the next major version.
 
 ## Import
 
