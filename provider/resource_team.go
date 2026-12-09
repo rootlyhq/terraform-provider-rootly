@@ -247,7 +247,7 @@ func resourceTeam() *schema.Resource {
 				ForceNew:         false,
 				WriteOnly:        false,
 				Description:      "Slack Channels associated with this team",
-				DiffSuppressFunc: tools.EqualIgnoringOrder,
+				DiffSuppressFunc: tools.EqualIgnoringOrderAndFields([]string{"id"}),
 				Elem: &schema.Resource{
 					Schema: map[string]*schema.Schema{
 
@@ -270,7 +270,8 @@ func resourceTeam() *schema.Resource {
 							Sensitive:   false,
 							ForceNew:    false,
 							WriteOnly:   false,
-							Description: "Slack channel name",
+							Deprecated:  "`name` is resolved by Rootly from `id` and any configured value is ignored. It will become read-only in the next major version; remove it from your configuration.",
+							Description: "Slack channel name, resolved by Rootly from `id`.",
 						},
 					},
 				},
@@ -548,7 +549,7 @@ func resourceTeamCreate(ctx context.Context, d *schema.ResourceData, meta interf
 		s.AlertUrgencyId = value.(string)
 	}
 	if value, ok := d.GetOkExists("slack_channels"); ok {
-		s.SlackChannels = value.([]interface{})
+		s.SlackChannels = teamSlackChannelIds(value.([]interface{}))
 	}
 	if value, ok := d.GetOkExists("slack_aliases"); ok {
 		s.SlackAliases = value.([]interface{})
@@ -799,7 +800,7 @@ func resourceTeamUpdate(ctx context.Context, d *schema.ResourceData, meta interf
 
 	if d.HasChange("slack_channels") {
 		if value, ok := d.GetOk("slack_channels"); value != nil && ok {
-			s.SlackChannels = value.([]interface{})
+			s.SlackChannels = teamSlackChannelIds(value.([]interface{}))
 		} else {
 			s.SlackChannels = []interface{}{}
 		}
@@ -868,6 +869,18 @@ func resourceTeamUpdate(ctx context.Context, d *schema.ResourceData, meta interf
 	}
 
 	return resourceTeamRead(ctx, d, meta)
+}
+
+// teamSlackChannelIds sends only channel ids so Rootly resolves each name from Slack.
+// A computed name in state can belong to a different channel after the list changes.
+func teamSlackChannelIds(channels []interface{}) []interface{} {
+	ids := make([]interface{}, 0, len(channels))
+	for _, c := range channels {
+		if m, ok := c.(map[string]interface{}); ok {
+			ids = append(ids, map[string]interface{}{"id": m["id"]})
+		}
+	}
+	return ids
 }
 
 func resourceTeamDelete(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {

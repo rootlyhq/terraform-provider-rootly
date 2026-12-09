@@ -144,3 +144,43 @@ resource "rootly_team" "test" {
 }
 `, name)
 }
+
+func TestAccResourceTeam_SlackChannelIdOnly(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-team-slack")
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceTeamConfigSlackChannel(rName, ""),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("rootly_team.test", "slack_channels.#", "1"),
+					resource.TestCheckResourceAttr("rootly_team.test", "slack_channels.0.id", "C0TFTEST001"),
+				),
+			},
+			{
+				// name is resolved from id, so a configured name that differs must not cause a diff
+				Config:   testAccResourceTeamConfigSlackChannel(rName, `name = "whatever"`),
+				PlanOnly: true,
+			},
+			{
+				ResourceName:      "rootly_team.test",
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+		},
+	})
+}
+
+func testAccResourceTeamConfigSlackChannel(name, channelName string) string {
+	return fmt.Sprintf(`
+resource "rootly_team" "test" {
+	name = "%s"
+	slack_channels {
+		id = "C0TFTEST001"
+		%s
+	}
+}
+`, name, channelName)
+}
