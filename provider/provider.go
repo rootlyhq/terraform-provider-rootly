@@ -168,6 +168,7 @@ func New(version string) func() *schema.Provider {
 				"rootly_retrospective_process_group_step":                              resourceRetrospectiveProcessGroupStep(),
 				"rootly_sla":                                                           resourceSLA(),
 				"rootly_ai_investigation_rule":                                         resourceAiInvestigationRule(),
+				"rootly_ai_instruction":                                                resourceAiInstruction(),
 				"rootly_alert_group":                                                   resourceAlertGroup(),
 				"rootly_alert_route":                                                   resourceAlertRoute(),
 				"rootly_alerts_source":                                                 resourceAlertsSource(),
