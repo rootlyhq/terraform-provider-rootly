@@ -433,6 +433,20 @@ func TestAccResourceAlertsSource_SecretGenerated(t *testing.T) {
 					statecheck.ExpectKnownValue(resName, tfjsonpath.New("secret"), knownvalue.NotNull()),
 				},
 			},
+			{
+				Config: testAccResourceAlertsSourceConfig(teamName, alertUrgencyName, alertsSourceName, `
+					skip_secret = true
+				`),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resName, tfjsonpath.New("secret"), knownvalue.StringExact("")),
+				},
+			},
+			{
+				Config: testAccResourceAlertsSourceConfig(teamName, alertUrgencyName, alertsSourceName, ""),
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue(resName, tfjsonpath.New("secret"), knownvalue.NotNull()),
+				},
+			},
 		},
 	})
 }
