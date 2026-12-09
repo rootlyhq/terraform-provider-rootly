@@ -113,6 +113,7 @@ resource "rootly_alerts_source" "example" {
 - `enabled` (Boolean) Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.
 - `owner_group_ids` (List of String) List of team IDs that will own the alert source
 - `resolution_rule_attributes` (Block List, Max: 1) Provide additional attributes for email alerts source (see [below for nested schema](#nestedblock--resolution_rule_attributes))
+- `skip_secret` (Boolean) When `true`, `secret` is not stored in Terraform state and is left as an empty string. Read it with the [`rootly_alerts_source_secret`](../ephemeral-resources/alerts_source_secret.md) ephemeral resource instead. Defaults to `false`.
 - `source_type` (String) The alert source type. Value must be one of `email`, `app_dynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `google_cloud`, `grafana`, `sentry`, `generic_webhook`, `cloud_watch`, `aws_sns`, `checkly`, `azure`, `new_relic`, `splunk`, `chronosphere`, `app_optics`, `bug_snag`, `honeycomb`, `monte_carlo`, `nagios`, `prtg`.
 - `sourceable_attributes` (Block List, Max: 1) Provide additional attributes for generic_webhook alerts source (see [below for nested schema](#nestedblock--sourceable_attributes))
 - `status` (String) The status of the alert source. Value must be one of `connected`, `setup_complete`, `setup_incomplete`.
@@ -121,7 +122,7 @@ resource "rootly_alerts_source" "example" {
 ### Read-Only
 
 - `id` (String) The ID of this resource.
-- `secret` (String, Sensitive) The secret used to authenticate non-email alert sources
+- `secret` (String, Sensitive) The secret used to authenticate non-email alert sources. Stored in Terraform state unless `skip_secret` is set; use the [`rootly_alerts_source_secret`](../ephemeral-resources/alerts_source_secret.md) ephemeral resource to read it without storing it.
 
 <a id="nestedblock--alert_source_fields_attributes"></a>
 ### Nested Schema for `alert_source_fields_attributes`

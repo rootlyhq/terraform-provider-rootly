@@ -5,6 +5,7 @@ import (
 	"os"
 
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
+	"github.com/hashicorp/terraform-plugin-framework/ephemeral"
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -24,6 +25,7 @@ type RootlyProviderData struct {
 }
 
 var _ provider.Provider = &RootlyProvider{}
+var _ provider.ProviderWithEphemeralResources = &RootlyProvider{}
 
 type RootlyProvider struct {
 	version string
@@ -87,6 +89,7 @@ func (p *RootlyProvider) Configure(ctx context.Context, req provider.ConfigureRe
 
 	resp.ResourceData = providerData
 	resp.DataSourceData = providerData
+	resp.EphemeralResourceData = providerData
 }
 
 // DataSources implements provider.Provider.
@@ -109,6 +112,13 @@ func (p *RootlyProvider) Resources(ctx context.Context) []func() resource.Resour
 		NewScheduleRotationResource,
 		NewUserIncidentResponseRoleResource,
 	)
+}
+
+// EphemeralResources implements provider.ProviderWithEphemeralResources.
+func (p *RootlyProvider) EphemeralResources(ctx context.Context) []func() ephemeral.EphemeralResource {
+	return []func() ephemeral.EphemeralResource{
+		NewAlertsSourceSecretEphemeralResource,
+	}
 }
 
 func New(version string) func() provider.Provider {
