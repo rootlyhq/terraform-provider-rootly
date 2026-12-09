@@ -2,6 +2,7 @@ package provider
 
 import (
 	"fmt"
+	"regexp"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/acctest"
@@ -152,4 +153,64 @@ resource "rootly_status_page" "test" {
   allow_rss_atom_feeds    = %t
 }
 `, name, email, sms, rss)
+}
+
+func TestAccResourceStatusPage_publicationAndHistorySettings(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-status-page")
+	address := "rootly_status_page.test"
+
+	resource.Test(t, resource.TestCase{
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceStatusPagePublicationConfig(rName, "draft", 0),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(address, "allow_page_subscriptions", "false"),
+					resource.TestCheckResourceAttr(address, "allow_incident_subscriptions", "true"),
+					resource.TestCheckResourceAttr(address, "incident_history_window", "last_30_days"),
+					resource.TestCheckResourceAttr(address, "resolved_incident_banner_hours", "0"),
+					resource.TestCheckResourceAttr(address, "publication_status", "draft"),
+					resource.TestCheckResourceAttr(address, "enabled", "false"),
+				),
+			},
+			{
+				Config:   testAccResourceStatusPagePublicationConfig(rName, "draft", 0),
+				PlanOnly: true,
+			},
+			{
+				Config: testAccResourceStatusPagePublicationConfig(rName, "active", 24),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(address, "publication_status", "active"),
+					resource.TestCheckResourceAttr(address, "enabled", "true"),
+					resource.TestCheckResourceAttr(address, "resolved_incident_banner_hours", "24"),
+				),
+			},
+			{
+				Config:   testAccResourceStatusPagePublicationConfig(rName, "active", 24),
+				PlanOnly: true,
+			},
+			{
+				Config:      testAccResourceStatusPagePublicationConfig(rName, "draft", 24),
+				ExpectError: regexp.MustCompile(`can't return to draft`),
+			},
+			{
+				Config: testAccResourceStatusPagePublicationConfig(rName, "active", 24),
+				Check:  resource.TestCheckResourceAttr(address, "publication_status", "active"),
+			},
+		},
+	})
+}
+
+func testAccResourceStatusPagePublicationConfig(name, publicationStatus string, bannerHours int) string {
+	return fmt.Sprintf(`
+resource "rootly_status_page" "test" {
+  title                          = "%s"
+  allow_page_subscriptions       = false
+  allow_incident_subscriptions   = true
+  incident_history_window        = "last_30_days"
+  resolved_incident_banner_hours = %d
+  publication_status             = "%s"
+}
+`, name, bannerHours, publicationStatus)
 }
