@@ -110,7 +110,9 @@ func (r *ScheduleRotationResource) Schema(ctx context.Context, _ resource.Schema
 				MarkdownDescription: "A valid IANA time zone name.",
 				Optional:            true,
 				Computed:            true,
-				Default:             stringdefault.StaticString("Etc/UTC"),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
+				},
 			},
 			"start_time": schema.StringAttribute{
 				MarkdownDescription: "ISO8601 date and time when rotation starts. Shifts will only be created after this time.",
