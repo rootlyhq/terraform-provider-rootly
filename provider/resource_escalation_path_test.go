@@ -644,7 +644,7 @@ resource "rootly_escalation_path" "notification_type" {
 func TestAccResourceEscalationPathInitialDelayPreservedOnUpdate(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-ep")
 
-	resource.UnitTest(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
 		},
