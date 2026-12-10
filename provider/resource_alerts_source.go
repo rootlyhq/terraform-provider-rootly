@@ -618,7 +618,13 @@ func resourceAlertsSource() *schema.Resource {
 				Sensitive:   true,
 				ForceNew:    false,
 				WriteOnly:   false,
-				Description: "The secret used to authenticate non-email alert sources",
+				Description: "The secret used to authenticate non-email alert sources. Stored in Terraform state unless `skip_secret` is set; use the [`rootly_alerts_source_secret`](../ephemeral-resources/alerts_source_secret.md) ephemeral resource to read it without storing it.",
+			},
+
+			"skip_secret": &schema.Schema{
+				Type:        schema.TypeBool,
+				Optional:    true,
+				Description: "When `true`, `secret` is not stored in Terraform state and is left as an empty string. Read it with the [`rootly_alerts_source_secret`](../ephemeral-resources/alerts_source_secret.md) ephemeral resource instead. Defaults to `false`.",
 			},
 
 			"email": &schema.Schema{
@@ -964,7 +970,12 @@ func resourceAlertsSourceRead(ctx context.Context, d *schema.ResourceData, meta 
 	}
 
 	d.Set("status", item.Status)
-	d.Set("secret", item.Secret)
+	// Zero value keeps the secret, so existing and imported state behave as before.
+	if d.Get("skip_secret").(bool) {
+		d.Set("secret", nil)
+	} else {
+		d.Set("secret", item.Secret)
+	}
 	d.Set("email", item.Email)
 	d.Set("webhook_endpoint", item.WebhookEndpoint)
 
@@ -1060,9 +1071,12 @@ func resourceAlertsSourceUpdate(ctx context.Context, d *schema.ResourceData, met
 		s.WebhookEndpoint = d.Get("webhook_endpoint").(string)
 	}
 
-	_, err := c.UpdateAlertsSource(d.Id(), s)
-	if err != nil {
-		return diag.Errorf("Error updating alerts_source: %s", err.Error())
+	// skip_secret is Terraform-only; skip the API call when it is the only change.
+	if d.HasChangesExcept("skip_secret") {
+		_, err := c.UpdateAlertsSource(d.Id(), s)
+		if err != nil {
+			return diag.Errorf("Error updating alerts_source: %s", err.Error())
+		}
 	}
 
 	return resourceAlertsSourceRead(ctx, d, meta)
