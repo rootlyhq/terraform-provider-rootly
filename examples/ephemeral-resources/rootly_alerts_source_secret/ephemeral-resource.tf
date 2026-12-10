@@ -1,5 +1,7 @@
 resource "rootly_alerts_source" "example" {
-  name = "Example alert source"
+  name        = "Example alert source"
+  source_type = "generic_webhook"
+  skip_secret = true
 }
 
 ephemeral "rootly_alerts_source_secret" "example" {
