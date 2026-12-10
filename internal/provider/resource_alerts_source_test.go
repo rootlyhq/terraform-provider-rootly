@@ -9,6 +9,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/hashicorp/terraform-plugin-testing/compare"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
@@ -416,6 +417,11 @@ func TestAccResourceAlertsSource_SecretGenerated(t *testing.T) {
 	alertUrgencyName := acctest.RandomWithPrefix("tf-alert-urgency")
 	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
 
+	// The default source type is email, which has no secret.
+	webhook := `source_type = "generic_webhook"`
+	// The secret must survive a skip_secret round trip unchanged.
+	sameSecret := statecheck.CompareValue(compare.ValuesSame())
+
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
@@ -428,23 +434,25 @@ func TestAccResourceAlertsSource_SecretGenerated(t *testing.T) {
 				ExpectError: acctest.ExpectLiteralErrors(`Can't configure a value for "secret": its value will be decided automatically based on the result of applying this configuration.`),
 			},
 			{
-				Config: testAccResourceAlertsSourceConfig(teamName, alertUrgencyName, alertsSourceName, ""),
+				Config: testAccResourceAlertsSourceConfig(teamName, alertUrgencyName, alertsSourceName, webhook),
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue(resName, tfjsonpath.New("secret"), knownvalue.NotNull()),
+					statecheck.ExpectKnownValue(resName, tfjsonpath.New("secret"), knownvalue.StringRegexp(regexp.MustCompile(`^.+$`))),
+					sameSecret.AddStateValue(resName, tfjsonpath.New("secret")),
 				},
 			},
 			{
 				Config: testAccResourceAlertsSourceConfig(teamName, alertUrgencyName, alertsSourceName, `
 					skip_secret = true
-				`),
+				`+webhook),
 				ConfigStateChecks: []statecheck.StateCheck{
 					statecheck.ExpectKnownValue(resName, tfjsonpath.New("secret"), knownvalue.StringExact("")),
 				},
 			},
 			{
-				Config: testAccResourceAlertsSourceConfig(teamName, alertUrgencyName, alertsSourceName, ""),
+				Config: testAccResourceAlertsSourceConfig(teamName, alertUrgencyName, alertsSourceName, webhook),
 				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue(resName, tfjsonpath.New("secret"), knownvalue.NotNull()),
+					statecheck.ExpectKnownValue(resName, tfjsonpath.New("secret"), knownvalue.StringRegexp(regexp.MustCompile(`^.+$`))),
+					sameSecret.AddStateValue(resName, tfjsonpath.New("secret")),
 				},
 			},
 		},

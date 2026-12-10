@@ -1,12 +1,14 @@
 package provider
 
 import (
+	"regexp"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 	"github.com/hashicorp/terraform-plugin-testing/compare"
 	"github.com/hashicorp/terraform-plugin-testing/echoprovider"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/statecheck"
 	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 	"github.com/hashicorp/terraform-plugin-testing/tfversion"
@@ -29,7 +31,7 @@ func TestAccEphemeralResourceAlertsSourceSecret(t *testing.T) {
 		},
 		Steps: []resource.TestStep{
 			{
-				Config: testAccResourceAlertsSourceConfig(teamName, alertUrgencyName, alertsSourceName, "") + `
+				Config: testAccResourceAlertsSourceConfig(teamName, alertUrgencyName, alertsSourceName, `source_type = "generic_webhook"`) + `
 ephemeral "rootly_alerts_source_secret" "test" {
 	id = rootly_alerts_source.test.id
 }
@@ -41,6 +43,7 @@ provider "echo" {
 resource "echo" "test" {}
 `,
 				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("echo.test", tfjsonpath.New("data"), knownvalue.StringRegexp(regexp.MustCompile(`^.+$`))),
 					statecheck.CompareValuePairs(
 						"echo.test", tfjsonpath.New("data"),
 						"rootly_alerts_source.test", tfjsonpath.New("secret"),
