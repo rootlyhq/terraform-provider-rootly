@@ -1,0 +1,37 @@
+---
+page_title: "{{.Type}} {{.Name}} - {{.RenderedProviderName}}"
+subcategory:
+description: |-
+  {{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# {{.Type}} ({{.Name}})
+
+{{ .Description | trimspace }}
+
+{{ if .HasExample -}}
+## Example Usage
+
+{{ codefile "shell" .ExampleFile }}
+{{- end }}
+
+{{ .SchemaMarkdown | trimspace }}
+
+## Import
+
+{{.Name}} can be imported using the [`import` command](https://developer.hashicorp.com/terraform/cli/commands/import), with the alert group IDs as a comma-separated list.
+
+```sh
+terraform import {{.Name}}.main a816421c-6ceb-481a-87c4-585e47451f24,0d3c9e2a-4f6b-4c1e-9b7a-2f5e8c1d3a64
+```
+
+Or using an [`import` block](https://developer.hashicorp.com/terraform/language/import).
+
+```terraform
+import {
+  to = {{.Name}}.main
+  id = "a816421c-6ceb-481a-87c4-585e47451f24,0d3c9e2a-4f6b-4c1e-9b7a-2f5e8c1d3a64"
+}
+```
+
+The order in state is read from the alert groups' current positions, so the order of the IDs in the import ID does not matter.
