@@ -158,7 +158,7 @@ func (r *ScheduleRotationResource) Schema(ctx context.Context, _ resource.Schema
 			},
 			"schedule_rotation_members": schema.SetNestedBlock{
 				CustomType:          supertypes.NewSetNestedObjectTypeOf[ScheduleRotationResourceScheduleRotationMemberModel](ctx),
-				MarkdownDescription: "Schedule rotation members. You can only add schedule rotation members if your account has schedule nesting feature enabled.",
+				MarkdownDescription: "Schedule rotation members.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
 						"member_id": schema.StringAttribute{
