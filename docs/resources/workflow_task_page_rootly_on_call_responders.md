@@ -42,13 +42,13 @@ Optional:
 
 - `create_new_alert` (Boolean) When true, always create a new alert instead of re-paging the alert that triggered the workflow. Value must be one of true or false
 - `description` (String) Alert description
-- `escalation_note` (String)
-- `escalation_policy_target` (Map of String) Map must contain two fields, `id` and `name`.
-- `functionality_target` (Map of String) Map must contain two fields, `id` and `name`.
-- `group_target` (Map of String) Map must contain two fields, `id` and `name`.
-- `service_target` (Map of String) Map must contain two fields, `id` and `name`.
+- `escalation_note` (String) Note sent to responders with the page. Supports Liquid. Defaults to the alert description when blank
+- `escalation_policy_target` (Map of String) Map must contain two fields, `id` and `name`. Escalation policy to page. Set only one target per task. `id` is an escalation policy ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label.
+- `functionality_target` (Map of String) Map must contain two fields, `id` and `name`. Functionality to page. Set only one target per task. `id` is a functionality ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label. To page all functionalities attached to the incident, use id `{{ incident.raw_functionalities | map: "id" | join: "," }}` and name `All Attached Functionalities`. To page only functionalities newly attached in this workflow run, use id `{{ workflow_run.newly_added_functionalities | map: "id" | join: "," }}` and name `Newly Attached Functionalities`.
+- `group_target` (Map of String) Map must contain two fields, `id` and `name`. Team to page. Set only one target per task. `id` is a team ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label. To page all teams attached to the incident, use id `{{ incident.raw_groups | map: "id" | join: "," }}` and name `All Attached Teams`. To page only teams newly attached in this workflow run, use id `{{ workflow_run.newly_added_groups | map: "id" | join: "," }}` and name `Newly Attached Teams`.
+- `service_target` (Map of String) Map must contain two fields, `id` and `name`. Service to page. Set only one target per task. `id` is a service ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label. To page all services attached to the incident, use id `{{ incident.raw_services | map: "id" |  join: "," }}` and name `All Attached Services`. To page only services newly attached in this workflow run, use id `{{ workflow_run.newly_added_services | map: "id" | join: "," }}` and name `Newly Attached Services`.
 - `task_type` (String)
-- `user_target` (Map of String) Map must contain two fields, `id` and `name`.
+- `user_target` (Map of String) Map must contain two fields, `id` and `name`. User to page. Set only one target per task. `id` is a user ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label.
 
 ## Import
 
