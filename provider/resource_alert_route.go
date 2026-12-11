@@ -141,15 +141,24 @@ func resourceAlertRoute() *schema.Resource {
 							Description: "The name of the alert routing rule",
 						},
 
-						"position": &schema.Schema{
-							Type:        schema.TypeInt,
+						"id": &schema.Schema{
+							Type:        schema.TypeString,
 							Computed:    true,
-							Required:    false,
-							Optional:    true,
-							Sensitive:   false,
-							ForceNew:    false,
-							WriteOnly:   false,
-							Description: "The position of the alert routing rule for ordering evaluation",
+							Description: "The ID of the alert routing rule",
+						},
+
+						"position": &schema.Schema{
+							Type:       schema.TypeInt,
+							Computed:   true,
+							Required:   false,
+							Optional:   true,
+							Sensitive:  false,
+							ForceNew:   false,
+							WriteOnly:  false,
+							Deprecated: "Ignored: rules are evaluated in the order of the `rules` blocks, with the fallback rule last. Remove this attribute.",
+							// The provider derives position from block order, so a configured value never applies.
+							DiffSuppressFunc: func(k, oldValue, newValue string, d *schema.ResourceData) bool { return true },
+							Description:      "The 1-based position of the alert routing rule in evaluation order, derived from the order of the `rules` blocks",
 						},
 
 						"fallback_rule": &schema.Schema{
@@ -541,6 +550,7 @@ func resourceAlertRouteRead(ctx context.Context, d *schema.ResourceData, meta in
 			if rawItem, ok := c.(map[string]interface{}); ok {
 				// Create a new map with only the fields defined in the schema
 				processed_item_rules := map[string]interface{}{
+					"id":                rawItem["id"],
 					"name":              rawItem["name"],
 					"position":          rawItem["position"],
 					"fallback_rule":     rawItem["fallback_rule"],
@@ -743,10 +753,16 @@ var alertRouteConditionNullableFields = []string{
 }
 
 func expandAlertRouteRules(rules []interface{}) []interface{} {
-	for _, rule := range rules {
+	for i, rule := range rules {
 		ruleMap, ok := rule.(map[string]interface{})
 		if !ok {
 			continue
+		}
+		// Block order is evaluation order; the server renumbers from 1 and keeps the fallback rule last.
+		ruleMap["position"] = i + 1
+		// Sending the ID makes the server update the rule in place instead of replacing every rule.
+		if id, _ := ruleMap["id"].(string); id == "" {
+			delete(ruleMap, "id")
 		}
 		ruleMap["destinations"] = expandAlertRouteDestinations(ruleMap["destinations"])
 		if len(alertRouteList(ruleMap["alerts_source_ids"])) == 0 {
