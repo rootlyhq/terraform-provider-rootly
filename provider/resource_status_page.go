@@ -141,6 +141,20 @@ func resourceStatusPage() *schema.Resource {
 				Description: "Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false",
 			},
 
+			"allow_page_subscriptions": &schema.Schema{
+				Type:        schema.TypeBool,
+				Computed:    true,
+				Optional:    true,
+				Description: "Allow visitors to subscribe to all status page updates. Value must be one of true or false",
+			},
+
+			"allow_incident_subscriptions": &schema.Schema{
+				Type:        schema.TypeBool,
+				Computed:    true,
+				Optional:    true,
+				Description: "Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false",
+			},
+
 			"show_uptime": &schema.Schema{
 				Type:        schema.TypeBool,
 				Computed:    true,
@@ -161,6 +175,22 @@ func resourceStatusPage() *schema.Resource {
 				ForceNew:    false,
 				WriteOnly:   false,
 				Description: "Show uptime over x days. Value must be one of `30`, `60`, `90`.",
+			},
+
+			"incident_history_window": &schema.Schema{
+				Type:         schema.TypeString,
+				Computed:     true,
+				Optional:     true,
+				Description:  "How far back resolved incidents and completed maintenances are shown. Value must be one of `all`, `last_90_days`, `last_30_days`, `last_7_days`, `none`.",
+				ValidateFunc: validation.StringInSlice([]string{"all", "last_90_days", "last_30_days", "last_7_days", "none"}, false),
+			},
+
+			"resolved_incident_banner_hours": &schema.Schema{
+				Type:         schema.TypeInt,
+				Computed:     true,
+				Optional:     true,
+				Description:  "Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.",
+				ValidateFunc: validation.IntBetween(0, 24),
 			},
 
 			"success_message": &schema.Schema{
@@ -275,6 +305,64 @@ func resourceStatusPage() *schema.Resource {
 				WriteOnly:    false,
 				Description:  "SAML name identifier format. Value must be one of `urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress`, `urn:oasis:names:tc:SAML:2.0:nameid-format:persistent`, `urn:oasis:names:tc:SAML:2.0:nameid-format:transient`, `urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified`.",
 				ValidateFunc: validation.StringInSlice([]string{"urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress", "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent", "urn:oasis:names:tc:SAML:2.0:nameid-format:transient", "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified"}, false),
+			},
+
+			"saml_idp_entity_id": &schema.Schema{
+				Type:         schema.TypeString,
+				Computed:     true,
+				Optional:     true,
+				Description:  "SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.",
+				ValidateFunc: validation.StringLenBetween(0, 2048),
+			},
+
+			"saml_configuration_id": &schema.Schema{
+				Type:        schema.TypeString,
+				Computed:    true,
+				Optional:    true,
+				Description: "ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.",
+			},
+
+			"saml_access_rules": &schema.Schema{
+				Type:        schema.TypeList,
+				Computed:    true,
+				Optional:    true,
+				MaxItems:    10,
+				Description: "Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.",
+				Elem: &schema.Resource{
+					Schema: map[string]*schema.Schema{
+						"claim": &schema.Schema{
+							Type:         schema.TypeString,
+							Optional:     true,
+							Description:  "SAML attribute name. Required for is_any_of.",
+							ValidateFunc: validation.StringLenBetween(0, 255),
+						},
+						"operator": &schema.Schema{
+							Type:         schema.TypeString,
+							Required:     true,
+							Description:  "is_any_of matches attribute values; email_domain_is_any_of matches the domain of the email NameID, not email attributes. Value must be one of `is_any_of`, `email_domain_is_any_of`.",
+							ValidateFunc: validation.StringInSlice([]string{"is_any_of", "email_domain_is_any_of"}, false),
+						},
+						"values": &schema.Schema{
+							Type:        schema.TypeList,
+							Required:    true,
+							MinItems:    1,
+							MaxItems:    500,
+							Description: "Accepted values",
+							Elem: &schema.Schema{
+								Type:         schema.TypeString,
+								ValidateFunc: validation.StringLenBetween(1, 255),
+							},
+						},
+					},
+				},
+			},
+
+			"saml_access_rules_match": &schema.Schema{
+				Type:         schema.TypeString,
+				Computed:     true,
+				Optional:     true,
+				Description:  "Whether all rules or any rule must match. Value must be one of `all`, `any`.",
+				ValidateFunc: validation.StringInSlice([]string{"all", "any"}, false),
 			},
 
 			"section_order": &schema.Schema{
@@ -413,15 +501,73 @@ func resourceStatusPage() *schema.Resource {
 			},
 
 			"enabled": &schema.Schema{
-				Type:      schema.TypeBool,
-				Default:   true,
-				Optional:  true,
-				Sensitive: false,
-				ForceNew:  false,
-				WriteOnly: false,
+				Type:             schema.TypeBool,
+				Default:          true,
+				Optional:         true,
+				Sensitive:        false,
+				ForceNew:         false,
+				WriteOnly:        false,
+				DiffSuppressFunc: suppressEnabledWithPublicationStatus,
+			},
+
+			"publication_status": &schema.Schema{
+				Type:          schema.TypeString,
+				Computed:      true,
+				Optional:      true,
+				ConflictsWith: []string{"enabled"},
+				Description:   "Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of `draft`, `active`, `unpublished`.",
+				ValidateFunc:  validation.StringInSlice([]string{"draft", "active", "unpublished"}, false),
 			},
 		},
 	}
+}
+
+func statusPagePublicationStatusConfigured(d *schema.ResourceData) bool {
+	config := d.GetRawConfig()
+	return !config.IsNull() && config.IsKnown() && !config.GetAttr("publication_status").IsNull()
+}
+
+func suppressEnabledWithPublicationStatus(_, _, _ string, d *schema.ResourceData) bool {
+	return statusPagePublicationStatusConfigured(d)
+}
+
+func expandStatusPageSamlAccessRules(value interface{}) []interface{} {
+	items := value.([]interface{})
+	rules := make([]interface{}, 0, len(items))
+	for _, item := range items {
+		attrs, ok := item.(map[string]interface{})
+		if !ok {
+			continue
+		}
+		rule := map[string]interface{}{
+			"operator": attrs["operator"],
+			"values":   attrs["values"],
+		}
+		if claim, _ := attrs["claim"].(string); claim != "" {
+			rule["claim"] = claim
+		}
+		rules = append(rules, rule)
+	}
+	return rules
+}
+
+func flattenStatusPageSamlAccessRules(rules []interface{}) []interface{} {
+	flattened := make([]interface{}, 0, len(rules))
+	for _, item := range rules {
+		rule, ok := item.(map[string]interface{})
+		if !ok {
+			continue
+		}
+		claim, _ := rule["claim"].(string)
+		operator, _ := rule["operator"].(string)
+		values, _ := rule["values"].([]interface{})
+		flattened = append(flattened, map[string]interface{}{
+			"claim":    claim,
+			"operator": operator,
+			"values":   values,
+		})
+	}
+	return flattened
 }
 
 func resourceStatusPageCreate(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
@@ -461,11 +607,23 @@ func resourceStatusPageCreate(ctx context.Context, d *schema.ResourceData, meta 
 	if value, ok := d.GetOkExists("allow_rss_atom_feeds"); ok {
 		s.AllowRssAtomFeeds = tools.Bool(value.(bool))
 	}
+	if value, ok := d.GetOkExists("allow_page_subscriptions"); ok {
+		s.AllowPageSubscriptions = tools.Bool(value.(bool))
+	}
+	if value, ok := d.GetOkExists("allow_incident_subscriptions"); ok {
+		s.AllowIncidentSubscriptions = tools.Bool(value.(bool))
+	}
 	if value, ok := d.GetOkExists("show_uptime"); ok {
 		s.ShowUptime = tools.Bool(value.(bool))
 	}
 	if value, ok := d.GetOkExists("show_uptime_last_days"); ok {
 		s.ShowUptimeLastDays = value.(int)
+	}
+	if value, ok := d.GetOkExists("incident_history_window"); ok {
+		s.IncidentHistoryWindow = value.(string)
+	}
+	if value, ok := d.GetOkExists("resolved_incident_banner_hours"); ok {
+		s.ResolvedIncidentBannerHours = tools.Int(value.(int))
 	}
 	if value, ok := d.GetOkExists("success_message"); ok {
 		s.SuccessMessage = value.(string)
@@ -497,6 +655,18 @@ func resourceStatusPageCreate(ctx context.Context, d *schema.ResourceData, meta 
 	if value, ok := d.GetOkExists("saml_name_identifier_format"); ok {
 		s.SamlNameIdentifierFormat = value.(string)
 	}
+	if value, ok := d.GetOkExists("saml_idp_entity_id"); ok {
+		s.SamlIdpEntityId = value.(string)
+	}
+	if value, ok := d.GetOkExists("saml_configuration_id"); ok {
+		s.SamlConfigurationId = value.(string)
+	}
+	if value, ok := d.GetOkExists("saml_access_rules"); ok {
+		s.SamlAccessRules = expandStatusPageSamlAccessRules(value)
+	}
+	if value, ok := d.GetOkExists("saml_access_rules_match"); ok {
+		s.SamlAccessRulesMatch = value.(string)
+	}
 	if value, ok := d.GetOkExists("section_order"); ok {
 		s.SectionOrder = value.([]interface{})
 	}
@@ -527,7 +697,9 @@ func resourceStatusPageCreate(ctx context.Context, d *schema.ResourceData, meta 
 	if value, ok := d.GetOkExists("external_domain_names"); ok {
 		s.ExternalDomainNames = value.([]interface{})
 	}
-	if value, ok := d.GetOkExists("enabled"); ok {
+	if value, ok := d.GetOkExists("publication_status"); ok {
+		s.PublicationStatus = value.(string)
+	} else if value, ok := d.GetOkExists("enabled"); ok {
 		s.Enabled = tools.Bool(value.(bool))
 	}
 
@@ -570,8 +742,12 @@ func resourceStatusPageRead(ctx context.Context, d *schema.ResourceData, meta in
 	d.Set("allow_email_subscribers", item.AllowEmailSubscribers)
 	d.Set("allow_sms_subscribers", item.AllowSmsSubscribers)
 	d.Set("allow_rss_atom_feeds", item.AllowRssAtomFeeds)
+	d.Set("allow_page_subscriptions", item.AllowPageSubscriptions)
+	d.Set("allow_incident_subscriptions", item.AllowIncidentSubscriptions)
 	d.Set("show_uptime", item.ShowUptime)
 	d.Set("show_uptime_last_days", item.ShowUptimeLastDays)
+	d.Set("incident_history_window", item.IncidentHistoryWindow)
+	d.Set("resolved_incident_banner_hours", item.ResolvedIncidentBannerHours)
 	d.Set("success_message", item.SuccessMessage)
 	d.Set("failure_message", item.FailureMessage)
 	d.Set("authentication_method", item.AuthenticationMethod)
@@ -582,6 +758,10 @@ func resourceStatusPageRead(ctx context.Context, d *schema.ResourceData, meta in
 	d.Set("saml_idp_cert", item.SamlIdpCert)
 	d.Set("saml_idp_cert_fingerprint", item.SamlIdpCertFingerprint)
 	d.Set("saml_name_identifier_format", item.SamlNameIdentifierFormat)
+	d.Set("saml_idp_entity_id", item.SamlIdpEntityId)
+	d.Set("saml_configuration_id", item.SamlConfigurationId)
+	d.Set("saml_access_rules", flattenStatusPageSamlAccessRules(item.SamlAccessRules))
+	d.Set("saml_access_rules_match", item.SamlAccessRulesMatch)
 	d.Set("section_order", item.SectionOrder)
 	d.Set("website_url", item.WebsiteUrl)
 	d.Set("website_privacy_url", item.WebsitePrivacyUrl)
@@ -594,6 +774,7 @@ func resourceStatusPageRead(ctx context.Context, d *schema.ResourceData, meta in
 	d.Set("external_domain_names", item.ExternalDomainNames)
 	d.Set("cname_records", item.CnameRecords)
 	d.Set("enabled", item.Enabled)
+	d.Set("publication_status", item.PublicationStatus)
 
 	return nil
 }
@@ -634,11 +815,23 @@ func resourceStatusPageUpdate(ctx context.Context, d *schema.ResourceData, meta 
 	if d.HasChange("allow_rss_atom_feeds") {
 		s.AllowRssAtomFeeds = tools.Bool(d.Get("allow_rss_atom_feeds").(bool))
 	}
+	if d.HasChange("allow_page_subscriptions") {
+		s.AllowPageSubscriptions = tools.Bool(d.Get("allow_page_subscriptions").(bool))
+	}
+	if d.HasChange("allow_incident_subscriptions") {
+		s.AllowIncidentSubscriptions = tools.Bool(d.Get("allow_incident_subscriptions").(bool))
+	}
 	if d.HasChange("show_uptime") {
 		s.ShowUptime = tools.Bool(d.Get("show_uptime").(bool))
 	}
 	if d.HasChange("show_uptime_last_days") {
 		s.ShowUptimeLastDays = d.Get("show_uptime_last_days").(int)
+	}
+	if d.HasChange("incident_history_window") {
+		s.IncidentHistoryWindow = d.Get("incident_history_window").(string)
+	}
+	if d.HasChange("resolved_incident_banner_hours") {
+		s.ResolvedIncidentBannerHours = tools.Int(d.Get("resolved_incident_banner_hours").(int))
 	}
 	if d.HasChange("success_message") {
 		s.SuccessMessage = d.Get("success_message").(string)
@@ -669,6 +862,18 @@ func resourceStatusPageUpdate(ctx context.Context, d *schema.ResourceData, meta 
 	}
 	if d.HasChange("saml_name_identifier_format") {
 		s.SamlNameIdentifierFormat = d.Get("saml_name_identifier_format").(string)
+	}
+	if d.HasChange("saml_idp_entity_id") {
+		s.SamlIdpEntityId = d.Get("saml_idp_entity_id").(string)
+	}
+	if d.HasChange("saml_configuration_id") {
+		s.SamlConfigurationId = d.Get("saml_configuration_id").(string)
+	}
+	if d.HasChange("saml_access_rules") {
+		s.SamlAccessRules = expandStatusPageSamlAccessRules(d.Get("saml_access_rules"))
+	}
+	if d.HasChange("saml_access_rules_match") {
+		s.SamlAccessRulesMatch = d.Get("saml_access_rules_match").(string)
 	}
 
 	if d.HasChange("section_order") {
@@ -722,7 +927,10 @@ func resourceStatusPageUpdate(ctx context.Context, d *schema.ResourceData, meta 
 		}
 	}
 
-	if d.HasChange("enabled") {
+	if d.HasChange("publication_status") {
+		s.PublicationStatus = d.Get("publication_status").(string)
+	}
+	if d.HasChange("enabled") && !statusPagePublicationStatusConfigured(d) {
 		s.Enabled = tools.Bool(d.Get("enabled").(bool))
 	}
 
