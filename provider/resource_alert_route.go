@@ -11,6 +11,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/client"
+	"github.com/rootlyhq/terraform-provider-rootly/v5/internal/diffsuppressfunc"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/internal/polling"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/tools"
 )
@@ -157,7 +158,7 @@ func resourceAlertRoute() *schema.Resource {
 							WriteOnly:  false,
 							Deprecated: "Ignored: rules are evaluated in the order of the `rules` blocks, with the fallback rule last. Remove this attribute.",
 							// The provider derives position from block order, so a configured value never applies.
-							DiffSuppressFunc: func(k, oldValue, newValue string, d *schema.ResourceData) bool { return true },
+							DiffSuppressFunc: diffsuppressfunc.Skip,
 							Description:      "The 1-based position of the alert routing rule in evaluation order, derived from the order of the `rules` blocks",
 						},
 
