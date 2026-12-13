@@ -120,11 +120,22 @@ The version flows through: `git tag` → `GoReleaser` → `meta.GetVersion()` �
 
 Use `resource.ParallelTest` for tests that are safe to run concurrently (randomized names, no shared singleton), `resource.Test` otherwise. Both require `TF_ACC=1`. Reserve `resource.UnitTest` for tests backed by an `httptest` mock server, never the live API; never also call `t.Parallel()` alongside `ParallelTest`.
 
-Pattern to follow:
+Name tests `TestAccResource<Name>_<scenario>` (or `TestAccDataSource<Name>_<scenario>`), where the lowerCamelCase scenario says what the test covers, e.g. `TestAccResourceRetrospectiveProcess_noMatchingCriteria`, `TestAccResourceTeam_syncMembersWithSlackAliases`. Use plain `TestAccResource<Name>` only for the basic create/update test.
+
+### Where to put tests
+
+- If the resource or data source already has a test file in `provider/`, add to that file (it uses `terraform-plugin-sdk/v2/helper/resource`).
+- Otherwise write the test in `internal/provider/` using `terraform-plugin-testing` and `ProtoV6ProviderFactories: testAccProtoV6ProviderFactories`. That factory muxes the SDKv2 provider in, so it works for SDKv2 resources too, and it gives access to newer features such as `statecheck` and `ImportStateKind: resource.ImportBlockWithID`.
+- Never import both `terraform-plugin-sdk/v2/helper/resource` and `terraform-plugin-testing/helper/resource` in the same package: both register the `-sweep` flag and the test binary panics.
+- Unit tests in `internal/provider/` reach an SDKv2 resource's schema through `sdkv2_provider.New(meta.GetVersion())().ResourcesMap["rootly_foo"]`.
+
+Pattern to follow (`internal/provider/`):
 ```go
 func TestAccResourceFoo(t *testing.T) {
     rName := acctest.RandomWithPrefix("tf-foo")
     resource.ParallelTest(t, resource.TestCase{
+        PreCheck:                 func() { testAccPreCheck(t) },
+        ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
         Steps: []resource.TestStep{{
             Config: testAccResourceFooConfig(rName),
         }},
