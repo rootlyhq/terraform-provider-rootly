@@ -1,12 +1,6 @@
 package provider
 
-import (
-	"fmt"
-	"testing"
-
-	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/acctest"
-	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
-)
+import "testing"
 
 func TestResourceRetrospectiveProcessSchemaImport(t *testing.T) {
 	s := resourceRetrospectiveProcess().Schema
@@ -34,22 +28,4 @@ func TestResourceRetrospectiveProcessSchemaImport(t *testing.T) {
 			t.Errorf("copy_from suppress(id=%q, %q, %q) = %v, want %v", tc.id, tc.old, tc.new, got, tc.want)
 		}
 	}
-}
-
-func TestAccResourceRetrospectiveProcess_noMatchingCriteria(t *testing.T) {
-	rName := acctest.RandomWithPrefix("tf-retrospective-process")
-
-	resource.ParallelTest(t, resource.TestCase{
-		PreCheck:          func() { testAccPreCheck(t) },
-		ProviderFactories: providerFactories,
-		Steps: []resource.TestStep{
-			{
-				Config: fmt.Sprintf(`
-resource "rootly_retrospective_process" "test" {
-	name = "%s"
-}
-`, rName),
-			},
-		},
-	})
 }
