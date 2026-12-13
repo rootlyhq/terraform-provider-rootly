@@ -120,7 +120,7 @@ The version flows through: `git tag` → `GoReleaser` → `meta.GetVersion()` �
 
 Use `resource.ParallelTest` for tests that are safe to run concurrently (randomized names, no shared singleton), `resource.Test` otherwise. Both require `TF_ACC=1`. Reserve `resource.UnitTest` for tests backed by an `httptest` mock server, never the live API; never also call `t.Parallel()` alongside `ParallelTest`.
 
-Name tests `TestAccResource<Name>_<scenario>` (or `TestAccDataSource<Name>_<scenario>`), where the lowerCamelCase scenario says what the test covers, e.g. `TestAccResourceRetrospectiveProcess_noMatchingCriteria`, `TestAccResourceTeam_syncMembersWithSlackAliases`. Use plain `TestAccResource<Name>` only for the basic create/update test.
+Name resource tests `TestAccResource<Name>_<scenario>` and data source tests `TestAccDataSource<Name>_<scenario>`, where the lowerCamelCase scenario says what the test covers, e.g. `TestAccResourceRetrospectiveProcess_noMatchingCriteria`, `TestAccResourceTeam_syncMembersWithSlackAliases`, `TestAccDataSourceSLA_bySlug`. Use plain `TestAccResource<Name>` or `TestAccDataSource<Name>` only for the basic test.
 
 ### Where to put tests
 
