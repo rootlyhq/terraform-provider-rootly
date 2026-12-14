@@ -82,7 +82,7 @@ func resourceCatalogProperty() *schema.Resource {
 				Sensitive:   false,
 				ForceNew:    false,
 				WriteOnly:   false,
-				Description: "Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incident_type`, `user`.",
+				Description: "Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incident_type`, `user`, `slack_channel`, `slack_alias`.",
 				ValidateFunc: validation.StringInSlice(
 					[]string{
 						"text",
@@ -95,6 +95,8 @@ func resourceCatalogProperty() *schema.Resource {
 						"cause",
 						"incident_type",
 						"user",
+						"slack_channel",
+						"slack_alias",
 					},
 					false,
 				),
