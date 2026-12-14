@@ -20,7 +20,7 @@ func TestAlertsSourceSourceTypeSchema(t *testing.T) {
 	}
 
 	for name, sourceType := range sourceTypeSchemas {
-		for _, valid := range []string{"cloudflare", "kibana"} {
+		for _, valid := range []string{"cloudflare", "kibana", "crowdstrike"} {
 			_, errs := sourceType.ValidateFunc(valid, "source_type")
 			require.Empty(t, errs, "%s should accept source_type %q", name, valid)
 		}
@@ -42,6 +42,10 @@ func TestAlertsSourceSeededUrgencyRulesDiff(t *testing.T) {
 		{name: "kibana with seeded rules in config has no diff", sourceType: "kibana", configuredRules: []cty.Value{urgencyRuleConfig("High")}, expectRulesDiff: false},
 		{name: "generic_webhook without configured rules removes them", sourceType: "generic_webhook", expectRulesDiff: true},
 		{name: "kibana with source_type unknown at plan keeps seeded rules", sourceType: "kibana", configSourceType: cty.UnknownVal(cty.String), expectRulesDiff: false},
+		{name: "crowdstrike without configured rules keeps seeded rules", sourceType: "crowdstrike", expectRulesDiff: false},
+		{name: "crowdstrike with configured rules applies them", sourceType: "crowdstrike", configuredRules: []cty.Value{urgencyRuleConfig("Low")}, expectRulesDiff: true},
+		{name: "crowdstrike with seeded rules in config has no diff", sourceType: "crowdstrike", configuredRules: []cty.Value{urgencyRuleConfig("High")}, expectRulesDiff: false},
+		{name: "crowdstrike with source_type unknown at plan keeps seeded rules", sourceType: "crowdstrike", configSourceType: cty.UnknownVal(cty.String), expectRulesDiff: false},
 	}
 
 	for _, testCase := range testCases {
