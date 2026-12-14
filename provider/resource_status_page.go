@@ -16,11 +16,13 @@ import (
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/client"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/internal/diffsuppressfunc"
+	"github.com/rootlyhq/terraform-provider-rootly/v5/internal/sdkutils"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/tools"
 )
 
 func resourceStatusPage() *schema.Resource {
 	return &schema.Resource{
+		CustomizeDiff: sdkutils.ExplicitEmptyStrings("saml_idp_entity_id"),
 		CreateContext: resourceStatusPageCreate,
 		ReadContext:   resourceStatusPageRead,
 		UpdateContext: resourceStatusPageUpdate,
@@ -656,7 +658,7 @@ func resourceStatusPageCreate(ctx context.Context, d *schema.ResourceData, meta 
 		s.SamlNameIdentifierFormat = value.(string)
 	}
 	if value, ok := d.GetOkExists("saml_idp_entity_id"); ok {
-		s.SamlIdpEntityId = value.(string)
+		s.SamlIdpEntityId = tools.String(value.(string))
 	}
 	if value, ok := d.GetOkExists("saml_configuration_id"); ok {
 		s.SamlConfigurationId = value.(string)
@@ -863,9 +865,7 @@ func resourceStatusPageUpdate(ctx context.Context, d *schema.ResourceData, meta 
 	if d.HasChange("saml_name_identifier_format") {
 		s.SamlNameIdentifierFormat = d.Get("saml_name_identifier_format").(string)
 	}
-	if d.HasChange("saml_idp_entity_id") {
-		s.SamlIdpEntityId = d.Get("saml_idp_entity_id").(string)
-	}
+	s.SamlIdpEntityId = sdkutils.OptionalComputedStringUpdate(d, "saml_idp_entity_id")
 	if d.HasChange("saml_configuration_id") {
 		s.SamlConfigurationId = d.Get("saml_configuration_id").(string)
 	}

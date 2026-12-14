@@ -411,6 +411,32 @@ func TestStatusPageBannerHoursUpdatedToZero(t *testing.T) {
 	})
 }
 
+func TestStatusPageSamlIdpEntityIdClearedToBlank(t *testing.T) {
+	api := newStatusPageAPI(t)
+	config := func(entityID string) string {
+		return statusPageMockConfig(api.server.URL, fmt.Sprintf("  saml_idp_entity_id = %q\n", entityID))
+	}
+
+	resource.UnitTest(t, resource.TestCase{
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: config("https://idp.example.com/entity"),
+				Check:  api.checkPage("saml_idp_entity_id", "https://idp.example.com/entity"),
+			},
+			{
+				Config: config(""),
+				Check: resource.ComposeTestCheckFunc(
+					api.checkLastWrite("saml_idp_entity_id", ""),
+					api.checkPage("saml_idp_entity_id", ""),
+					resource.TestCheckResourceAttr("rootly_status_page.test", "saml_idp_entity_id", ""),
+				),
+			},
+			{Config: config(""), PlanOnly: true},
+		},
+	})
+}
+
 func TestStatusPageSamlAccessRulesKeepOrder(t *testing.T) {
 	api := newStatusPageAPI(t)
 	address := "rootly_status_page.test"
