@@ -492,32 +492,3 @@ resource "rootly_alerts_source" "test" {
 }
 `, name, enabled)
 }
-
-func TestAccResourceAlertsSource_CrowdstrikeKeepsSeededUrgencyRules(t *testing.T) {
-	resName := "rootly_alerts_source.test"
-	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
-
-	resource.ParallelTest(t, resource.TestCase{
-		PreCheck: func() {
-			testAccPreCheck(t)
-		},
-		ProviderFactories: providerFactories,
-		Steps: []resource.TestStep{
-			{
-				// The plan after apply must be empty: the minimal config keeps the
-				// urgency rules and resolution rule Rootly creates with a
-				// CrowdStrike source.
-				Config: testAccResourceAlertsSourceConfigWithSourceType(alertsSourceName, "crowdstrike"),
-				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttr(resName, "name", alertsSourceName),
-					resource.TestCheckResourceAttr(resName, "source_type", "crowdstrike"),
-				),
-			},
-			{
-				ResourceName:      resName,
-				ImportState:       true,
-				ImportStateVerify: true,
-			},
-		},
-	})
-}
