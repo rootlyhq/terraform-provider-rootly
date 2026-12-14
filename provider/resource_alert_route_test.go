@@ -7,6 +7,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/acctest"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 )
 
 func TestAccResourceAlertRoute(t *testing.T) {
@@ -107,7 +108,7 @@ func TestAccResourceAlertRoute(t *testing.T) {
 	})
 }
 
-func TestAccResourceAlertRoute_Validation(t *testing.T) {
+func TestAccResourceAlertRoute_validation(t *testing.T) {
 	resource.Test(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
@@ -338,7 +339,7 @@ func TestAccResourceAlertRoute_Validation(t *testing.T) {
 	})
 }
 
-func TestAccResourceAlertRouteWithMultipleTeams(t *testing.T) {
+func TestAccResourceAlertRoute_withMultipleTeams(t *testing.T) {
 	resName := "rootly_alert_route.test"
 	team1Name := acctest.RandomWithPrefix("tf-team-1")
 	team2Name := acctest.RandomWithPrefix("tf-team-2")
@@ -374,7 +375,7 @@ func TestAccResourceAlertRouteWithMultipleTeams(t *testing.T) {
 	})
 }
 
-func TestAccResourceAlertRouteDisabled(t *testing.T) {
+func TestAccResourceAlertRoute_disabled(t *testing.T) {
 	resName := "rootly_alert_route.test"
 	team1Name := acctest.RandomWithPrefix("tf-team-1")
 	team2Name := acctest.RandomWithPrefix("tf-team-2")
@@ -409,7 +410,7 @@ func TestAccResourceAlertRouteDisabled(t *testing.T) {
 	})
 }
 
-func TestAccResourceAlertRouteWithMultipleRules(t *testing.T) {
+func TestAccResourceAlertRoute_withMultipleRules(t *testing.T) {
 	resName := "rootly_alert_route.test"
 	team1Name := acctest.RandomWithPrefix("tf-team-1")
 	team2Name := acctest.RandomWithPrefix("tf-team-2")
@@ -501,7 +502,7 @@ func TestAccResourceAlertRouteWithMultipleRules(t *testing.T) {
 	})
 }
 
-func TestAccResourceAlertRouteRulesUpdate(t *testing.T) {
+func TestAccResourceAlertRoute_rulesUpdate(t *testing.T) {
 	resName := "rootly_alert_route.test"
 	team1Name := acctest.RandomWithPrefix("tf-team-1")
 	team2Name := acctest.RandomWithPrefix("tf-team-2")
@@ -613,7 +614,7 @@ func TestAccResourceAlertRouteRulesUpdate(t *testing.T) {
 	})
 }
 
-func TestAccResourceAlertRouteConditionTypes(t *testing.T) {
+func TestAccResourceAlertRoute_conditionTypes(t *testing.T) {
 	resName := "rootly_alert_route.test"
 	team1Name := acctest.RandomWithPrefix("tf-team-1")
 	team2Name := acctest.RandomWithPrefix("tf-team-2")
@@ -858,4 +859,57 @@ resource "rootly_alert_route" "test" {
   %[8]s
 }
 `, team1Name, team2Name, escalationPolicy1Name, escalationPolicy2Name, alertUrgencyName, alertsSourceName, alertRouteName, extra)
+}
+
+func TestAccResourceAlertRoute_fallbackRuleServerOwnedFields(t *testing.T) {
+	team1Name := acctest.RandomWithPrefix("tf-team-1")
+	team2Name := acctest.RandomWithPrefix("tf-team-2")
+	escalationPolicy1Name := acctest.RandomWithPrefix("tf-escalation-policy-1")
+	escalationPolicy2Name := acctest.RandomWithPrefix("tf-escalation-policy-2")
+	alertUrgencyName := acctest.RandomWithPrefix("tf-alert-urgency")
+	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
+	alertRouteName := acctest.RandomWithPrefix("tf-alert-route")
+
+	config := testAccResourceAlertRouteConfig(team1Name, team2Name, escalationPolicy1Name, escalationPolicy2Name, alertUrgencyName, alertsSourceName, alertRouteName, `
+          rules {
+            name = "Default Routing Rule"
+            position = 5
+            fallback_rule = true
+
+            destinations {
+              target_type = "Group"
+              target_id = rootly_team.test_1.id
+            }
+          }
+        `)
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+		},
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{Config: config},
+			{Config: config, PlanOnly: true, ExpectNonEmptyPlan: false},
+		},
+	})
+}
+
+func TestSuppressFallbackRuleDiff(t *testing.T) {
+	d := schema.TestResourceDataRaw(t, resourceAlertRoute().Schema, map[string]interface{}{
+		"name":              "route",
+		"alerts_source_ids": []interface{}{"a"},
+		"rules": []interface{}{
+			map[string]interface{}{"name": "Normal", "fallback_rule": false},
+			map[string]interface{}{"name": "Default Routing Rule", "fallback_rule": true},
+		},
+	})
+	for k, want := range map[string]bool{
+		"rules.0.name": false, "rules.0.position": false,
+		"rules.1.name": true, "rules.1.position": true,
+	} {
+		if got := suppressFallbackRuleDiff(k, "old", "new", d); got != want {
+			t.Errorf("%s: got %v, want %v", k, got, want)
+		}
+	}
 }
