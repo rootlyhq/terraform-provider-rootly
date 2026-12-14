@@ -1,8 +1,12 @@
 package provider
 
 import (
+	"encoding/json"
 	"fmt"
+	"net/http"
+	"net/http/httptest"
 	"regexp"
+	"strings"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
@@ -396,4 +400,71 @@ resource "rootly_schedule_rotation" "test" {
 	}
 }
 `, name, extras)
+}
+
+// For orgs with one timezone per schedule, the API ignores the rotation's
+// time_zone and always echoes the schedule's. An unset time_zone must not make
+// apply fail with "inconsistent result".
+func TestResourceScheduleRotation_TimeZoneOwnedBySchedule(t *testing.T) {
+	const scheduleTimeZone = "Europe/London"
+
+	var attrs map[string]any
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/vnd.api+json")
+		if r.Method == http.MethodDelete {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		if r.Method == http.MethodPost || r.Method == http.MethodPut {
+			var body struct {
+				Data struct {
+					Attributes map[string]any `json:"attributes"`
+				} `json:"data"`
+			}
+			if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+				http.Error(w, err.Error(), http.StatusBadRequest)
+				return
+			}
+			attrs = body.Data.Attributes
+		}
+		if attrs == nil || !strings.Contains(r.URL.Path, "schedule_rotations") {
+			http.NotFound(w, r)
+			return
+		}
+		attrs["time_zone"] = scheduleTimeZone
+		attrs["position"] = 1
+		attrs["schedule_id"] = "sched-1"
+		delete(attrs, "schedule_rotation_members")
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"data": map[string]any{"id": "rot-1", "type": "schedule_rotations", "attributes": attrs},
+		})
+	}))
+	defer srv.Close()
+
+	t.Setenv("ROOTLY_API_URL", srv.URL)
+	t.Setenv("ROOTLY_API_TOKEN", "test")
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: `
+resource "rootly_schedule_rotation" "test" {
+	schedule_id = "sched-1"
+	name        = "tf-rotation"
+	position    = 1
+
+	schedule_rotationable_type       = "ScheduleCustomRotation"
+	schedule_rotationable_attributes = {
+		shift_length      = 7
+		shift_length_unit = "days"
+		handoff_time      = "09:00"
+	}
+}`,
+				ConfigStateChecks: []statecheck.StateCheck{
+					statecheck.ExpectKnownValue("rootly_schedule_rotation.test", tfjsonpath.New("time_zone"), knownvalue.StringExact(scheduleTimeZone)),
+				},
+			},
+		},
+	})
 }

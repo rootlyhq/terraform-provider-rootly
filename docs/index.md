@@ -10,6 +10,18 @@
 - `api_host` (String) The Rootly API host. Defaults to https://api.rootly.com. Can also be sourced from the `ROOTLY_API_URL` environment variable.
 - `api_token` (String, Sensitive) The Rootly API Token. Generate it from your account at https://rootly.com/account. It must be provided but can also be sourced from the `ROOTLY_API_TOKEN` environment variable.
 
+## API Token Permissions
+
+~> **Note:** The API token needs permissions for every resource your configuration manages. For organization-wide configuration, create a **Global API key** under **Organization Settings → API Keys** (https://rootly.com/account/api-keys), and choose an **Incident Response Role** and an **On-Call Role** with create, read, update and delete permissions on the resources you manage. If On-Call Role is "No role", on-call resources such as schedules, escalation policies and alert routes fail.
+
+| API key type | Who can create it | Permissions |
+|---|---|---|
+| **Global API key** | Organization admins (Owner/Admin) | Set by the **Incident Response Role** and **On-Call Role** chosen when creating the key. |
+| **Team API key** | Team admins | Same as a team admin, scoped to the selected team(s). Can only manage resources the team owns, so organization-wide resources fail. |
+| **Personal API key** | Any user | Same as the creating user's role. |
+
+Role permissions are edited under **Organization Settings → Roles & Permissions**. The built-in Owner and Admin roles can't be edited; edit the User role or a custom role instead.
+
 ## Example Usage
 
 ### Provider
