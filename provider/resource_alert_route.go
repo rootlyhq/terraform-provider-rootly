@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 
 	"github.com/hashicorp/go-cty/cty"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
@@ -14,6 +15,12 @@ import (
 	"github.com/rootlyhq/terraform-provider-rootly/v5/internal/polling"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/tools"
 )
+
+// suppressFallbackRuleDiff ignores diffs on server-owned attributes (name, position) of the fallback rule.
+func suppressFallbackRuleDiff(k, old, new string, d *schema.ResourceData) bool {
+	fallback, _ := d.Get(k[:strings.LastIndex(k, ".")] + ".fallback_rule").(bool)
+	return fallback
+}
 
 func resourceAlertRoute() *schema.Resource {
 	return &schema.Resource{
@@ -50,7 +57,24 @@ func resourceAlertRoute() *schema.Resource {
 								cty.IndexStep{Key: cty.NumberIntVal(int64(i))},
 							},
 						})
-					} else if isFallbackRule && hasConditionGroups {
+					}
+					if isFallbackRule {
+						for _, attr := range []string{"name", "position"} {
+							if v := ruleCty.GetAttr(attr); v.IsKnown() && !v.IsNull() {
+								resp.Diagnostics = append(resp.Diagnostics, diag.Diagnostic{
+									Severity: diag.Warning,
+									Summary:  fmt.Sprintf("`%s` is ignored on the fallback rule", attr),
+									Detail:   fmt.Sprintf("The server owns the `%s` of the fallback rule, so the configured value is ignored.", attr),
+									AttributePath: cty.Path{
+										cty.GetAttrStep{Name: "rules"},
+										cty.IndexStep{Key: cty.NumberIntVal(int64(i))},
+										cty.GetAttrStep{Name: attr},
+									},
+								})
+							}
+						}
+					}
+					if isFallbackRule && hasConditionGroups {
 						resp.Diagnostics = append(resp.Diagnostics, diag.Diagnostic{
 							Severity: diag.Error,
 							Summary:  "Invalid alert routing rule",
@@ -131,25 +155,27 @@ func resourceAlertRoute() *schema.Resource {
 					Schema: map[string]*schema.Schema{
 
 						"name": &schema.Schema{
-							Type:        schema.TypeString,
-							Computed:    true,
-							Required:    false,
-							Optional:    true,
-							Sensitive:   false,
-							ForceNew:    false,
-							WriteOnly:   false,
-							Description: "The name of the alert routing rule",
+							Type:             schema.TypeString,
+							Computed:         true,
+							Required:         false,
+							Optional:         true,
+							Sensitive:        false,
+							ForceNew:         false,
+							WriteOnly:        false,
+							Description:      "The name of the alert routing rule. Ignored on the fallback rule, which the server names itself.",
+							DiffSuppressFunc: suppressFallbackRuleDiff,
 						},
 
 						"position": &schema.Schema{
-							Type:        schema.TypeInt,
-							Computed:    true,
-							Required:    false,
-							Optional:    true,
-							Sensitive:   false,
-							ForceNew:    false,
-							WriteOnly:   false,
-							Description: "The position of the alert routing rule for ordering evaluation",
+							Type:             schema.TypeInt,
+							Computed:         true,
+							Required:         false,
+							Optional:         true,
+							Sensitive:        false,
+							ForceNew:         false,
+							WriteOnly:        false,
+							Description:      "The position of the alert routing rule for ordering evaluation. Ignored on the fallback rule, which the server always places last.",
+							DiffSuppressFunc: suppressFallbackRuleDiff,
 						},
 
 						"fallback_rule": &schema.Schema{
