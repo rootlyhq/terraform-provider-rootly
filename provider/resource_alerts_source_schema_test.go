@@ -71,6 +71,35 @@ func TestAlertsSourceSeededUrgencyRulesDiff(t *testing.T) {
 	}
 }
 
+func TestAlertsSourceSeededResolutionRuleDiff(t *testing.T) {
+	t.Parallel()
+
+	resource := resourceAlertsSource()
+	block := resource.CoreConfigSchema()
+	config := alertsSourceConfig(t, block, cty.StringVal("crowdstrike"), nil)
+
+	state := alertsSourceStateWithSeededUrgencyRule("crowdstrike")
+	for key, value := range map[string]string{
+		"resolution_rule_attributes.#":                                  "1",
+		"resolution_rule_attributes.0.enabled":                          "true",
+		"resolution_rule_attributes.0.condition_type":                   "all",
+		"resolution_rule_attributes.0.identifier_reference_kind":        "payload",
+		"resolution_rule_attributes.0.identifier_json_path":             "$.data['trigger.detection.detection_id']",
+		"resolution_rule_attributes.0.conditions_attributes.#":          "1",
+		"resolution_rule_attributes.0.conditions_attributes.0.field":    "$.data['trigger.detection.status']",
+		"resolution_rule_attributes.0.conditions_attributes.0.operator": "is",
+		"resolution_rule_attributes.0.conditions_attributes.0.value":    "Closed",
+	} {
+		state.Attributes[key] = value
+	}
+	state.RawConfig = config
+
+	diff, err := resource.Diff(context.Background(), state, terraform.NewResourceConfigShimmed(config, block), nil)
+	require.NoError(t, err)
+
+	require.False(t, hasDiffWithPrefix(diff, "resolution_rule_attributes"), "minimal crowdstrike config should keep the seeded resolution rule")
+}
+
 func alertsSourceConfig(t *testing.T, block interface {
 	CoerceValue(cty.Value) (cty.Value, error)
 }, sourceType cty.Value, rules []cty.Value) cty.Value {
@@ -119,12 +148,16 @@ func alertsSourceStateWithSeededUrgencyRule(sourceType string) *terraform.Instan
 }
 
 func hasUrgencyRulesDiff(diff *terraform.InstanceDiff) bool {
+	return hasDiffWithPrefix(diff, "alert_source_urgency_rules_attributes")
+}
+
+func hasDiffWithPrefix(diff *terraform.InstanceDiff, prefix string) bool {
 	if diff == nil {
 		return false
 	}
 
 	for key := range diff.Attributes {
-		if strings.HasPrefix(key, "alert_source_urgency_rules_attributes") {
+		if strings.HasPrefix(key, prefix) {
 			return true
 		}
 	}
