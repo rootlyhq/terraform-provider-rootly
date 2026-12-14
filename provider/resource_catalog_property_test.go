@@ -42,6 +42,21 @@ func TestAccResourceCatalogProperty(t *testing.T) {
 	})
 }
 
+func TestAccResourceCatalogProperty_slackKinds(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-catalog-prop")
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceCatalogPropertyConfig(rName, "slack_alias", false, ""),
+				Check:  resource.TestCheckResourceAttr("rootly_catalog_property.test", "kind", "slack_alias"),
+			},
+		},
+	})
+}
+
 func TestAccResourceCatalogPropertyWithCatalogType(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-catalog-prop")
 
