@@ -6,7 +6,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 
+	"github.com/hashicorp/go-cty/cty"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
@@ -22,6 +24,7 @@ func resourceAlertGroup() *schema.Resource {
 		ReadContext:   resourceAlertGroupRead,
 		UpdateContext: resourceAlertGroupUpdate,
 		DeleteContext: resourceAlertGroupDelete,
+		CustomizeDiff: alertGroupRejectDuplicateTargets,
 		Importer: &schema.ResourceImporter{
 			StateContext: schema.ImportStatePassthroughContext,
 		},
@@ -136,13 +139,13 @@ func resourceAlertGroup() *schema.Resource {
 
 			"targets": &schema.Schema{
 				Type:             schema.TypeList,
-				Computed:         false,
+				Computed:         true,
 				Required:         false,
 				Optional:         true,
 				Sensitive:        false,
 				ForceNew:         false,
 				WriteOnly:        false,
-				Description:      "",
+				Description:      "When at least one target is configured, apply removes destinations not listed here. With no targets configured, existing destinations are left as they are.",
 				DiffSuppressFunc: tools.EqualIgnoringOrder,
 				Elem: &schema.Resource{
 					Schema: map[string]*schema.Schema{
@@ -547,12 +550,18 @@ func resourceAlertGroupUpdate(ctx context.Context, d *schema.ResourceData, meta 
 		}
 	}
 
-	if d.HasChange("targets") {
-		if value, ok := d.GetOk("targets"); value != nil && ok {
-			s.Targets = value.([]interface{})
-		} else {
-			s.Targets = []interface{}{}
+	if value, ok := d.GetOk("targets"); ok && d.HasChange("targets") {
+		configured := value.([]interface{})
+		current, err := c.GetAlertGroup(d.Id())
+		if err != nil {
+			return diag.Errorf("Error reading alert_group before updating targets: %s", err.Error())
 		}
+		previous, _ := d.GetChange("targets")
+		removals, err := alertGroupTargetRemovals(previous.([]interface{}), configured, current.Targets)
+		if err != nil {
+			return diag.FromErr(err)
+		}
+		s.Targets = append(configured, removals...)
 	}
 
 	if d.HasChange("attributes") {
@@ -581,6 +590,91 @@ func resourceAlertGroupUpdate(ctx context.Context, d *schema.ResourceData, meta 
 	}
 
 	return resourceAlertGroupRead(ctx, d, meta)
+}
+
+func alertGroupTargetRemovals(previous, configured, current []interface{}) ([]interface{}, error) {
+	inPrevious := alertGroupTargetKeys(previous)
+	inConfig := alertGroupTargetKeys(configured)
+
+	removals := make([]interface{}, 0)
+	for _, c := range current {
+		item, ok := c.(map[string]interface{})
+		if !ok {
+			continue
+		}
+		key := alertGroupTargetKey(item["target_type"], item["target_id"])
+		if !inPrevious[key] || inConfig[key] {
+			continue
+		}
+		id, ok := item["id"].(string)
+		if !ok || id == "" {
+			return nil, fmt.Errorf("Error updating alert_group: target %v %v has no id to remove", item["target_type"], item["target_id"])
+		}
+		removals = append(removals, map[string]interface{}{"id": id, "_destroy": true})
+	}
+
+	return removals, nil
+}
+
+func alertGroupRejectDuplicateTargets(ctx context.Context, d *schema.ResourceDiff, meta interface{}) error {
+	config := d.GetRawConfig()
+	if config.IsNull() || !config.IsKnown() {
+		return nil
+	}
+
+	targets := config.GetAttr("targets")
+	if targets.IsNull() || !targets.IsKnown() {
+		return nil
+	}
+
+	seen := make(map[string]int)
+	index := 0
+	for it := targets.ElementIterator(); it.Next(); index++ {
+		_, target := it.Element()
+		if target.IsNull() || !target.IsKnown() {
+			continue
+		}
+
+		targetId := target.GetAttr("target_id")
+		if targetId.IsNull() || !targetId.IsKnown() || !targetId.Type().Equals(cty.String) {
+			continue
+		}
+
+		typeValue := target.GetAttr("target_type")
+		if !typeValue.IsKnown() {
+			continue
+		}
+
+		targetType := "Group"
+		if !typeValue.IsNull() && typeValue.Type().Equals(cty.String) {
+			targetType = typeValue.AsString()
+		}
+
+		key := alertGroupTargetKey(targetType, targetId.AsString())
+		if first, ok := seen[key]; ok {
+			return fmt.Errorf("targets lists %s %s more than once, at index %d and %d. Each destination can be listed once.", targetType, targetId.AsString(), first, index)
+		}
+		seen[key] = index
+	}
+
+	return nil
+}
+
+func alertGroupTargetKeys(targets []interface{}) map[string]bool {
+	keys := make(map[string]bool, len(targets))
+	for _, c := range targets {
+		if item, ok := c.(map[string]interface{}); ok {
+			keys[alertGroupTargetKey(item["target_type"], item["target_id"])] = true
+		}
+	}
+
+	return keys
+}
+
+var alertGroupTargetIdReplacer = strings.NewReplacer("-", "", "{", "", "}", "")
+
+func alertGroupTargetKey(targetType, targetId interface{}) string {
+	return fmt.Sprintf("%v|%s", targetType, alertGroupTargetIdReplacer.Replace(strings.ToLower(fmt.Sprintf("%v", targetId))))
 }
 
 func resourceAlertGroupDelete(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {
