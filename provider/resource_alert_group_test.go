@@ -155,6 +155,7 @@ resource "rootly_alert_group" "tf2" {
 
 func TestAccResourceAlertGroup_alertRoutesType(t *testing.T) {
 	rName := acctest.RandomWithPrefix("tf-alert-group")
+	const res = "rootly_alert_group.test"
 
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
@@ -163,14 +164,59 @@ func TestAccResourceAlertGroup_alertRoutesType(t *testing.T) {
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
 			{
-				Config: testAccResourceAlertGroupAlertRoutesTypeConfig(rName, "all_targets"),
+				Config: testAccResourceAlertGroupRoutesTypeSwitchConfig(rName, "custom", true),
 				Check: resource.ComposeTestCheckFunc(
-					resource.TestCheckResourceAttr("rootly_alert_group.test", "alert_routes_type", "all_targets"),
-					resource.TestCheckResourceAttr("rootly_alert_group.test", "targets.#", "0"),
+					resource.TestCheckResourceAttr(res, "alert_routes_type", "custom"),
+					resource.TestCheckResourceAttr(res, "targets.#", "1"),
+					resource.TestCheckResourceAttrPair(res, "targets.0.target_id", "rootly_team.test", "id"),
+				),
+			},
+			{
+				// Update: the type changes and the targets are removed.
+				Config: testAccResourceAlertGroupRoutesTypeSwitchConfig(rName, "all_targets", false),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(res, "alert_routes_type", "all_targets"),
+					resource.TestCheckResourceAttr(res, "targets.#", "0"),
+				),
+			},
+			{
+				// Update back: custom needs its targets again.
+				Config: testAccResourceAlertGroupRoutesTypeSwitchConfig(rName, "custom", true),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr(res, "alert_routes_type", "custom"),
+					resource.TestCheckResourceAttr(res, "targets.#", "1"),
+					resource.TestCheckResourceAttrPair(res, "targets.0.target_id", "rootly_team.test", "id"),
 				),
 			},
 		},
 	})
+}
+
+func testAccResourceAlertGroupRoutesTypeSwitchConfig(rName, routesType string, withTargets bool) string {
+	targets := ""
+	if withTargets {
+		targets = `
+	targets {
+		target_type = "Group"
+		target_id = rootly_team.test.id
+	}`
+	}
+
+	return fmt.Sprintf(`
+resource "rootly_team" "test" {
+	name = "%s-team"
+}
+
+resource "rootly_alert_group" "test" {
+	name = "%s"
+	alert_routes_type = "%s"%s
+	conditions {
+		property_field_type = "payload"
+		property_field_name = "monitor_id"
+		property_field_condition_type = "matches_existing_alert"
+	}
+}
+`, rName, rName, routesType, targets)
 }
 
 func testAccResourceAlertGroupAlertRoutesTypeConfig(rName, routesType string) string {
