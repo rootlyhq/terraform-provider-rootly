@@ -21,6 +21,7 @@ type AlertGroup struct {
 	GroupByAlertTitle   *bool         `jsonapi:"attr,group_by_alert_title,omitempty"`
 	GroupByAlertUrgency *bool         `jsonapi:"attr,group_by_alert_urgency,omitempty"`
 	OwnerGroupIds       []interface{} `jsonapi:"attr,owner_group_ids,omitempty"`
+	AlertRoutesType     string        `jsonapi:"attr,alert_routes_type,omitempty"`
 	Targets             []interface{} `jsonapi:"attr,targets,omitempty"`
 	Attributes          []interface{} `jsonapi:"attr,attributes,omitempty"`
 	Conditions          []interface{} `jsonapi:"attr,conditions,omitempty"`

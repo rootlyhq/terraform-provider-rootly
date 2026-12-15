@@ -38,6 +38,7 @@ resource "rootly_alert_group" "example" {
 
 ### Optional
 
+- `alert_routes_type` (String) Which alerts the rule applies to: every destination (`all_targets`), every destination of one kind (`all_services`, `all_teams`, `all_eps`, `all_functionalities`), or only the destinations in `targets` (`custom`). Any value other than `custom` removes the rule's targets, so leave `targets` out. Value must be one of `all_targets`, `all_services`, `all_teams`, `all_eps`, `custom`, `all_functionalities`.
 - `attributes` (Block List) This field is deprecated. Please use the `conditions` field instead, `attributes` will be removed in the future. (see [below for nested schema](#nestedblock--attributes))
 - `condition_type` (String) Grouping condition for the alert group
 - `conditions` (Block List) The conditions for the alert group (see [below for nested schema](#nestedblock--conditions))

@@ -20,6 +20,9 @@ func TestAccResourceAlertGroup(t *testing.T) {
 			{
 				Config: testAccResourceAlertGroupConfig(rName, true),
 				Check: resource.ComposeTestCheckFunc(
+					// Not configured, so these come from the API: custom with targets, all_targets without.
+					resource.TestCheckResourceAttr("rootly_alert_group.tf1", "alert_routes_type", "custom"),
+					resource.TestCheckResourceAttr("rootly_alert_group.tf2", "alert_routes_type", "all_targets"),
 					resource.TestCheckResourceAttr("rootly_alert_group.tf1", "owner_group_ids.#", "1"),
 					resource.TestCheckResourceAttrPair("rootly_alert_group.tf1", "owner_group_ids.0", "rootly_team.tf", "id"),
 				),
@@ -147,4 +150,38 @@ resource "rootly_alert_group" "tf2" {
 	}
 }
 `, rName, rName, rName, ownerGroupIds, rName)
+}
+
+func TestAccResourceAlertGroup_alertRoutesType(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-alert-group")
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+		},
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceAlertGroupAlertRoutesTypeConfig(rName, "all_targets"),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("rootly_alert_group.test", "alert_routes_type", "all_targets"),
+					resource.TestCheckResourceAttr("rootly_alert_group.test", "targets.#", "0"),
+				),
+			},
+		},
+	})
+}
+
+func testAccResourceAlertGroupAlertRoutesTypeConfig(rName, routesType string) string {
+	return fmt.Sprintf(`
+resource "rootly_alert_group" "test" {
+	name = "%s"
+	alert_routes_type = "%s"
+	conditions {
+		property_field_type = "payload"
+		property_field_name = "monitor_id"
+		property_field_condition_type = "matches_existing_alert"
+	}
+}
+`, rName, routesType)
 }
