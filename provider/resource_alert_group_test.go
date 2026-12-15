@@ -2,6 +2,7 @@ package provider
 
 import (
 	"fmt"
+	"regexp"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/acctest"
@@ -184,4 +185,36 @@ resource "rootly_alert_group" "test" {
 	}
 }
 `, rName, routesType)
+}
+
+func TestAccResourceAlertGroup_alertRoutesTypeValidation(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-alert-group")
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+		},
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: fmt.Sprintf(`
+resource "rootly_alert_group" "test" {
+	name = "%s"
+	alert_routes_type = "all_targets"
+	targets {
+		target_type = "Group"
+		target_id = "00000000-0000-0000-0000-000000000000"
+	}
+}
+`, rName),
+				PlanOnly:    true,
+				ExpectError: regexp.MustCompile("`targets` must be empty"),
+			},
+			{
+				Config:      testAccResourceAlertGroupAlertRoutesTypeConfig(rName, "custom"),
+				PlanOnly:    true,
+				ExpectError: regexp.MustCompile("`targets` must have at least one block"),
+			},
+		},
+	})
 }

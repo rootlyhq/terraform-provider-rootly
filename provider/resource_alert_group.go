@@ -11,6 +11,7 @@ import (
 	"github.com/hashicorp/go-cty/cty"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/customdiff"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/client"
@@ -18,13 +19,38 @@ import (
 	"github.com/rootlyhq/terraform-provider-rootly/v5/tools"
 )
 
+// alertGroupValidateRoutesType rejects configs the API would silently rewrite:
+// it drops targets sent with any alert_routes_type other than custom, which would
+// leave the config permanently different from state. It reads the raw config so a
+// computed alert_routes_type that was not set by the user is never checked.
+func alertGroupValidateRoutesType(ctx context.Context, d *schema.ResourceDiff, meta interface{}) error {
+	raw := d.GetRawConfig()
+	if raw.IsNull() || !raw.IsKnown() {
+		return nil
+	}
+	routesType := raw.GetAttr("alert_routes_type")
+	targets := raw.GetAttr("targets")
+	if routesType.IsNull() || !routesType.IsKnown() || !targets.IsKnown() {
+		return nil
+	}
+
+	hasTargets := !targets.IsNull() && targets.LengthInt() > 0
+	switch value := routesType.AsString(); {
+	case value == "custom" && !hasTargets:
+		return fmt.Errorf("`targets` must have at least one block when `alert_routes_type` is `custom`")
+	case value != "custom" && hasTargets:
+		return fmt.Errorf("`targets` must be empty when `alert_routes_type` is `%s`: the API removes them", value)
+	}
+	return nil
+}
+
 func resourceAlertGroup() *schema.Resource {
 	return &schema.Resource{
 		CreateContext: resourceAlertGroupCreate,
 		ReadContext:   resourceAlertGroupRead,
 		UpdateContext: resourceAlertGroupUpdate,
 		DeleteContext: resourceAlertGroupDelete,
-		CustomizeDiff: alertGroupRejectDuplicateTargets,
+		CustomizeDiff: customdiff.All(alertGroupRejectDuplicateTargets, alertGroupValidateRoutesType),
 		Importer: &schema.ResourceImporter{
 			StateContext: schema.ImportStatePassthroughContext,
 		},
