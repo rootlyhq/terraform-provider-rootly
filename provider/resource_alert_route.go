@@ -17,7 +17,7 @@ import (
 	"github.com/rootlyhq/terraform-provider-rootly/v5/tools"
 )
 
-// suppressFallbackRuleDiff ignores diffs on server-owned attributes (name, position) of the fallback rule.
+// suppressFallbackRuleDiff ignores diffs on the server-owned name of the fallback rule.
 func suppressFallbackRuleDiff(k, old, new string, d *schema.ResourceData) bool {
 	fallback, _ := d.Get(k[:strings.LastIndex(k, ".")] + ".fallback_rule").(bool)
 	return fallback
