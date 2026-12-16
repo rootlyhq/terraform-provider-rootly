@@ -16,7 +16,7 @@ import (
 
 func resourceService() *schema.Resource {
 	return &schema.Resource{
-		CustomizeDiff: sdkutils.ExplicitEmptyStrings("backstage_id", "external_id", "pagerduty_id", "opsgenie_id", "cortex_id"),
+		CustomizeDiff: sdkutils.ExplicitEmptyStrings("backstage_id", "external_id", "pagerduty_id", "opsgenie_id", "cortex_id", "service_now_ci_sys_id"),
 		CreateContext: resourceServiceCreate,
 		ReadContext:   resourceServiceRead,
 		UpdateContext: resourceServiceUpdate,
@@ -183,13 +183,13 @@ func resourceService() *schema.Resource {
 			"service_now_ci_sys_id": &schema.Schema{
 				Type:        schema.TypeString,
 				Default:     nil,
-				Computed:    false,
+				Computed:    true,
 				Required:    false,
 				Optional:    true,
 				Sensitive:   false,
 				ForceNew:    false,
 				WriteOnly:   false,
-				Description: "The Service Now CI sys id associated to this service",
+				Description: "The Service Now CI sys id associated to this service. Omit to preserve an existing value; set to an empty string to clear it.",
 			},
 
 			"github_repository_name": &schema.Schema{
@@ -609,7 +609,7 @@ func resourceServiceCreate(ctx context.Context, d *schema.ResourceData, meta int
 		s.CortexId = tools.String(value.(string))
 	}
 	if value, ok := d.GetOkExists("service_now_ci_sys_id"); ok {
-		s.ServiceNowCiSysId = value.(string)
+		s.ServiceNowCiSysId = tools.String(value.(string))
 	}
 	if value, ok := d.GetOkExists("github_repository_name"); ok {
 		s.GithubRepositoryName = value.(string)
@@ -856,9 +856,7 @@ func resourceServiceUpdate(ctx context.Context, d *schema.ResourceData, meta int
 	s.PagerdutyId = sdkutils.OptionalComputedStringUpdate(d, "pagerduty_id")
 	s.OpsgenieId = sdkutils.OptionalComputedStringUpdate(d, "opsgenie_id")
 	s.CortexId = sdkutils.OptionalComputedStringUpdate(d, "cortex_id")
-	if d.HasChange("service_now_ci_sys_id") {
-		s.ServiceNowCiSysId = d.Get("service_now_ci_sys_id").(string)
-	}
+	s.ServiceNowCiSysId = sdkutils.OptionalComputedStringUpdate(d, "service_now_ci_sys_id")
 	if d.HasChange("github_repository_name") {
 		s.GithubRepositoryName = d.Get("github_repository_name").(string)
 	}
