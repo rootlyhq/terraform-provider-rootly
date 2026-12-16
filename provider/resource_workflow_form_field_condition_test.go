@@ -19,7 +19,7 @@ func TestAccResourceWorkflowFormFieldCondition(t *testing.T) {
 				Config: testAccResourceWorkflowFormFieldConditionConfig(rName),
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr("rootly_workflow_form_field_condition.test1", "incident_condition", "ANY"),
-					resource.TestCheckResourceAttr("rootly_workflow_form_field_condition.test2", "incident_condition", "ANY"),
+					resource.TestCheckResourceAttr("rootly_workflow_form_field_condition.test2", "incident_condition", "IS"),
 				),
 			},
 		},
@@ -62,6 +62,7 @@ resource "rootly_workflow_form_field_condition" "test1" {
 resource "rootly_workflow_form_field_condition" "test2" {
 	workflow_id = rootly_workflow_incident.test.id
 	form_field_id = rootly_form_field.test2.id
+	incident_condition = "IS"
 	values = ["test"]
 }
 `, rName, rName, rName)
