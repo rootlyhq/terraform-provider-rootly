@@ -37,6 +37,19 @@ func TestAccResourceAlertGroup(t *testing.T) {
 					resource.TestCheckResourceAttrPair("rootly_alert_group.tf1", "owner_group_ids.0", "rootly_team.tf", "id"),
 				),
 			},
+		},
+	})
+}
+
+func TestAccResourceAlertGroupTargets(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-alert-group-targets")
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+		},
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
 			{
 				Config: testAccResourceAlertGroupTargetsConfig(rName, true),
 				Check: resource.ComposeTestCheckFunc(
