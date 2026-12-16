@@ -86,7 +86,7 @@ resource "rootly_service" "customer_postgresql_prod" {
 - `properties` (Block List) Array of property values for this service. (see [below for nested schema](#nestedblock--properties))
 - `public_description` (String) The status page description of the service
 - `service_ids` (List of String) Services dependent on this service
-- `service_now_ci_sys_id` (String) The Service Now CI sys id associated to this service
+- `service_now_ci_sys_id` (String) The Service Now CI sys id associated to this service. Omit to preserve an existing value; set to an empty string to clear it.
 - `slack_aliases` (Block List) Slack Aliases associated with this service (see [below for nested schema](#nestedblock--slack_aliases))
 - `slack_channels` (Block List) Slack Channels associated with this service (see [below for nested schema](#nestedblock--slack_channels))
 - `slug` (String, Deprecated) The slug of the service
