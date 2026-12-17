@@ -18,7 +18,7 @@ import (
 
 func resourceFunctionality() *schema.Resource {
 	return &schema.Resource{
-		CustomizeDiff: sdkutils.ExplicitEmptyStrings("backstage_id", "external_id", "pagerduty_id", "opsgenie_id", "opsgenie_team_id", "cortex_id"),
+		CustomizeDiff: sdkutils.ExplicitEmptyStrings("backstage_id", "external_id", "pagerduty_id", "opsgenie_id", "opsgenie_team_id", "cortex_id", "service_now_ci_sys_id"),
 		CreateContext: resourceFunctionalityCreate,
 		ReadContext:   resourceFunctionalityRead,
 		UpdateContext: resourceFunctionalityUpdate,
@@ -196,7 +196,7 @@ func resourceFunctionality() *schema.Resource {
 				Sensitive:   false,
 				ForceNew:    false,
 				WriteOnly:   false,
-				Description: "The Service Now CI sys id associated to this functionality",
+				Description: "The Service Now CI sys id associated to this functionality. Omit to preserve an existing value; set to an empty string to clear it.",
 			},
 
 			"position": &schema.Schema{
@@ -442,7 +442,7 @@ func resourceFunctionalityCreate(ctx context.Context, d *schema.ResourceData, me
 		s.CortexId = tools.String(value.(string))
 	}
 	if value, ok := d.GetOkExists("service_now_ci_sys_id"); ok {
-		s.ServiceNowCiSysId = value.(string)
+		s.ServiceNowCiSysId = tools.String(value.(string))
 	}
 	if value, ok := d.GetOkExists("position"); ok {
 		s.Position = value.(int)
@@ -618,9 +618,7 @@ func resourceFunctionalityUpdate(ctx context.Context, d *schema.ResourceData, me
 	s.OpsgenieId = sdkutils.OptionalComputedStringUpdate(d, "opsgenie_id")
 	s.OpsgenieTeamId = sdkutils.OptionalComputedStringUpdate(d, "opsgenie_team_id")
 	s.CortexId = sdkutils.OptionalComputedStringUpdate(d, "cortex_id")
-	if d.HasChange("service_now_ci_sys_id") {
-		s.ServiceNowCiSysId = d.Get("service_now_ci_sys_id").(string)
-	}
+	s.ServiceNowCiSysId = sdkutils.OptionalComputedStringUpdate(d, "service_now_ci_sys_id")
 	if d.HasChange("position") {
 		s.Position = d.Get("position").(int)
 	}
