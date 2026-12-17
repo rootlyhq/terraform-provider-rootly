@@ -17,7 +17,7 @@ import (
 
 var catalogExternalIDFields = []string{
 	"backstage_id", "external_id", "pagerduty_id", "opsgenie_id",
-	"opsgenie_team_id", "cortex_id", "opslevel_id",
+	"opsgenie_team_id", "cortex_id", "opslevel_id", "service_now_ci_sys_id",
 }
 
 func TestCatalogExternalIDTerraformRoundTrip(t *testing.T) {
@@ -110,9 +110,9 @@ func TestCatalogExternalIDExistingServiceState(t *testing.T) {
 
 func catalogManagedExternalIDFields(kind string) []string {
 	if kind == "service" {
-		return []string{"backstage_id", "external_id", "pagerduty_id", "opsgenie_id", "cortex_id"}
+		return []string{"backstage_id", "external_id", "pagerduty_id", "opsgenie_id", "cortex_id", "service_now_ci_sys_id"}
 	}
-	return []string{"backstage_id", "external_id", "pagerduty_id", "opsgenie_id", "opsgenie_team_id", "cortex_id"}
+	return []string{"backstage_id", "external_id", "pagerduty_id", "opsgenie_id", "opsgenie_team_id", "cortex_id", "service_now_ci_sys_id"}
 }
 
 func catalogExternalIDConfig(host, kind, name string, fields []string, value string) string {
