@@ -148,6 +148,7 @@ func parseAlertGroupOrderImportId(importId string) ([]string, error) {
 		return nil, fmt.Errorf("Import ID must be a comma-separated list of alert group IDs, got %q", importId)
 	}
 
+	seen := make(map[string]int, len(entries))
 	for i, entry := range entries {
 		trimmed := strings.TrimSpace(entry)
 		if trimmed == "" {
@@ -156,6 +157,11 @@ func parseAlertGroupOrderImportId(importId string) ([]string, error) {
 		if _, err := uuid.Parse(trimmed); err != nil || len(trimmed) != 36 {
 			return nil, fmt.Errorf("Import ID entry at position %d is not an alert group ID: %q. Alert group IDs are UUIDs.", i+1, trimmed)
 		}
+		key := strings.ToLower(trimmed)
+		if first, ok := seen[key]; ok {
+			return nil, fmt.Errorf("Import ID lists alert group %q more than once, at positions %d and %d. List each alert group once.", trimmed, first, i+1)
+		}
+		seen[key] = i + 1
 	}
 
 	return alertGroupIds, nil

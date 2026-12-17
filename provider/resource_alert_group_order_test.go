@@ -295,6 +295,12 @@ func TestAlertGroupOrderParseImportId(t *testing.T) {
 		a + ",not-a-uuid":              `position 2 is not an alert group ID: "not-a-uuid"`,
 		"{" + a + "}":                  "position 1 is not an alert group ID",
 		strings.ReplaceAll(a, "-", ""): "position 1 is not an alert group ID",
+		a + "," + a:                    "lists alert group \"" + a + "\" more than once, at positions 1 and 2",
+		a + "," + b + "," + a:          "lists alert group \"" + a + "\" more than once, at positions 1 and 3",
+		a + "," + strings.ToUpper(a):   "lists alert group \"" + strings.ToUpper(a) + "\" more than once, at positions 1 and 2",
+		strings.ToUpper(a) + "," + a:   "lists alert group \"" + a + "\" more than once, at positions 1 and 2",
+		a + "," + a + ",," + b:         "lists alert group \"" + a + "\" more than once, at positions 1 and 2",
+		" " + a + " , " + strings.ToUpper(a) + " ": "lists alert group \"" + strings.ToUpper(a) + "\" more than once, at positions 1 and 2",
 	}
 	for importId, want := range invalid {
 		got, err := parseAlertGroupOrderImportId(importId)
