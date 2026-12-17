@@ -47,8 +47,8 @@ func resourceAlertsSource() *schema.Resource {
 				Sensitive:    false,
 				ForceNew:     true,
 				WriteOnly:    false,
-				Description:  "The alert source type. Value must be one of `email`, `app_dynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `google_cloud`, `grafana`, `sentry`, `generic_webhook`, `cloud_watch`, `aws_sns`, `checkly`, `azure`, `new_relic`, `splunk`, `chronosphere`, `app_optics`, `bug_snag`, `honeycomb`, `monte_carlo`, `nagios`, `prtg`.",
-				ValidateFunc: validation.StringInSlice([]string{"email", "app_dynamics", "catchpoint", "cloudflare", "kibana", "datadog", "dynatrace", "alertmanager", "google_cloud", "grafana", "sentry", "generic_webhook", "cloud_watch", "aws_sns", "checkly", "azure", "new_relic", "splunk", "chronosphere", "app_optics", "bug_snag", "honeycomb", "monte_carlo", "nagios", "prtg"}, false),
+				Description:  "The alert source type. Value must be one of `email`, `app_dynamics`, `catchpoint`, `cloudflare`, `kibana`, `crowdstrike`, `datadog`, `dynatrace`, `alertmanager`, `google_cloud`, `grafana`, `sentry`, `generic_webhook`, `cloud_watch`, `aws_sns`, `checkly`, `azure`, `new_relic`, `splunk`, `chronosphere`, `app_optics`, `bug_snag`, `honeycomb`, `monte_carlo`, `nagios`, `prtg`.",
+				ValidateFunc: validation.StringInSlice([]string{"email", "app_dynamics", "catchpoint", "cloudflare", "kibana", "crowdstrike", "datadog", "dynatrace", "alertmanager", "google_cloud", "grafana", "sentry", "generic_webhook", "cloud_watch", "aws_sns", "checkly", "azure", "new_relic", "splunk", "chronosphere", "app_optics", "bug_snag", "honeycomb", "monte_carlo", "nagios", "prtg"}, false),
 			},
 
 			"alert_urgency_id": &schema.Schema{
@@ -202,8 +202,8 @@ func resourceAlertsSource() *schema.Resource {
 				Sensitive:        false,
 				ForceNew:         false,
 				WriteOnly:        false,
-				Description:      "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source",
-				DiffSuppressFunc: suppressSeededKibanaUrgencyRules,
+				Description:      "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` and `crowdstrike` sources, leaving this unset keeps the urgency rules Rootly creates with the source. Removing every block from such a source also leaves its existing urgency rules unchanged, so delete them in Rootly instead",
+				DiffSuppressFunc: suppressSeededUrgencyRules,
 				Elem: &schema.Resource{
 					Schema: map[string]*schema.Schema{
 
@@ -646,9 +646,16 @@ func resourceAlertsSource() *schema.Resource {
 	}
 }
 
-func suppressSeededKibanaUrgencyRules(key, oldValue, newValue string, d *schema.ResourceData) bool {
+// sourceTypesWithSeededUrgencyRules lists the source types for which Rootly
+// creates default urgency rules along with the source.
+var sourceTypesWithSeededUrgencyRules = map[string]bool{
+	"kibana":      true,
+	"crowdstrike": true,
+}
+
+func suppressSeededUrgencyRules(key, oldValue, newValue string, d *schema.ResourceData) bool {
 	priorSourceType, _ := d.GetChange("source_type")
-	if priorSourceType.(string) == "kibana" && !urgencyRulesConfigured(d) {
+	if sourceTypesWithSeededUrgencyRules[priorSourceType.(string)] && !urgencyRulesConfigured(d) {
 		return true
 	}
 
