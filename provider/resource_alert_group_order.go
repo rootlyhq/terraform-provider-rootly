@@ -7,6 +7,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/google/uuid"
 	"github.com/hashicorp/go-cty/cty"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
@@ -113,9 +114,18 @@ func resourceAlertGroupOrderDelete(ctx context.Context, d *schema.ResourceData, 
 }
 
 func resourceAlertGroupOrderImport(ctx context.Context, d *schema.ResourceData, meta interface{}) ([]*schema.ResourceData, error) {
-	alertGroupIds := parseAlertGroupOrderImportId(d.Id())
-	if len(alertGroupIds) == 0 {
-		return nil, fmt.Errorf("Import ID must be a comma-separated list of alert group IDs, got %q", d.Id())
+	alertGroupIds, err := parseAlertGroupOrderImportId(d.Id())
+	if err != nil {
+		return nil, err
+	}
+
+	c := meta.(*client.Client)
+	_, missing, err := alertGroupPositions(c, alertGroupIds)
+	if err != nil {
+		return nil, err
+	}
+	if len(missing) > 0 {
+		return nil, fmt.Errorf("Import ID lists alert groups that were not found in the organization: %s", strings.Join(missing, ", "))
 	}
 
 	if err := d.Set("alert_group_ids", alertGroupIds); err != nil {
@@ -126,15 +136,35 @@ func resourceAlertGroupOrderImport(ctx context.Context, d *schema.ResourceData, 
 	return []*schema.ResourceData{d}, nil
 }
 
-func parseAlertGroupOrderImportId(importId string) []string {
-	alertGroupIds := make([]string, 0)
-	for _, alertGroupId := range strings.Split(importId, ",") {
-		if trimmed := strings.TrimSpace(alertGroupId); trimmed != "" {
+func parseAlertGroupOrderImportId(importId string) ([]string, error) {
+	entries := strings.Split(importId, ",")
+	alertGroupIds := make([]string, 0, len(entries))
+	for _, entry := range entries {
+		if trimmed := strings.TrimSpace(entry); trimmed != "" {
 			alertGroupIds = append(alertGroupIds, trimmed)
 		}
 	}
+	if len(alertGroupIds) == 0 {
+		return nil, fmt.Errorf("Import ID must be a comma-separated list of alert group IDs, got %q", importId)
+	}
 
-	return alertGroupIds
+	seen := make(map[string]int, len(entries))
+	for i, entry := range entries {
+		trimmed := strings.TrimSpace(entry)
+		if trimmed == "" {
+			return nil, fmt.Errorf("Import ID has an empty entry at position %d, got %q. Remove it, so alert group IDs are separated by single commas.", i+1, importId)
+		}
+		if _, err := uuid.Parse(trimmed); err != nil || len(trimmed) != 36 {
+			return nil, fmt.Errorf("Import ID entry at position %d is not an alert group ID: %q. Alert group IDs are UUIDs.", i+1, trimmed)
+		}
+		key := strings.ToLower(trimmed)
+		if first, ok := seen[key]; ok {
+			return nil, fmt.Errorf("Import ID lists alert group %q more than once, at positions %d and %d. List each alert group once.", trimmed, first, i+1)
+		}
+		seen[key] = i + 1
+	}
+
+	return alertGroupIds, nil
 }
 
 // alertGroupOrderRejectDuplicateIds fails the plan when an ID is listed more than once. The API compares IDs

@@ -217,11 +217,45 @@ func TestAlertGroupOrderRequestAndImport(t *testing.T) {
 				),
 			},
 			{
-				// Spaces and empty entries are ignored, and the order in state comes from the positions.
+				// Spaces around entries are ignored, and the order in state comes from the positions.
 				ResourceName:     alertGroupOrderTestAddr,
 				ImportState:      true,
-				ImportStateId:    fmt.Sprintf(" %s, %s ,,%s", b, a, c),
+				ImportStateId:    fmt.Sprintf(" %s, %s ,%s ", b, a, c),
 				ImportStateCheck: checkAlertGroupOrderImport(c, a, b),
+			},
+			{
+				ResourceName:  alertGroupOrderTestAddr,
+				ImportState:   true,
+				ImportStateId: fmt.Sprintf("%s,,%s", a, b),
+				ExpectError:   alertGroupOrderPhrase("Import ID has an empty entry at position 2", "Remove it, so alert group IDs are separated by single commas."),
+			},
+			{
+				ResourceName:  alertGroupOrderTestAddr,
+				ImportState:   true,
+				ImportStateId: fmt.Sprintf("%s,%s,", a, b),
+				ExpectError:   alertGroupOrderPhrase("Import ID has an empty entry at position 3", "Remove it, so alert group IDs are separated by single commas."),
+			},
+			{
+				ResourceName:  alertGroupOrderTestAddr,
+				ImportState:   true,
+				ImportStateId: fmt.Sprintf("%s,not-a-uuid,%s", a, b),
+				ExpectError:   alertGroupOrderPhrase("Import ID entry at position 2 is not an alert group ID:", `"not-a-uuid"`),
+			},
+			{
+				ResourceName:  alertGroupOrderTestAddr,
+				ImportState:   true,
+				ImportStateId: fmt.Sprintf("%s,%s,%s", a, alertGroupOrderTestGone, b),
+				ExpectError:   alertGroupOrderPhrase("Import ID lists alert groups that were not found in the organization:", alertGroupOrderTestGone),
+			},
+			{
+				PreConfig: func() {
+					mock.hideFromList(a)
+					mock.setGetStatus(a, http.StatusForbidden)
+				},
+				ResourceName:  alertGroupOrderTestAddr,
+				ImportState:   true,
+				ImportStateId: fmt.Sprintf("%s,%s", a, b),
+				ExpectError:   alertGroupOrderPhrase("Error reading alert_group " + a),
 			},
 			{
 				ResourceName:  alertGroupOrderTestAddr,
@@ -234,17 +268,44 @@ func TestAlertGroupOrderRequestAndImport(t *testing.T) {
 }
 
 func TestAlertGroupOrderParseImportId(t *testing.T) {
-	cases := map[string][]string{
-		"a":            {"a"},
-		"a,b":          {"a", "b"},
-		" a , b ,, c ": {"a", "b", "c"},
-		"":             {},
-		" , ":          {},
+	a, b, c := alertGroupOrderTestA, alertGroupOrderTestB, alertGroupOrderTestC
+
+	valid := map[string][]string{
+		a:                                      {a},
+		strings.ToUpper(a):                     {strings.ToUpper(a)},
+		a + "," + b:                            {a, b},
+		" " + a + " , " + b + " ,\t" + c + " ": {a, b, c},
+	}
+	for importId, want := range valid {
+		got, err := parseAlertGroupOrderImportId(importId)
+		if err != nil {
+			t.Errorf("parseAlertGroupOrderImportId(%q) failed: %s", importId, err)
+		} else if !reflect.DeepEqual(got, want) {
+			t.Errorf("parseAlertGroupOrderImportId(%q) = %#v, want %#v", importId, got, want)
+		}
 	}
 
-	for importId, want := range cases {
-		if got := parseAlertGroupOrderImportId(importId); !reflect.DeepEqual(got, want) {
-			t.Errorf("parseAlertGroupOrderImportId(%q) = %#v, want %#v", importId, got, want)
+	invalid := map[string]string{
+		"":                             "must be a comma-separated list",
+		" , ":                          "must be a comma-separated list",
+		a + ",," + b:                   "empty entry at position 2",
+		a + "," + b + ",":              "empty entry at position 3",
+		"," + a:                        "empty entry at position 1",
+		a + ", ," + b:                  "empty entry at position 2",
+		a + ",not-a-uuid":              `position 2 is not an alert group ID: "not-a-uuid"`,
+		"{" + a + "}":                  "position 1 is not an alert group ID",
+		strings.ReplaceAll(a, "-", ""): "position 1 is not an alert group ID",
+		a + "," + a:                    "lists alert group \"" + a + "\" more than once, at positions 1 and 2",
+		a + "," + b + "," + a:          "lists alert group \"" + a + "\" more than once, at positions 1 and 3",
+		a + "," + strings.ToUpper(a):   "lists alert group \"" + strings.ToUpper(a) + "\" more than once, at positions 1 and 2",
+		strings.ToUpper(a) + "," + a:   "lists alert group \"" + a + "\" more than once, at positions 1 and 2",
+		a + "," + a + ",," + b:         "lists alert group \"" + a + "\" more than once, at positions 1 and 2",
+		" " + a + " , " + strings.ToUpper(a) + " ": "lists alert group \"" + strings.ToUpper(a) + "\" more than once, at positions 1 and 2",
+	}
+	for importId, want := range invalid {
+		got, err := parseAlertGroupOrderImportId(importId)
+		if err == nil || !strings.Contains(err.Error(), want) {
+			t.Errorf("parseAlertGroupOrderImportId(%q) = %#v, %v, want error containing %q", importId, got, err, want)
 		}
 	}
 }
@@ -528,6 +589,7 @@ type alertGroupOrderAPI struct {
 	orderingEnabled bool
 	// orderStatus, when set, is the status the order endpoint answers with instead of reordering.
 	orderStatus   int
+	getStatus     map[string]int
 	orderRequests [][]string
 	requests      []string
 	listedPages   []int
@@ -539,6 +601,7 @@ func newAlertGroupOrderAPI(t *testing.T, positions map[string]int) *alertGroupOr
 		t:               t,
 		positions:       positions,
 		hidden:          map[string]bool{},
+		getStatus:       map[string]int{},
 		pageSize:        1000,
 		orderingEnabled: true,
 	}
@@ -580,6 +643,10 @@ func (m *alertGroupOrderAPI) serve(w http.ResponseWriter, r *http.Request) {
 		m.list(w, r)
 	case r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/v1/alert_groups/"):
 		alertGroupId := strings.TrimPrefix(r.URL.Path, "/v1/alert_groups/")
+		if status := m.getStatus[alertGroupId]; status != 0 {
+			alertGroupOrderWriteError(w, status, http.StatusText(status))
+			return
+		}
 		if _, ok := m.positions[alertGroupId]; !ok {
 			alertGroupOrderWriteError(w, http.StatusNotFound, "Record not found")
 			return
@@ -828,6 +895,12 @@ func (m *alertGroupOrderAPI) hideFromList(alertGroupId string) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	m.hidden[alertGroupId] = true
+}
+
+func (m *alertGroupOrderAPI) setGetStatus(alertGroupId string, status int) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.getStatus[alertGroupId] = status
 }
 
 func (m *alertGroupOrderAPI) setOrderingEnabled(enabled bool) {
