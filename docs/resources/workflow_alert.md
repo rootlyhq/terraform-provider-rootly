@@ -80,6 +80,8 @@ Required:
 Optional:
 
 - `alert_condition` (String) Value must be one of `ALL`, `ANY`, `NONE`.
+- `alert_condition_group_status` (String) Requires alert grouping on alert creation and on-call seats. Ignored otherwise. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
+- `alert_condition_group_status_use_regexp` (Boolean) Value must be one of true or false
 - `alert_condition_label` (String) Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
 - `alert_condition_label_use_regexp` (Boolean) Value must be one of true or false
 - `alert_condition_payload` (String) Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
@@ -91,6 +93,7 @@ Optional:
 - `alert_condition_status_use_regexp` (Boolean) Value must be one of true or false
 - `alert_condition_urgency` (String) Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.
 - `alert_field_conditions` (Block List) (see [below for nested schema](#nestedblock--trigger_params--alert_field_conditions))
+- `alert_group_statuses` (List of String) Grouping states the alert must match. `ungrouped` is shown as standalone in the workflow editor. Value must be one of `leader`, `member`, `ungrouped`.
 - `alert_labels` (List of String)
 - `alert_payload` (List of String)
 - `alert_payload_conditions` (Block List, Max: 1) (see [below for nested schema](#nestedblock--trigger_params--alert_payload_conditions))
