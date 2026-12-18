@@ -991,7 +991,7 @@ func resourceServiceDelete(ctx context.Context, d *schema.ResourceData, meta int
 		if err == nil {
 			return nil
 		}
-		if strings.Contains(err.Error(), "Escalation Policy Rule (ID:") && !strings.Contains(err.Error(), "Escalation Policy: ") {
+		if (strings.Contains(err.Error(), "Escalation Policy Rule (ID:") && !strings.Contains(err.Error(), "Escalation Policy: ")) || strings.Contains(err.Error(), "dependent alert routing rule targets exist") || strings.Contains(err.Error(), "dependent dynamic destination fallbacks exist") {
 			return retry.RetryableError(err)
 		}
 		return retry.NonRetryableError(err)

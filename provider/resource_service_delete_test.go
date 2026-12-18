@@ -107,9 +107,29 @@ func TestServiceDeleteDoesNotRetryWhenMessageListsLiveAndStaleRules(t *testing.T
 	}
 }
 
-func TestServiceDeleteDoesNotRetryOtherUnprocessableErrors(t *testing.T) {
+func TestServiceDeleteRetriesWhileAlertRoutingRuleTargetsRemain(t *testing.T) {
 	api, deletes := newServiceDeleteTestServer(t, []string{
 		`{"errors":[{"title":"Cannot delete record because dependent alert routing rule targets exist","status":"422"}]}`,
+	})
+	d := resourceService().TestResourceData()
+	d.SetId("service-1")
+
+	diags := resourceServiceDelete(context.Background(), d, api)
+
+	if diags.HasError() {
+		t.Fatalf("expected no error, got %v", diags)
+	}
+	if d.Id() != "" {
+		t.Errorf("expected id to be cleared, got %q", d.Id())
+	}
+	if got := atomic.LoadInt32(deletes); got != 2 {
+		t.Errorf("expected 2 DELETE requests, got %d", got)
+	}
+}
+
+func TestServiceDeleteDoesNotRetryOtherUnprocessableErrors(t *testing.T) {
+	api, deletes := newServiceDeleteTestServer(t, []string{
+		`{"errors":[{"title":"Cannot delete record because dependent alert group targets exist","status":"422"}]}`,
 	})
 	d := resourceService().TestResourceData()
 	d.SetId("service-1")
@@ -119,7 +139,7 @@ func TestServiceDeleteDoesNotRetryOtherUnprocessableErrors(t *testing.T) {
 	if !diags.HasError() {
 		t.Fatal("expected an error")
 	}
-	if !strings.Contains(diags[0].Summary, "dependent alert routing rule targets exist") {
+	if !strings.Contains(diags[0].Summary, "dependent alert group targets exist") {
 		t.Errorf("expected the API error in the diagnostic, got %q", diags[0].Summary)
 	}
 	if d.Id() != "service-1" {
@@ -145,5 +165,25 @@ func TestServiceDeleteClearsIdWhenNotFound(t *testing.T) {
 	}
 	if got := atomic.LoadInt32(deletes); got != 1 {
 		t.Errorf("expected 1 DELETE request, got %d", got)
+	}
+}
+
+func TestServiceDeleteRetriesWhileDynamicDestinationFallbacksRemain(t *testing.T) {
+	api, deletes := newServiceDeleteTestServer(t, []string{
+		`{"errors":[{"title":"Cannot delete record because dependent dynamic destination fallbacks exist","status":"422"}]}`,
+	})
+	d := resourceService().TestResourceData()
+	d.SetId("service-1")
+
+	diags := resourceServiceDelete(context.Background(), d, api)
+
+	if diags.HasError() {
+		t.Fatalf("expected no error, got %v", diags)
+	}
+	if d.Id() != "" {
+		t.Errorf("expected id to be cleared, got %q", d.Id())
+	}
+	if got := atomic.LoadInt32(deletes); got != 2 {
+		t.Errorf("expected 2 DELETE requests, got %d", got)
 	}
 }

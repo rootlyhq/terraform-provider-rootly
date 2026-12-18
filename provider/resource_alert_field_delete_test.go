@@ -61,9 +61,49 @@ func TestAlertFieldDeleteRetriesWhileEscalationPathFieldRulesRemain(t *testing.T
 	}
 }
 
+func TestAlertFieldDeleteRetriesWhileWorkflowAlertFieldConditionsRemain(t *testing.T) {
+	api, deletes := newAlertFieldDeleteTestServer(t, []string{
+		`{"errors":[{"title":"Cannot delete record because dependent genius workflow alert field conditions exist","status":"422"}]}`,
+	})
+	d := resourceAlertField().TestResourceData()
+	d.SetId("alert-field-1")
+
+	diags := resourceAlertFieldDelete(context.Background(), d, api)
+
+	if diags.HasError() {
+		t.Fatalf("expected no error, got %v", diags)
+	}
+	if d.Id() != "" {
+		t.Errorf("expected id to be cleared, got %q", d.Id())
+	}
+	if got := atomic.LoadInt32(deletes); got != 2 {
+		t.Errorf("expected 2 DELETE requests, got %d", got)
+	}
+}
+
+func TestAlertFieldDeleteRetriesWhileAlertRoutingRuleConditionsRemain(t *testing.T) {
+	api, deletes := newAlertFieldDeleteTestServer(t, []string{
+		`{"errors":[{"title":"Cannot delete record because dependent alert routing rule conditions exist","status":"422"}]}`,
+	})
+	d := resourceAlertField().TestResourceData()
+	d.SetId("alert-field-1")
+
+	diags := resourceAlertFieldDelete(context.Background(), d, api)
+
+	if diags.HasError() {
+		t.Fatalf("expected no error, got %v", diags)
+	}
+	if d.Id() != "" {
+		t.Errorf("expected id to be cleared, got %q", d.Id())
+	}
+	if got := atomic.LoadInt32(deletes); got != 2 {
+		t.Errorf("expected 2 DELETE requests, got %d", got)
+	}
+}
+
 func TestAlertFieldDeleteDoesNotRetryOtherUnprocessableErrors(t *testing.T) {
 	api, deletes := newAlertFieldDeleteTestServer(t, []string{
-		`{"errors":[{"title":"Cannot delete record because dependent alert routes exist","status":"422"}]}`,
+		`{"errors":[{"title":"Cannot delete record because dependent alert group conditions exist","status":"422"}]}`,
 	})
 	d := resourceAlertField().TestResourceData()
 	d.SetId("alert-field-1")
@@ -73,7 +113,7 @@ func TestAlertFieldDeleteDoesNotRetryOtherUnprocessableErrors(t *testing.T) {
 	if !diags.HasError() {
 		t.Fatal("expected an error")
 	}
-	if !strings.Contains(diags[0].Summary, "dependent alert routes exist") {
+	if !strings.Contains(diags[0].Summary, "dependent alert group conditions exist") {
 		t.Errorf("expected the API error in the diagnostic, got %q", diags[0].Summary)
 	}
 	if d.Id() != "alert-field-1" {

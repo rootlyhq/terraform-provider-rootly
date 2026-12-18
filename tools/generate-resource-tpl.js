@@ -14,8 +14,16 @@ function forceMapFor(name) {
 }
 
 const deleteRetryMarkers = {
-  alert_field: { contains: "dependent escalation path field rules exist" },
-  alert_urgency: { contains: "Escalation Policy Rule (ID:", unless: "Escalation Policy: " },
+  alert_field: [
+    { contains: "dependent escalation path field rules exist" },
+    { contains: "dependent genius workflow alert field conditions exist" },
+    { contains: "dependent alert routing rule conditions exist" },
+  ],
+  functionality: [
+    { contains: "dependent alert routing rule targets exist" },
+    { contains: "dependent dynamic destination fallbacks exist" },
+  ],
+  alert_urgency: [{ contains: "Escalation Policy Rule (ID:", unless: "Escalation Policy: " }],
 };
 
 module.exports = (name, resourceSchema, requiredFields, pathIdField, writableFields, deprecatedFields) => {
@@ -24,7 +32,7 @@ module.exports = (name, resourceSchema, requiredFields, pathIdField, writableFie
     .filter(([, schema]) => schema.type === "string" && schema.tf_nullable && schema.tf_computed === true)
     .map(([field]) => `"${field}"`).join(", ");
 
-  const deleteRetryMarker = deleteRetryMarkers[name];
+  const deleteRetryMarker = deleteRetryMarkers[name] && deleteRetryMarkers[name].length ? deleteRetryMarkers[name] : undefined;
   const deleteRetryImports = deleteRetryMarker
     ? `
 	"strings"
@@ -32,9 +40,14 @@ module.exports = (name, resourceSchema, requiredFields, pathIdField, writableFie
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/retry"`
     : "";
   const deleteRetryCondition = deleteRetryMarker
-    ? [`strings.Contains(err.Error(), ${JSON.stringify(deleteRetryMarker.contains)})`]
-        .concat(deleteRetryMarker.unless ? [`!strings.Contains(err.Error(), ${JSON.stringify(deleteRetryMarker.unless)})`] : [])
-        .join(" && ")
+    ? deleteRetryMarker
+        .map((marker) =>
+          [`strings.Contains(err.Error(), ${JSON.stringify(marker.contains)})`]
+            .concat(marker.unless ? [`!strings.Contains(err.Error(), ${JSON.stringify(marker.unless)})`] : [])
+            .join(" && ")
+        )
+        .map((condition, _, conditions) => (conditions.length > 1 && condition.includes(" && ") ? `(${condition})` : condition))
+        .join(" || ")
     : "";
   const deleteCall = deleteRetryMarker
     ? `err := retry.RetryContext(ctx, 2*time.Minute, func() *retry.RetryError {

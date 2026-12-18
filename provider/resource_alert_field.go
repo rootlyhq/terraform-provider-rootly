@@ -175,7 +175,7 @@ func resourceAlertFieldDelete(ctx context.Context, d *schema.ResourceData, meta 
 		if err == nil {
 			return nil
 		}
-		if strings.Contains(err.Error(), "dependent escalation path field rules exist") {
+		if strings.Contains(err.Error(), "dependent escalation path field rules exist") || strings.Contains(err.Error(), "dependent genius workflow alert field conditions exist") || strings.Contains(err.Error(), "dependent alert routing rule conditions exist") {
 			return retry.RetryableError(err)
 		}
 		return retry.NonRetryableError(err)

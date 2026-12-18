@@ -6,9 +6,12 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
+	"time"
 
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/retry"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/client"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/internal/diffsuppressfunc"
@@ -695,7 +698,16 @@ func resourceFunctionalityDelete(ctx context.Context, d *schema.ResourceData, me
 	c := meta.(*client.Client)
 	tflog.Trace(ctx, fmt.Sprintf("Deleting Functionality: %s", d.Id()))
 
-	err := c.DeleteFunctionality(d.Id())
+	err := retry.RetryContext(ctx, 2*time.Minute, func() *retry.RetryError {
+		err := c.DeleteFunctionality(d.Id())
+		if err == nil {
+			return nil
+		}
+		if strings.Contains(err.Error(), "dependent alert routing rule targets exist") || strings.Contains(err.Error(), "dependent dynamic destination fallbacks exist") {
+			return retry.RetryableError(err)
+		}
+		return retry.NonRetryableError(err)
+	})
 	if err != nil {
 		// In the case of a NotFoundError, it means the resource may have been removed upstream.
 		// We just remove it from the state.
