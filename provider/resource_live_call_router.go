@@ -188,6 +188,17 @@ func resourceLiveCallRouter() *schema.Resource {
 				Description: "The audio instructions callers will hear when they call this number, prompting them to select from available options to route their call",
 			},
 
+			"voice_language": &schema.Schema{
+				Type:        schema.TypeString,
+				Computed:    true,
+				Required:    false,
+				Optional:    true,
+				Sensitive:   false,
+				ForceNew:    false,
+				WriteOnly:   false,
+				Description: "The language Rootly speaks this router's greetings, phone tree prompt and responder prompts in. Value must be one of `en-US`, `de-DE`, `fr-CA`, `nl-NL`. Defaults to `en-US`.",
+			},
+
 			"paging_targets": &schema.Schema{
 				Type:             schema.TypeList,
 				Computed:         false,
@@ -304,6 +315,9 @@ func resourceLiveCallRouterCreate(ctx context.Context, d *schema.ResourceData, m
 	if value, ok := d.GetOkExists("calling_tree_prompt"); ok {
 		s.CallingTreePrompt = value.(string)
 	}
+	if value, ok := d.GetOkExists("voice_language"); ok {
+		s.VoiceLanguage = value.(string)
+	}
 	if value, ok := d.GetOkExists("paging_targets"); ok {
 		s.PagingTargets = value.([]interface{})
 	}
@@ -358,6 +372,7 @@ func resourceLiveCallRouterRead(ctx context.Context, d *schema.ResourceData, met
 	d.Set("should_auto_resolve_alert_on_call_end", item.ShouldAutoResolveAlertOnCallEnd)
 	d.Set("alert_urgency_id", item.AlertUrgencyId)
 	d.Set("calling_tree_prompt", item.CallingTreePrompt)
+	d.Set("voice_language", item.VoiceLanguage)
 
 	if item.PagingTargets != nil {
 		processed_items_paging_targets := make([]map[string]interface{}, 0)
@@ -439,6 +454,9 @@ func resourceLiveCallRouterUpdate(ctx context.Context, d *schema.ResourceData, m
 	}
 	if d.HasChange("calling_tree_prompt") {
 		s.CallingTreePrompt = d.Get("calling_tree_prompt").(string)
+	}
+	if d.HasChange("voice_language") {
+		s.VoiceLanguage = d.Get("voice_language").(string)
 	}
 
 	if d.HasChange("paging_targets") {
