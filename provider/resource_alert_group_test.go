@@ -41,6 +41,67 @@ func TestAccResourceAlertGroup(t *testing.T) {
 	})
 }
 
+func TestAccResourceAlertGroupTargets(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-alert-group-targets")
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+		},
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceAlertGroupTargetsConfig(rName, true),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("rootly_alert_group.tf1", "targets.#", "2"),
+				),
+			},
+			{
+				Config: testAccResourceAlertGroupTargetsConfig(rName, false),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("rootly_alert_group.tf1", "targets.#", "1"),
+					resource.TestCheckResourceAttrPair("rootly_alert_group.tf1", "targets.0.target_id", "rootly_team.first", "id"),
+				),
+			},
+		},
+	})
+}
+
+func testAccResourceAlertGroupTargetsConfig(rName string, withSecondTarget bool) string {
+	secondTarget := ""
+	if withSecondTarget {
+		secondTarget = `
+	targets {
+		target_type = "Group"
+		target_id = rootly_team.second.id
+	}`
+	}
+
+	return fmt.Sprintf(`
+resource "rootly_team" "first" {
+	name = "%s-first"
+}
+
+resource "rootly_team" "second" {
+	name = "%s-second"
+}
+
+resource "rootly_alert_group" "tf1" {
+	name = "%s-1"
+	description = "tf"
+	targets {
+		target_type = "Group"
+		target_id = rootly_team.first.id
+	}%s
+	conditions {
+		property_field_type = "payload"
+		property_field_name = "monitor_id"
+		property_field_condition_type = "matches_existing_alert"
+	}
+}
+`, rName, rName, rName, secondTarget)
+}
+
 func testAccResourceAlertGroupConfig(rName string, withOwnerTeam bool) string {
 	ownerGroupIds := ""
 	if withOwnerTeam {
