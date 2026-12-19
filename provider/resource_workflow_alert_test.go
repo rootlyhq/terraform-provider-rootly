@@ -428,3 +428,36 @@ resource "rootly_workflow_alert" "fn" {
 }
 `, name, runOnce, mode, channels)
 }
+
+// Requires the alert grouping flag and on-call seats on the test org, otherwise the API ignores the condition.
+func TestAccResourceWorkflowAlert_WithGroupStatus(t *testing.T) {
+	rName := acctest.RandomWithPrefix("tf-wf-alert")
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck:          func() { testAccPreCheck(t) },
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceWorkflowAlertGroupStatusConfig(rName),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("rootly_workflow_alert.foo", "trigger_params.0.alert_condition_group_status", "IS NOT"),
+					resource.TestCheckResourceAttr("rootly_workflow_alert.foo", "trigger_params.0.alert_group_statuses.#", "1"),
+					resource.TestCheckResourceAttr("rootly_workflow_alert.foo", "trigger_params.0.alert_group_statuses.0", "member"),
+				),
+			},
+		},
+	})
+}
+
+func testAccResourceWorkflowAlertGroupStatusConfig(name string) string {
+	return fmt.Sprintf(`
+resource "rootly_workflow_alert" "foo" {
+  name = "%s"
+  trigger_params {
+    triggers                     = ["alert_created"]
+    alert_condition_group_status = "IS NOT"
+    alert_group_statuses         = ["member"]
+  }
+}
+`, name)
+}
