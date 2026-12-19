@@ -350,6 +350,34 @@ func resourceWorkflowAlert() *schema.Resource {
 							Description: "Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.",
 						},
 
+						"alert_condition_group_status": &schema.Schema{
+							Type:        schema.TypeString,
+							Default:     "ANY",
+							Required:    false,
+							Optional:    true,
+							Description: "Requires alert grouping on alert creation and on-call seats. Ignored otherwise. Value must be one of `IS`, `IS NOT`, `ANY`, `CONTAINS`, `CONTAINS_ALL`, `CONTAINS_NONE`, `NONE`, `SET`, `UNSET`.",
+						},
+
+						"alert_condition_group_status_use_regexp": &schema.Schema{
+							Type:        schema.TypeBool,
+							Computed:    true,
+							Required:    false,
+							Optional:    true,
+							Description: "Value must be one of true or false",
+						},
+
+						"alert_group_statuses": &schema.Schema{
+							Type: schema.TypeList,
+							Elem: &schema.Schema{
+								Type: schema.TypeString,
+							},
+							DiffSuppressFunc: tools.EqualIgnoringOrder,
+							Computed:         true,
+							Required:         false,
+							Optional:         true,
+							Description:      "Grouping states the alert must match. `ungrouped` is shown as standalone in the workflow editor. Value must be one of `leader`, `member`, `ungrouped`.",
+						},
+
 						"alert_urgency_ids": &schema.Schema{
 							Type: schema.TypeList,
 							Elem: &schema.Schema{

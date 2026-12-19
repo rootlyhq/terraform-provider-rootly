@@ -35,6 +35,8 @@ resource "rootly_status_page" "public" {
 ### Optional
 
 - `allow_email_subscribers` (Boolean) Allow users to receive notifications via email. Value must be one of true or false
+- `allow_incident_subscriptions` (Boolean) Allow visitors to subscribe to updates for a single incident or scheduled maintenance. Value must be one of true or false
+- `allow_page_subscriptions` (Boolean) Allow visitors to subscribe to all status page updates. Value must be one of true or false
 - `allow_rss_atom_feeds` (Boolean) Allow users to access incident feeds via RSS/Atom. The API ignores this on private status pages. Value must be one of true or false
 - `allow_search_engine_index` (Boolean) Allow search engines to include your public status page in search results. Value must be one of true or false
 - `allow_sms_subscribers` (Boolean) Allow users to receive notifications via SMS. Value must be one of true or false
@@ -49,11 +51,18 @@ resource "rootly_status_page" "public" {
 - `functionality_ids` (List of String) Functionalities attached to the status page
 - `ga_tracking_id` (String) Google Analytics tracking ID
 - `header_color` (String) The color of the header. Eg. "#0061F2"
+- `incident_history_window` (String) How far back resolved incidents and completed maintenances are shown. Value must be one of `all`, `last_90_days`, `last_30_days`, `last_7_days`, `none`.
 - `public` (Boolean) Make the status page accessible to the public. Value must be one of true or false
 - `public_description` (String) The public description of the status page
 - `public_title` (String) The public title of the status page
+- `publication_status` (String) Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down. Value must be one of `draft`, `active`, `unpublished`.
+- `resolved_incident_banner_hours` (Number) Hours a resolved incident stays on the status page banner. 0 turns it off. Value must be between 0 and 24.
+- `saml_access_rules` (Block List, Max: 10) Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively. (see [below for nested schema](#nestedblock--saml_access_rules))
+- `saml_access_rules_match` (String) Whether all rules or any rule must match. Value must be one of `all`, `any`.
+- `saml_configuration_id` (String) ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
 - `saml_idp_cert` (String) SAML IdP certificate
 - `saml_idp_cert_fingerprint` (String) SAML IdP certificate fingerprint
+- `saml_idp_entity_id` (String) SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
 - `saml_idp_slo_service_url` (String) SAML IdP SLO service URL
 - `saml_idp_sso_service_url` (String) SAML IdP SSO service URL
 - `saml_name_identifier_format` (String) SAML name identifier format. Value must be one of `urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress`, `urn:oasis:names:tc:SAML:2.0:nameid-format:persistent`, `urn:oasis:names:tc:SAML:2.0:nameid-format:transient`, `urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified`.
@@ -72,6 +81,18 @@ resource "rootly_status_page" "public" {
 
 - `cname_records` (Map of String) CNAME records mapping external domain names to their DNS target values. Populated asynchronously after setting external_domain_names.
 - `id` (String) The ID of this resource.
+
+<a id="nestedblock--saml_access_rules"></a>
+### Nested Schema for `saml_access_rules`
+
+Required:
+
+- `operator` (String) is_any_of matches attribute values; email_domain_is_any_of matches the domain of the email NameID, not email attributes. Value must be one of `is_any_of`, `email_domain_is_any_of`.
+- `values` (List of String) Accepted values
+
+Optional:
+
+- `claim` (String) SAML attribute name. Required for is_any_of.
 
 ## Import
 

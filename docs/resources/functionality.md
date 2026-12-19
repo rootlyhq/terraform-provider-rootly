@@ -76,7 +76,7 @@ resource "rootly_functionality" "logging_in" {
 - `public_description` (String) The status page description of the functionality
 - `public_name` (String) The public name of the functionality shown on status pages instead of its name
 - `service_ids` (List of String) Services associated with this functionality
-- `service_now_ci_sys_id` (String) The Service Now CI sys id associated to this functionality
+- `service_now_ci_sys_id` (String) The Service Now CI sys id associated to this functionality. Omit to preserve an existing value; set to an empty string to clear it.
 - `slack_aliases` (Block List) Slack Aliases associated with this functionality (see [below for nested schema](#nestedblock--slack_aliases))
 - `slack_channels` (Block List) Slack Channels associated with this functionality (see [below for nested schema](#nestedblock--slack_channels))
 - `slug` (String, Deprecated) The slug of the functionality
