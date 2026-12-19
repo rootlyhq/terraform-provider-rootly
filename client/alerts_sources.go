@@ -32,6 +32,7 @@ type AlertsSource struct {
 	Secret                            string                 `jsonapi:"attr,secret,omitempty"`
 	Email                             string                 `jsonapi:"attr,email,omitempty"`
 	WebhookEndpoint                   string                 `jsonapi:"attr,webhook_endpoint,omitempty"`
+	WebhookEndpointBase               string                 `jsonapi:"attr,webhook_endpoint_base,omitempty"`
 }
 
 func (c *Client) ListAlertsSources(params *rootlygo.ListAlertsSourcesParams) ([]interface{}, error) {
