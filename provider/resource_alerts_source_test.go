@@ -2,6 +2,7 @@ package provider
 
 import (
 	"fmt"
+	"regexp"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/acctest"
@@ -122,6 +123,49 @@ func TestAccResourceAlertsSource_WithDeduplication(t *testing.T) {
 				ResourceName:      resName,
 				ImportState:       true,
 				ImportStateVerify: true,
+			},
+		},
+	})
+}
+
+func TestAccResourceAlertsSource_CloudWatchAutoResolve(t *testing.T) {
+	resName := "rootly_alerts_source.test"
+	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+		},
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceAlertsSourceConfigWithAutoResolve(alertsSourceName, "cloud_watch", false),
+				Check:  resource.TestCheckResourceAttr(resName, "auto_resolve", "false"),
+			},
+			{
+				Config: testAccResourceAlertsSourceConfigWithAutoResolve(alertsSourceName, "cloud_watch", true),
+				Check:  resource.TestCheckResourceAttr(resName, "auto_resolve", "true"),
+			},
+			{
+				ResourceName:      resName,
+				ImportState:       true,
+				ImportStateVerify: true,
+			},
+		},
+	})
+}
+
+func TestAccResourceAlertsSource_AutoResolveOffRejectedForOtherSources(t *testing.T) {
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+		},
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config:      testAccResourceAlertsSourceConfigWithAutoResolve(acctest.RandomWithPrefix("tf-alerts-source"), "datadog", false),
+				PlanOnly:    true,
+				ExpectError: regexp.MustCompile(`auto_resolve can only be set to false on cloud_watch alert sources`),
 			},
 		},
 	})
@@ -331,6 +375,16 @@ resource "rootly_alerts_source" "test" {
   deduplication_key_path     = "$.alert_id"
 }
 `, name)
+}
+
+func testAccResourceAlertsSourceConfigWithAutoResolve(name, sourceType string, autoResolve bool) string {
+	return fmt.Sprintf(`
+resource "rootly_alerts_source" "test" {
+  name         = "%s"
+  source_type  = "%s"
+  auto_resolve = %t
+}
+`, name, sourceType, autoResolve)
 }
 
 func testAccResourceAlertsSourceConfigWithUrgencyRules(name, urgencyName string) string {
