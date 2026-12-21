@@ -323,7 +323,7 @@ function annotateDeprecatedConditionCause(schemas) {
 function annotateCatalogExternalIds(schemas) {
   const fields = [
     "backstage_id", "external_id", "pagerduty_id", "opsgenie_id",
-    "opsgenie_team_id", "cortex_id", "opslevel_id",
+    "opsgenie_team_id", "cortex_id", "opslevel_id", "service_now_ci_sys_id",
   ];
   const note = "Omit to preserve an existing value; set to an empty string to clear it.";
   for (const name of ["service", "functionality"]) {

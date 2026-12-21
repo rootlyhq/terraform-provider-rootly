@@ -26,6 +26,7 @@ func resourceAlertsSource() *schema.Resource {
 		Importer: &schema.ResourceImporter{
 			StateContext: schema.ImportStatePassthroughContext,
 		},
+		CustomizeDiff: validateAlertsSourceAutoResolve,
 		Schema: map[string]*schema.Schema{
 
 			"name": &schema.Schema{
@@ -47,8 +48,8 @@ func resourceAlertsSource() *schema.Resource {
 				Sensitive:    false,
 				ForceNew:     true,
 				WriteOnly:    false,
-				Description:  "The alert source type. Value must be one of `email`, `app_dynamics`, `catchpoint`, `cloudflare`, `kibana`, `datadog`, `dynatrace`, `alertmanager`, `google_cloud`, `grafana`, `sentry`, `generic_webhook`, `cloud_watch`, `aws_sns`, `checkly`, `azure`, `new_relic`, `splunk`, `chronosphere`, `app_optics`, `bug_snag`, `honeycomb`, `monte_carlo`, `nagios`, `prtg`.",
-				ValidateFunc: validation.StringInSlice([]string{"email", "app_dynamics", "catchpoint", "cloudflare", "kibana", "datadog", "dynatrace", "alertmanager", "google_cloud", "grafana", "sentry", "generic_webhook", "cloud_watch", "aws_sns", "checkly", "azure", "new_relic", "splunk", "chronosphere", "app_optics", "bug_snag", "honeycomb", "monte_carlo", "nagios", "prtg"}, false),
+				Description:  "The alert source type. Value must be one of `email`, `app_dynamics`, `catchpoint`, `cloudflare`, `kibana`, `crowdstrike`, `datadog`, `dynatrace`, `alertmanager`, `google_cloud`, `grafana`, `sentry`, `generic_webhook`, `cloud_watch`, `aws_sns`, `checkly`, `azure`, `new_relic`, `splunk`, `chronosphere`, `app_optics`, `bug_snag`, `honeycomb`, `monte_carlo`, `nagios`, `prtg`.",
+				ValidateFunc: validation.StringInSlice([]string{"email", "app_dynamics", "catchpoint", "cloudflare", "kibana", "crowdstrike", "datadog", "dynatrace", "alertmanager", "google_cloud", "grafana", "sentry", "generic_webhook", "cloud_watch", "aws_sns", "checkly", "azure", "new_relic", "splunk", "chronosphere", "app_optics", "bug_snag", "honeycomb", "monte_carlo", "nagios", "prtg"}, false),
 			},
 
 			"alert_urgency_id": &schema.Schema{
@@ -60,6 +61,17 @@ func resourceAlertsSource() *schema.Resource {
 				ForceNew:    false,
 				WriteOnly:   false,
 				Description: "ID for the default alert urgency assigned to this alert source",
+			},
+
+			"auto_resolve": &schema.Schema{
+				Type:        schema.TypeBool,
+				Computed:    true,
+				Required:    false,
+				Optional:    true,
+				Sensitive:   false,
+				ForceNew:    false,
+				WriteOnly:   false,
+				Description: "CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable_attributes.auto_resolve instead.",
 			},
 
 			"deduplicate_alerts_by_key": &schema.Schema{
@@ -202,8 +214,8 @@ func resourceAlertsSource() *schema.Resource {
 				Sensitive:        false,
 				ForceNew:         false,
 				WriteOnly:        false,
-				Description:      "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` sources, leaving this unset keeps the urgency rules Rootly creates with the source",
-				DiffSuppressFunc: suppressSeededKibanaUrgencyRules,
+				Description:      "List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` and `crowdstrike` sources, leaving this unset keeps the urgency rules Rootly creates with the source. Removing every block from such a source also leaves its existing urgency rules unchanged, so delete them in Rootly instead",
+				DiffSuppressFunc: suppressSeededUrgencyRules,
 				Elem: &schema.Resource{
 					Schema: map[string]*schema.Schema{
 
@@ -646,9 +658,16 @@ func resourceAlertsSource() *schema.Resource {
 	}
 }
 
-func suppressSeededKibanaUrgencyRules(key, oldValue, newValue string, d *schema.ResourceData) bool {
+// sourceTypesWithSeededUrgencyRules lists the source types for which Rootly
+// creates default urgency rules along with the source.
+var sourceTypesWithSeededUrgencyRules = map[string]bool{
+	"kibana":      true,
+	"crowdstrike": true,
+}
+
+func suppressSeededUrgencyRules(key, oldValue, newValue string, d *schema.ResourceData) bool {
 	priorSourceType, _ := d.GetChange("source_type")
-	if priorSourceType.(string) == "kibana" && !urgencyRulesConfigured(d) {
+	if sourceTypesWithSeededUrgencyRules[priorSourceType.(string)] && !urgencyRulesConfigured(d) {
 		return true
 	}
 
@@ -684,6 +703,9 @@ func resourceAlertsSourceCreate(ctx context.Context, d *schema.ResourceData, met
 	}
 	if value, ok := d.GetOkExists("deduplicate_alerts_by_key"); ok {
 		s.DeduplicateAlertsByKey = tools.Bool(value.(bool))
+	}
+	if value, ok := d.GetOkExists("auto_resolve"); ok {
+		s.AutoResolve = tools.Bool(value.(bool))
 	}
 	if value, ok := d.GetOkExists("deduplication_key_kind"); ok {
 		s.DeduplicationKeyKind = value.(string)
@@ -772,6 +794,7 @@ func resourceAlertsSourceRead(ctx context.Context, d *schema.ResourceData, meta 
 	d.Set("source_type", item.SourceType)
 	d.Set("alert_urgency_id", item.AlertUrgencyId)
 	d.Set("deduplicate_alerts_by_key", item.DeduplicateAlertsByKey)
+	d.Set("auto_resolve", item.AutoResolve == nil || *item.AutoResolve)
 	d.Set("deduplication_key_kind", item.DeduplicationKeyKind)
 	d.Set("deduplication_key_path", item.DeduplicationKeyPath)
 	d.Set("deduplication_key_regexp", item.DeduplicationKeyRegexp)
@@ -989,6 +1012,9 @@ func resourceAlertsSourceUpdate(ctx context.Context, d *schema.ResourceData, met
 	if d.HasChange("deduplicate_alerts_by_key") {
 		s.DeduplicateAlertsByKey = tools.Bool(d.Get("deduplicate_alerts_by_key").(bool))
 	}
+	if d.HasChange("auto_resolve") {
+		s.AutoResolve = tools.Bool(d.Get("auto_resolve").(bool))
+	}
 	if d.HasChange("deduplication_key_kind") {
 		s.DeduplicationKeyKind = d.Get("deduplication_key_kind").(string)
 	}
@@ -1086,5 +1112,20 @@ func resourceAlertsSourceDelete(ctx context.Context, d *schema.ResourceData, met
 
 	d.SetId("")
 
+	return nil
+}
+
+func validateAlertsSourceAutoResolve(_ context.Context, d *schema.ResourceDiff, _ interface{}) error {
+	config := d.GetRawConfig()
+	if config.IsNull() || !d.NewValueKnown("source_type") {
+		return nil
+	}
+	autoResolve := config.GetAttr("auto_resolve")
+	if autoResolve.IsNull() || !autoResolve.IsKnown() || autoResolve.True() {
+		return nil
+	}
+	if sourceType := d.Get("source_type").(string); sourceType != "cloud_watch" {
+		return fmt.Errorf("auto_resolve can only be set to false on cloud_watch alert sources, not %s", sourceType)
+	}
 	return nil
 }

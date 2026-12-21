@@ -92,6 +92,7 @@ ${resources
 				"rootly_ai_investigation_rule": resourceAiInvestigationRule(),
 				"rootly_ai_instruction": resourceAiInstruction(),
 				"rootly_alert_group": resourceAlertGroup(),
+				"rootly_alert_group_order": resourceAlertGroupOrder(),
 				"rootly_alert_route": resourceAlertRoute(),
 				"rootly_alerts_source": resourceAlertsSource(),
 				"rootly_communications_group": resourceCommunicationsGroup(),
