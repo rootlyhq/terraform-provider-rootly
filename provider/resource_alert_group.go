@@ -11,6 +11,7 @@ import (
 	"github.com/hashicorp/go-cty/cty"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/customdiff"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/client"
@@ -18,13 +19,38 @@ import (
 	"github.com/rootlyhq/terraform-provider-rootly/v5/tools"
 )
 
+// alertGroupValidateRoutesType rejects configs the API would silently rewrite:
+// it drops targets sent with any alert_routes_type other than custom, which would
+// leave the config permanently different from state. It reads the raw config so a
+// computed alert_routes_type that was not set by the user is never checked.
+func alertGroupValidateRoutesType(ctx context.Context, d *schema.ResourceDiff, meta interface{}) error {
+	raw := d.GetRawConfig()
+	if raw.IsNull() || !raw.IsKnown() {
+		return nil
+	}
+	routesType := raw.GetAttr("alert_routes_type")
+	targets := raw.GetAttr("targets")
+	if routesType.IsNull() || !routesType.IsKnown() || !targets.IsKnown() {
+		return nil
+	}
+
+	hasTargets := !targets.IsNull() && targets.LengthInt() > 0
+	switch value := routesType.AsString(); {
+	case value == "custom" && !hasTargets:
+		return fmt.Errorf("`targets` must have at least one block when `alert_routes_type` is `custom`")
+	case value != "custom" && hasTargets:
+		return fmt.Errorf("`targets` must be empty when `alert_routes_type` is `%s`: the API removes them", value)
+	}
+	return nil
+}
+
 func resourceAlertGroup() *schema.Resource {
 	return &schema.Resource{
 		CreateContext: resourceAlertGroupCreate,
 		ReadContext:   resourceAlertGroupRead,
 		UpdateContext: resourceAlertGroupUpdate,
 		DeleteContext: resourceAlertGroupDelete,
-		CustomizeDiff: alertGroupRejectDuplicateTargets,
+		CustomizeDiff: customdiff.All(alertGroupRejectDuplicateTargets, alertGroupValidateRoutesType),
 		Importer: &schema.ResourceImporter{
 			StateContext: schema.ImportStatePassthroughContext,
 		},
@@ -135,6 +161,18 @@ func resourceAlertGroup() *schema.Resource {
 				ForceNew:         false,
 				WriteOnly:        false,
 				Description:      "Teams that own this alert group. Admins of an owning team can manage it, and an owned alert group can only target destinations that belong to its owning teams. Only available when owning teams for alert groups are enabled for the organization. Set this explicitly when the provider uses a team-scoped API key: omitting it makes the API assign that key's own teams, which the key cannot later clear.",
+			},
+
+			"alert_routes_type": &schema.Schema{
+				Type:         schema.TypeString,
+				Computed:     true,
+				Required:     false,
+				Optional:     true,
+				Sensitive:    false,
+				ForceNew:     false,
+				WriteOnly:    false,
+				Description:  "Which alerts the rule applies to: every destination (`all_targets`), every destination of one kind (`all_services`, `all_teams`, `all_eps`, `all_functionalities`), or only the destinations in `targets` (`custom`). Any value other than `custom` removes the rule's targets, so leave `targets` out. Value must be one of `all_targets`, `all_services`, `all_teams`, `all_eps`, `custom`, `all_functionalities`.",
+				ValidateFunc: validation.StringInSlice([]string{"all_targets", "all_services", "all_teams", "all_eps", "custom", "all_functionalities"}, false),
 			},
 
 			"targets": &schema.Schema{
@@ -398,6 +436,9 @@ func resourceAlertGroupCreate(ctx context.Context, d *schema.ResourceData, meta 
 	if value, ok := d.GetOkExists("owner_group_ids"); ok {
 		s.OwnerGroupIds = value.([]interface{})
 	}
+	if value, ok := d.GetOkExists("alert_routes_type"); ok {
+		s.AlertRoutesType = value.(string)
+	}
 	if value, ok := d.GetOkExists("targets"); ok {
 		s.Targets = value.([]interface{})
 	}
@@ -448,6 +489,7 @@ func resourceAlertGroupRead(ctx context.Context, d *schema.ResourceData, meta in
 	d.Set("group_by_alert_title", item.GroupByAlertTitle)
 	d.Set("group_by_alert_urgency", item.GroupByAlertUrgency)
 	d.Set("owner_group_ids", item.OwnerGroupIds)
+	d.Set("alert_routes_type", item.AlertRoutesType)
 
 	if item.Targets != nil {
 		processed_items_targets := make([]map[string]interface{}, 0)
@@ -548,6 +590,10 @@ func resourceAlertGroupUpdate(ctx context.Context, d *schema.ResourceData, meta 
 		} else {
 			s.OwnerGroupIds = []interface{}{}
 		}
+	}
+
+	if d.HasChange("alert_routes_type") {
+		s.AlertRoutesType = d.Get("alert_routes_type").(string)
 	}
 
 	if value, ok := d.GetOk("targets"); ok && d.HasChange("targets") {
