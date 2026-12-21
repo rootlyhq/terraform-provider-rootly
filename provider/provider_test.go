@@ -33,6 +33,7 @@ func testAccPreCheck(t *testing.T) {
 }
 
 var testAccSharedClient *rootly.ClientWithResponses
+var testAccLegacyClient *client.Client
 
 func init() {
 	var apiHost string
@@ -62,4 +63,5 @@ func init() {
 	}
 
 	testAccSharedClient = sharedClient
+	testAccLegacyClient = legacyClient
 }
