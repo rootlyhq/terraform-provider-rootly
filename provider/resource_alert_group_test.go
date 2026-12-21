@@ -22,6 +22,9 @@ func TestAccResourceAlertGroup(t *testing.T) {
 				Check: resource.ComposeTestCheckFunc(
 					resource.TestCheckResourceAttr("rootly_alert_group.tf1", "owner_group_ids.#", "1"),
 					resource.TestCheckResourceAttrPair("rootly_alert_group.tf1", "owner_group_ids.0", "rootly_team.tf", "id"),
+					resource.TestCheckResourceAttr("rootly_alert_group.tf3", "conditions.0.alert_urgency_ids.#", "1"),
+					resource.TestCheckResourceAttrPair("rootly_alert_group.tf3", "conditions.0.alert_urgency_ids.0", "rootly_alert_urgency.tf", "id"),
+					resource.TestCheckResourceAttr("rootly_alert_group.tf3", "conditions.0.values.#", "0"),
 				),
 			},
 			{
@@ -146,5 +149,16 @@ resource "rootly_alert_group" "tf2" {
 		}
 	}
 }
-`, rName, rName, rName, ownerGroupIds, rName)
+
+resource "rootly_alert_group" "tf3" {
+	name = "%s-3"
+	description = "tf"
+	conditions {
+		property_field_type = "attribute"
+		property_field_name = "alert_urgency"
+		property_field_condition_type = "is_one_of"
+		alert_urgency_ids = [rootly_alert_urgency.tf.id]
+	}
+}
+`, rName, rName, rName, ownerGroupIds, rName, rName)
 }

@@ -487,27 +487,8 @@ func resourceAlertGroupRead(ctx context.Context, d *schema.ResourceData, meta in
 	}
 
 	if item.Conditions != nil {
-		processed_items_conditions := make([]map[string]interface{}, 0)
-
-		for _, c := range item.Conditions {
-			if rawItem, ok := c.(map[string]interface{}); ok {
-				// Create a new map with only the fields defined in the schema
-				processed_item_conditions := map[string]interface{}{
-					"property_field_type":           rawItem["property_field_type"],
-					"property_field_name":           rawItem["property_field_name"],
-					"property_field_condition_type": rawItem["property_field_condition_type"],
-					"property_field_value":          rawItem["property_field_value"],
-					"property_field_values":         rawItem["property_field_values"],
-					"values":                        rawItem["values"],
-					"alert_urgency_ids":             rawItem["alert_urgency_ids"],
-					"conditionable_type":            rawItem["conditionable_type"],
-					"conditionable_id":              rawItem["conditionable_id"],
-				}
-				processed_items_conditions = append(processed_items_conditions, processed_item_conditions)
-			}
-		}
-
-		d.Set("conditions", processed_items_conditions)
+		prior, _ := d.Get("conditions").([]interface{})
+		d.Set("conditions", alertGroupConditionsFromAPI(item.Conditions, prior))
 	} else {
 		d.Set("conditions", nil)
 	}
@@ -590,6 +571,130 @@ func resourceAlertGroupUpdate(ctx context.Context, d *schema.ResourceData, meta 
 	}
 
 	return resourceAlertGroupRead(ctx, d, meta)
+}
+
+const alertGroupUrgencyRecordType = "AlertUrgency"
+
+// alertGroupConditionsFromAPI maps the conditions of an API response to the
+// conditions schema.
+//
+// The API takes alert urgencies either as alert_urgency_ids or as values with
+// record_type "AlertUrgency", stores both as values and returns only values.
+// Each condition therefore keeps the form its prior config or state uses:
+// alert_urgency_ids is rebuilt from the urgency values, and urgency values are
+// kept only when the prior condition set values. A condition with no prior
+// counterpart, such as on import, gets alert_urgency_ids.
+func alertGroupConditionsFromAPI(conditions, prior []interface{}) []map[string]interface{} {
+	priorByKey := make(map[string][]map[string]interface{})
+	for _, p := range prior {
+		if item, ok := p.(map[string]interface{}); ok {
+			key := alertGroupConditionKey(item)
+			priorByKey[key] = append(priorByKey[key], item)
+		}
+	}
+
+	processed := make([]map[string]interface{}, 0, len(conditions))
+	for _, c := range conditions {
+		rawItem, ok := c.(map[string]interface{})
+		if !ok {
+			continue
+		}
+
+		var priorItem map[string]interface{}
+		key := alertGroupConditionKey(rawItem)
+		if matches := priorByKey[key]; len(matches) > 0 {
+			priorItem = matches[0]
+			priorByKey[key] = matches[1:]
+		}
+
+		values, urgencyIds := alertGroupConditionValues(rawItem["values"])
+		if ids := alertGroupStrings(rawItem["alert_urgency_ids"]); len(ids) > 0 {
+			urgencyIds = ids
+		}
+
+		priorValues := priorItem != nil && alertGroupNonEmptyList(priorItem["values"])
+		priorIds := priorItem != nil && alertGroupNonEmptyList(priorItem["alert_urgency_ids"])
+
+		var keptValues []interface{}
+		for _, v := range values {
+			if v["record_type"] != alertGroupUrgencyRecordType || priorValues {
+				keptValues = append(keptValues, v)
+			}
+		}
+
+		var keptIds []interface{}
+		if !priorValues || priorIds {
+			keptIds = urgencyIds
+		}
+
+		processed = append(processed, map[string]interface{}{
+			"property_field_type":           rawItem["property_field_type"],
+			"property_field_name":           rawItem["property_field_name"],
+			"property_field_condition_type": rawItem["property_field_condition_type"],
+			"property_field_value":          rawItem["property_field_value"],
+			"property_field_values":         rawItem["property_field_values"],
+			"values":                        keptValues,
+			"alert_urgency_ids":             keptIds,
+			"conditionable_type":            rawItem["conditionable_type"],
+			"conditionable_id":              rawItem["conditionable_id"],
+		})
+	}
+
+	return processed
+}
+
+// alertGroupConditionValues returns the values of a condition reduced to the
+// schema fields, and the record IDs of its alert urgency values.
+func alertGroupConditionValues(raw interface{}) ([]map[string]interface{}, []interface{}) {
+	list, _ := raw.([]interface{})
+	values := make([]map[string]interface{}, 0, len(list))
+	var urgencyIds []interface{}
+	for _, v := range list {
+		item, ok := v.(map[string]interface{})
+		if !ok {
+			continue
+		}
+		values = append(values, map[string]interface{}{
+			"record_id":   item["record_id"],
+			"record_type": item["record_type"],
+		})
+		if id, ok := item["record_id"].(string); ok && id != "" && item["record_type"] == alertGroupUrgencyRecordType {
+			urgencyIds = append(urgencyIds, id)
+		}
+	}
+
+	return values, urgencyIds
+}
+
+func alertGroupConditionKey(item map[string]interface{}) string {
+	return fmt.Sprintf("%s|%s|%s",
+		alertGroupString(item["property_field_type"]),
+		alertGroupString(item["property_field_name"]),
+		alertGroupString(item["property_field_condition_type"]),
+	)
+}
+
+func alertGroupString(v interface{}) string {
+	if v == nil {
+		return ""
+	}
+	return fmt.Sprintf("%v", v)
+}
+
+func alertGroupStrings(raw interface{}) []interface{} {
+	list, _ := raw.([]interface{})
+	var out []interface{}
+	for _, v := range list {
+		if s, ok := v.(string); ok && s != "" {
+			out = append(out, s)
+		}
+	}
+	return out
+}
+
+func alertGroupNonEmptyList(raw interface{}) bool {
+	list, ok := raw.([]interface{})
+	return ok && len(list) > 0
 }
 
 func alertGroupTargetRemovals(previous, configured, current []interface{}) ([]interface{}, error) {
