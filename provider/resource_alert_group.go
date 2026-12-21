@@ -6,6 +6,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 
 	"github.com/hashicorp/go-cty/cty"
@@ -585,31 +586,85 @@ const alertGroupUrgencyRecordType = "AlertUrgency"
 // kept only when the prior condition set values. A condition with no prior
 // counterpart, such as on import, gets alert_urgency_ids.
 func alertGroupConditionsFromAPI(conditions, prior []interface{}) []map[string]interface{} {
-	priorByKey := make(map[string][]map[string]interface{})
-	for _, p := range prior {
-		if item, ok := p.(map[string]interface{}); ok {
-			key := alertGroupConditionKey(item)
-			priorByKey[key] = append(priorByKey[key], item)
-		}
+	type apiCondition struct {
+		raw        map[string]interface{}
+		values     []map[string]interface{}
+		urgencyIds []interface{}
 	}
 
-	processed := make([]map[string]interface{}, 0, len(conditions))
+	items := make([]apiCondition, 0, len(conditions))
 	for _, c := range conditions {
 		rawItem, ok := c.(map[string]interface{})
 		if !ok {
 			continue
 		}
-
-		var priorItem map[string]interface{}
-		key := alertGroupConditionKey(rawItem)
-		if matches := priorByKey[key]; len(matches) > 0 {
-			priorItem = matches[0]
-			priorByKey[key] = matches[1:]
-		}
-
 		values, urgencyIds := alertGroupConditionValues(rawItem["values"])
 		if ids := alertGroupStrings(rawItem["alert_urgency_ids"]); len(ids) > 0 {
 			urgencyIds = ids
+		}
+		items = append(items, apiCondition{raw: rawItem, values: values, urgencyIds: urgencyIds})
+	}
+
+	priorItems := make([]map[string]interface{}, 0, len(prior))
+	for _, p := range prior {
+		if item, ok := p.(map[string]interface{}); ok {
+			priorItems = append(priorItems, item)
+		}
+	}
+
+	// Conditions that share a key are told apart by their alert urgencies
+	// first, and only then by position, so a reordered response keeps each
+	// condition's form. Matching every exact pair before any fallback stops an
+	// unmatched condition from taking another condition's counterpart.
+	matched := make([]int, len(items))
+	for i := range matched {
+		matched[i] = -1
+	}
+	used := make([]bool, len(priorItems))
+	claim := func(i int, sameUrgencies bool) {
+		key := alertGroupConditionKey(items[i].raw)
+		urgencies := alertGroupUrgencySet(items[i].urgencyIds)
+		for j, p := range priorItems {
+			if used[j] || alertGroupConditionKey(p) != key {
+				continue
+			}
+			if sameUrgencies && alertGroupUrgencySet(alertGroupPriorUrgencyIds(p)) != urgencies {
+				continue
+			}
+			used[j] = true
+			matched[i] = j
+			return
+		}
+	}
+	for i := range items {
+		claim(i, true)
+	}
+	for i := range items {
+		if matched[i] < 0 {
+			claim(i, false)
+		}
+	}
+
+	// Conditions follow the order of their prior counterparts, then any new
+	// ones in response order, so a reordered response causes no diff.
+	order := make([]int, len(items))
+	for i := range order {
+		order[i] = i
+	}
+	rank := func(i int) int {
+		if matched[i] >= 0 {
+			return matched[i]
+		}
+		return len(priorItems) + i
+	}
+	sort.SliceStable(order, func(a, b int) bool { return rank(order[a]) < rank(order[b]) })
+
+	processed := make([]map[string]interface{}, 0, len(items))
+	for _, i := range order {
+		rawItem, values, urgencyIds := items[i].raw, items[i].values, items[i].urgencyIds
+		var priorItem map[string]interface{}
+		if matched[i] >= 0 {
+			priorItem = priorItems[matched[i]]
 		}
 
 		priorValues := priorItem != nil && alertGroupNonEmptyList(priorItem["values"])
@@ -664,6 +719,28 @@ func alertGroupConditionValues(raw interface{}) ([]map[string]interface{}, []int
 	}
 
 	return values, urgencyIds
+}
+
+// alertGroupPriorUrgencyIds returns the alert urgency IDs a prior condition
+// sets, in either form.
+func alertGroupPriorUrgencyIds(item map[string]interface{}) []interface{} {
+	_, ids := alertGroupConditionValues(item["values"])
+	return append(ids, alertGroupStrings(item["alert_urgency_ids"])...)
+}
+
+// alertGroupUrgencySet returns a canonical form of a set of alert urgency IDs,
+// ignoring order, duplicates and case.
+func alertGroupUrgencySet(ids []interface{}) string {
+	set := make(map[string]bool, len(ids))
+	for _, id := range ids {
+		set[strings.ToLower(fmt.Sprintf("%v", id))] = true
+	}
+	keys := make([]string, 0, len(set))
+	for id := range set {
+		keys = append(keys, id)
+	}
+	sort.Strings(keys)
+	return strings.Join(keys, ",")
 }
 
 func alertGroupConditionKey(item map[string]interface{}) string {

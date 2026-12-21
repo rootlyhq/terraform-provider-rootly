@@ -113,7 +113,7 @@ func TestAlertGroupConditionsFromAPI(t *testing.T) {
 	}
 }
 
-func TestAlertGroupConditionsFromAPIMatchesPriorByKeyNotIndex(t *testing.T) {
+func TestAlertGroupConditionsFromAPIMatchesPriorByKeyAndKeepsPriorOrder(t *testing.T) {
 	urgencyCondition := map[string]interface{}{
 		"property_field_type":           "attribute",
 		"property_field_name":           "alert_urgency",
@@ -142,14 +142,78 @@ func TestAlertGroupConditionsFromAPIMatchesPriorByKeyNotIndex(t *testing.T) {
 	if len(got) != 2 {
 		t.Fatalf("got %d conditions, want 2", len(got))
 	}
-	if ids, _ := got[0]["alert_urgency_ids"].([]interface{}); !reflect.DeepEqual(ids, []interface{}{"u1"}) {
+	if got[0]["property_field_name"] != "monitor_id" {
+		t.Errorf("first condition = %#v, want monitor_id, the prior order", got[0])
+	}
+	if ids, _ := got[1]["alert_urgency_ids"].([]interface{}); !reflect.DeepEqual(ids, []interface{}{"u1"}) {
 		t.Errorf("alert_urgency_ids = %#v, want [u1]", ids)
 	}
-	if values := asInterfaces(got[0]["values"]); values != nil {
+	if values := asInterfaces(got[1]["values"]); values != nil {
 		t.Errorf("values = %#v, want none", values)
 	}
-	if got[1]["property_field_name"] != "monitor_id" {
-		t.Errorf("second condition = %#v, want monitor_id", got[1])
+}
+
+func TestAlertGroupConditionsFromAPIMatchesRepeatedKeysByUrgency(t *testing.T) {
+	condition := func(values []interface{}, ids []interface{}) map[string]interface{} {
+		return map[string]interface{}{
+			"property_field_type":           "attribute",
+			"property_field_name":           "alert_urgency",
+			"property_field_condition_type": "is_one_of",
+			"values":                        values,
+			"alert_urgency_ids":             ids,
+		}
+	}
+	urgencyValues := func(ids ...string) []interface{} {
+		out := make([]interface{}, 0, len(ids))
+		for _, id := range ids {
+			out = append(out, map[string]interface{}{"record_id": id, "record_type": "AlertUrgency"})
+		}
+		return out
+	}
+	priorA := condition(urgencyValues("A"), nil)
+	priorB := condition(nil, []interface{}{"b"})
+
+	cases := []struct {
+		name  string
+		api   []interface{}
+		prior []interface{}
+		want  []map[string]interface{}
+	}{
+		{
+			name:  "reversed response keeps each form",
+			api:   []interface{}{condition(urgencyValues("B"), nil), condition(urgencyValues("A"), nil)},
+			prior: []interface{}{priorA, priorB},
+			want: []map[string]interface{}{
+				{"values": urgencyValues("A"), "alert_urgency_ids": nil},
+				{"values": nil, "alert_urgency_ids": []interface{}{"B"}},
+			},
+		},
+		{
+			name:  "drifted condition does not take another condition's counterpart",
+			api:   []interface{}{condition(urgencyValues("C"), nil), condition(urgencyValues("A"), nil)},
+			prior: []interface{}{priorA, priorB},
+			want: []map[string]interface{}{
+				{"values": urgencyValues("A"), "alert_urgency_ids": nil},
+				{"values": nil, "alert_urgency_ids": []interface{}{"C"}},
+			},
+		},
+	}
+
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			got := alertGroupConditionsFromAPI(tc.api, tc.prior)
+			if len(got) != len(tc.want) {
+				t.Fatalf("got %d conditions, want %d", len(got), len(tc.want))
+			}
+			for i, want := range tc.want {
+				if values := asInterfaces(got[i]["values"]); !reflect.DeepEqual(values, asInterfaces(want["values"])) {
+					t.Errorf("condition %d values = %#v, want %#v", i, values, want["values"])
+				}
+				if ids := asInterfaces(got[i]["alert_urgency_ids"]); !reflect.DeepEqual(ids, asInterfaces(want["alert_urgency_ids"])) {
+					t.Errorf("condition %d alert_urgency_ids = %#v, want %#v", i, ids, want["alert_urgency_ids"])
+				}
+			}
+		})
 	}
 }
 
@@ -177,6 +241,7 @@ type alertGroupConditionsAPI struct {
 
 	mu         sync.Mutex
 	created    bool
+	reverse    bool
 	conditions []interface{}
 }
 
@@ -208,6 +273,28 @@ resource "rootly_alert_group" "test" {
  }
 }
 `, m.server.URL, condition)
+}
+
+func (m *alertGroupConditionsAPI) configTwoUrgencyConditions(first, second string) string {
+	return fmt.Sprintf(`provider "rootly" {
+ api_host = %q
+ api_token = "local-test-token"
+}
+
+resource "rootly_alert_group" "test" {
+ name = "conditions test"
+ conditions {
+  property_field_type = "attribute"
+  property_field_name = "alert_urgency"
+  property_field_condition_type = "is_one_of"
+%s }
+ conditions {
+  property_field_type = "attribute"
+  property_field_name = "alert_urgency"
+  property_field_condition_type = "is_one_of"
+%s }
+}
+`, m.server.URL, first, second)
 }
 
 func alertGroupUrgencyIdsBlock(ids ...string) string {
@@ -306,12 +393,20 @@ func (m *alertGroupConditionsAPI) apply(r *http.Request) {
 }
 
 func (m *alertGroupConditionsAPI) alertGroup() map[string]interface{} {
+	conditions := m.conditions
+	if m.reverse {
+		conditions = make([]interface{}, len(m.conditions))
+		for i, c := range m.conditions {
+			conditions[len(m.conditions)-1-i] = c
+		}
+	}
+
 	return map[string]interface{}{
 		"id":   "rule-1",
 		"type": "alert_groups",
 		"attributes": map[string]interface{}{
 			"name":       "conditions test",
-			"conditions": m.conditions,
+			"conditions": conditions,
 		},
 	}
 }
@@ -431,6 +526,29 @@ func TestAlertGroupConditionsImportUsesAlertUrgencyIds(t *testing.T) {
 				ImportState:             true,
 				ImportStateVerify:       true,
 				ImportStateVerifyIgnore: []string{"slug"},
+			},
+		},
+	})
+}
+
+func TestAlertGroupConditionsReversedResponseHasNoDiff(t *testing.T) {
+	mock := newAlertGroupConditionsAPI(t)
+	mock.reverse = true
+	defer mock.server.Close()
+	u1, u2 := alertGroupConditionsTestU1, alertGroupConditionsTestU2
+
+	resource.UnitTest(t, resource.TestCase{
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: mock.configTwoUrgencyConditions(alertGroupUrgencyValuesBlock(u1), alertGroupUrgencyIdsBlock(u2)),
+				Check: resource.ComposeTestCheckFunc(
+					resource.TestCheckResourceAttr("rootly_alert_group.test", "conditions.#", "2"),
+					resource.TestCheckResourceAttr("rootly_alert_group.test", "conditions.0.values.0.record_id", u1),
+					resource.TestCheckResourceAttr("rootly_alert_group.test", "conditions.0.alert_urgency_ids.#", "0"),
+					resource.TestCheckResourceAttr("rootly_alert_group.test", "conditions.1.alert_urgency_ids.0", u2),
+					resource.TestCheckResourceAttr("rootly_alert_group.test", "conditions.1.values.#", "0"),
+				),
 			},
 		},
 	})
