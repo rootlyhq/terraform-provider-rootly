@@ -8,9 +8,8 @@ const test = require("node:test");
 test("catalog IDs preserve remote values and support explicit clearing", () => {
   const directory = fs.mkdtempSync(path.join(os.tmpdir(), "rootly-catalog-swagger-"));
   const swaggerPath = path.join(directory, "swagger.json");
-  const fields = ["backstage_id", "external_id", "pagerduty_id", "opsgenie_id", "opsgenie_team_id", "cortex_id", "opslevel_id"];
+  const fields = ["backstage_id", "external_id", "pagerduty_id", "opsgenie_id", "opsgenie_team_id", "cortex_id", "opslevel_id", "service_now_ci_sys_id"];
   const properties = Object.fromEntries(fields.map(field => [field, {type: "string", description: "External ID", tf_computed: false}]));
-  properties.service_now_ci_sys_id = {type: "string", tf_computed: false};
   const swagger = {paths: {}, components: {schemas: {
     service: {properties: structuredClone(properties)},
     functionality: {properties: structuredClone(properties)},
@@ -32,7 +31,6 @@ test("catalog IDs preserve remote values and support explicit clearing", () => {
         assert.equal(property.tf_computed, true);
         assert.equal((property.description.match(/Omit to preserve/g) || []).length, 1);
       }
-      assert.deepEqual(schemas[name].properties.service_now_ci_sys_id, properties.service_now_ci_sys_id);
     }
     assert.equal(schemas.service.properties.opslevel_id, undefined);
     assert.deepEqual(schemas.environment.properties, properties);

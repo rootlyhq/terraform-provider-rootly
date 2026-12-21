@@ -31,8 +31,8 @@ resource "rootly_catalog_property" "support_level" {
 
 - `catalog_id` (String)
 - `catalog_type` (String) The type of catalog the property belongs to.. Value must be one of `catalog`, `cause`, `environment`, `functionality`, `incident_type`, `service`, `team`.
-- `description` (String) Helper text shown under the property when filling in a catalog entry.
-- `kind` (String) Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incident_type`, `user`.
+- `description` (String) Helper text shown under the property when filling in a catalog entry. Omit to preserve an existing value; set to an empty string to clear it.
+- `kind` (String) Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incident_type`, `user`, `slack_channel`, `slack_alias`.
 - `kind_catalog_id` (String) Restricts values to items of specified catalog.
 - `multiple` (Boolean) Whether the attribute accepts multiple values.. Value must be one of true or false
 - `required` (Boolean) Whether the property is required.. Value must be one of true or false

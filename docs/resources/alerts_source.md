@@ -101,18 +101,21 @@ resource "rootly_alerts_source" "example" {
 ### Optional
 
 - `alert_source_fields_attributes` (Block List) List of alert fields to be added to the alert source. Note: This attribute requires the alert field feature to be enabled on your account. Contact Rootly customer support if you need assistance with this feature. (see [below for nested schema](#nestedblock--alert_source_fields_attributes))
-- `alert_source_urgency_rules_attributes` (Block List) List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload (see [below for nested schema](#nestedblock--alert_source_urgency_rules_attributes))
+- `alert_source_urgency_rules_attributes` (Block List) List of rules that define the conditions under which the alert urgency will be set automatically based on the alert payload. For `kibana` and `crowdstrike` sources, leaving this unset keeps the urgency rules Rootly creates with the source. Removing every block from such a source also leaves its existing urgency rules unchanged, so delete them in Rootly instead (see [below for nested schema](#nestedblock--alert_source_urgency_rules_attributes))
 - `alert_template_attributes` (Block List, Max: 1) Note that when alert fields are enabled at the team level, alert template attributes cannot be provided. Use `alert_source_fields_attributes` instead. (see [below for nested schema](#nestedblock--alert_template_attributes))
 - `alert_urgency_id` (String) ID for the default alert urgency assigned to this alert source
 - `attach_owner_groups_to_alerts` (Boolean) Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.
+- `auto_resolve` (Boolean) CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable_attributes.auto_resolve instead.
 - `deduplicate_alerts_by_key` (Boolean) Toggle alert deduplication using deduplication key. If enabled, deduplication_key_kind and deduplication_key_path are required.. Value must be one of true or false
 - `deduplication_key_kind` (String) Kind of deduplication key.. Value must be one of `payload`.
 - `deduplication_key_path` (String) Path to deduplication key. This is a JSON Path to extract the deduplication key from the request body.
 - `deduplication_key_regexp` (String) Regular expression to extract key from value found at key path.
 - `email` (String) The email generated for email alert sources
+- `enabled` (Boolean) Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.
 - `owner_group_ids` (List of String) List of team IDs that will own the alert source
 - `resolution_rule_attributes` (Block List, Max: 1) Provide additional attributes for email alerts source (see [below for nested schema](#nestedblock--resolution_rule_attributes))
-- `source_type` (String) The alert source type. Value must be one of `email`, `app_dynamics`, `catchpoint`, `datadog`, `dynatrace`, `alertmanager`, `google_cloud`, `grafana`, `sentry`, `generic_webhook`, `cloud_watch`, `aws_sns`, `checkly`, `azure`, `new_relic`, `splunk`, `chronosphere`, `app_optics`, `bug_snag`, `honeycomb`, `monte_carlo`, `nagios`, `prtg`.
+- `skip_secret` (Boolean) When `true`, `secret` is not stored in Terraform state and is left as an empty string. Read it with the [`rootly_alerts_source_secret`](../ephemeral-resources/alerts_source_secret.md) ephemeral resource instead. Defaults to `false`.
+- `source_type` (String) The alert source type. Value must be one of `email`, `app_dynamics`, `catchpoint`, `cloudflare`, `kibana`, `crowdstrike`, `datadog`, `dynatrace`, `alertmanager`, `google_cloud`, `grafana`, `sentry`, `generic_webhook`, `cloud_watch`, `aws_sns`, `checkly`, `azure`, `new_relic`, `splunk`, `chronosphere`, `app_optics`, `bug_snag`, `honeycomb`, `monte_carlo`, `nagios`, `prtg`.
 - `sourceable_attributes` (Block List, Max: 1) Provide additional attributes for generic_webhook alerts source (see [below for nested schema](#nestedblock--sourceable_attributes))
 - `status` (String) The status of the alert source. Value must be one of `connected`, `setup_complete`, `setup_incomplete`.
 - `webhook_endpoint` (String) The webhook URL generated for non-email alert sources
@@ -120,7 +123,7 @@ resource "rootly_alerts_source" "example" {
 ### Read-Only
 
 - `id` (String) The ID of this resource.
-- `secret` (String, Sensitive) The secret used to authenticate non-email alert sources
+- `secret` (String, Sensitive) The secret used to authenticate non-email alert sources. Stored in Terraform state unless `skip_secret` is set; use the [`rootly_alerts_source_secret`](../ephemeral-resources/alerts_source_secret.md) ephemeral resource to read it without storing it.
 
 <a id="nestedblock--alert_source_fields_attributes"></a>
 ### Nested Schema for `alert_source_fields_attributes`

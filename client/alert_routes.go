@@ -126,8 +126,9 @@ func (c *Client) DeleteAlertRoute(id string) error {
 }
 
 type AsyncRuleCreationStatus struct {
-	Status string `json:"status"`
-	Error  string `json:"error,omitempty"`
+	Status  string `json:"status"`
+	Error   string `json:"error,omitempty"`
+	Message string `json:"message,omitempty"`
 }
 
 func (c *Client) GetAsyncRuleCreationStatus(alertRouteID, requestId string) (*AsyncRuleCreationStatus, error) {
@@ -158,6 +159,9 @@ func (c *Client) GetAsyncRuleCreationStatus(alertRouteID, requestId string) (*As
 	err = json.NewDecoder(resp.Body).Decode(&status)
 	if err != nil {
 		return nil, fmt.Errorf("Error unmarshaling asynchronous rule creation status: %w", err)
+	}
+	if status.Error == "" {
+		status.Error = status.Message
 	}
 
 	return &status, nil

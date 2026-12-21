@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 
+	"github.com/hashicorp/go-cty/cty"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
@@ -247,7 +248,7 @@ func resourceTeam() *schema.Resource {
 				ForceNew:         false,
 				WriteOnly:        false,
 				Description:      "Slack Channels associated with this team",
-				DiffSuppressFunc: tools.EqualIgnoringOrder,
+				DiffSuppressFunc: tools.EqualIgnoringOrderAndFields([]string{"id"}),
 				Elem: &schema.Resource{
 					Schema: map[string]*schema.Schema{
 
@@ -263,14 +264,15 @@ func resourceTeam() *schema.Resource {
 						},
 
 						"name": &schema.Schema{
-							Type:        schema.TypeString,
-							Computed:    true,
-							Required:    false,
-							Optional:    true,
-							Sensitive:   false,
-							ForceNew:    false,
-							WriteOnly:   false,
-							Description: "Slack channel name",
+							Type:             schema.TypeString,
+							Computed:         true,
+							Required:         false,
+							Optional:         true,
+							Sensitive:        false,
+							ForceNew:         false,
+							WriteOnly:        false,
+							Description:      "Slack channel name. Rootly looks it up from `id`, so any configured value is ignored. It will become read-only in the next major version.",
+							ValidateDiagFunc: warnTeamSlackChannelName,
 						},
 					},
 				},
@@ -548,7 +550,7 @@ func resourceTeamCreate(ctx context.Context, d *schema.ResourceData, meta interf
 		s.AlertUrgencyId = value.(string)
 	}
 	if value, ok := d.GetOkExists("slack_channels"); ok {
-		s.SlackChannels = value.([]interface{})
+		s.SlackChannels = teamSlackChannelIds(value.([]interface{}))
 	}
 	if value, ok := d.GetOkExists("slack_aliases"); ok {
 		s.SlackAliases = value.([]interface{})
@@ -799,7 +801,7 @@ func resourceTeamUpdate(ctx context.Context, d *schema.ResourceData, meta interf
 
 	if d.HasChange("slack_channels") {
 		if value, ok := d.GetOk("slack_channels"); value != nil && ok {
-			s.SlackChannels = value.([]interface{})
+			s.SlackChannels = teamSlackChannelIds(value.([]interface{}))
 		} else {
 			s.SlackChannels = []interface{}{}
 		}
@@ -868,6 +870,27 @@ func resourceTeamUpdate(ctx context.Context, d *schema.ResourceData, meta interf
 	}
 
 	return resourceTeamRead(ctx, d, meta)
+}
+
+func warnTeamSlackChannelName(_ interface{}, path cty.Path) diag.Diagnostics {
+	return diag.Diagnostics{{
+		Severity:      diag.Warning,
+		Summary:       "Slack channel name is ignored",
+		Detail:        "Rootly looks up the Slack channel name from `id`, so the configured `name` is ignored. Remove `name` from your configuration; it will become read-only in the next major version.",
+		AttributePath: path,
+	}}
+}
+
+// teamSlackChannelIds sends only channel ids so Rootly resolves each name from Slack.
+// A computed name in state can belong to a different channel after the list changes.
+func teamSlackChannelIds(channels []interface{}) []interface{} {
+	ids := make([]interface{}, 0, len(channels))
+	for _, c := range channels {
+		if m, ok := c.(map[string]interface{}); ok {
+			ids = append(ids, map[string]interface{}{"id": m["id"]})
+		}
+	}
+	return ids
 }
 
 func resourceTeamDelete(ctx context.Context, d *schema.ResourceData, meta interface{}) diag.Diagnostics {

@@ -17,11 +17,13 @@ type AlertsSource struct {
 	SourceType                        string                 `jsonapi:"attr,source_type,omitempty"`
 	AlertUrgencyId                    string                 `jsonapi:"attr,alert_urgency_id,omitempty"`
 	DeduplicateAlertsByKey            *bool                  `jsonapi:"attr,deduplicate_alerts_by_key,omitempty"`
+	AutoResolve                       *bool                  `jsonapi:"attr,auto_resolve,omitempty"`
 	DeduplicationKeyKind              string                 `jsonapi:"attr,deduplication_key_kind,omitempty"`
 	DeduplicationKeyPath              string                 `jsonapi:"attr,deduplication_key_path,omitempty"`
 	DeduplicationKeyRegexp            string                 `jsonapi:"attr,deduplication_key_regexp,omitempty"`
 	OwnerGroupIds                     []interface{}          `jsonapi:"attr,owner_group_ids,omitempty"`
 	AttachOwnerGroupsToAlerts         *bool                  `jsonapi:"attr,attach_owner_groups_to_alerts,omitempty"`
+	Enabled                           *bool                  `jsonapi:"attr,enabled,omitempty"`
 	AlertTemplateAttributes           map[string]interface{} `jsonapi:"attr,alert_template_attributes,omitempty"`
 	AlertSourceUrgencyRulesAttributes []interface{}          `jsonapi:"attr,alert_source_urgency_rules_attributes,omitempty"`
 	SourceableAttributes              map[string]interface{} `jsonapi:"attr,sourceable_attributes,omitempty"`

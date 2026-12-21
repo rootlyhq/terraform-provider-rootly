@@ -110,7 +110,9 @@ func (r *ScheduleRotationResource) Schema(ctx context.Context, _ resource.Schema
 				MarkdownDescription: "A valid IANA time zone name.",
 				Optional:            true,
 				Computed:            true,
-				Default:             stringdefault.StaticString("Etc/UTC"),
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.UseStateForUnknown(),
+				},
 			},
 			"start_time": schema.StringAttribute{
 				MarkdownDescription: "ISO8601 date and time when rotation starts. Shifts will only be created after this time.",
@@ -158,7 +160,7 @@ func (r *ScheduleRotationResource) Schema(ctx context.Context, _ resource.Schema
 			},
 			"schedule_rotation_members": schema.SetNestedBlock{
 				CustomType:          supertypes.NewSetNestedObjectTypeOf[ScheduleRotationResourceScheduleRotationMemberModel](ctx),
-				MarkdownDescription: "Schedule rotation members. You can only add schedule rotation members if your account has schedule nesting feature enabled.",
+				MarkdownDescription: "Schedule rotation members.",
 				NestedObject: schema.NestedBlockObject{
 					Attributes: map[string]schema.Attribute{
 						"member_id": schema.StringAttribute{
@@ -326,29 +328,31 @@ func (m *ScheduleRotationResourceModel) FromApi(ctx context.Context, data apicli
 	var diags diag.Diagnostics
 
 	m.Id = types.StringValue(data.ID)
-	m.ScheduleId = types.StringValue(data.ScheduleId)
-	m.Name = types.StringValue(data.Name)
-	m.Position = types.Int64Value(data.Position)
-	m.ScheduleRotationableType = types.StringValue(data.ScheduleRotationableType)
+	m.ScheduleId = jsonapitypes.NullableStringValue(data.ScheduleId)
+	m.Name = jsonapitypes.NullableStringValue(data.Name)
+	m.Position = jsonapitypes.NullableInt64Value(data.Position)
+	m.ScheduleRotationableType = jsonapitypes.NullableStringValue(data.ScheduleRotationableType)
 	m.ActiveAllWeek = jsonapitypes.NullableBoolValue(data.ActiveAllWeek)
-	m.ActiveDays = supertypes.NewSetValueOfSlice(ctx, data.ActiveDays)
-	m.ActiveTimeType = types.StringValue(data.ActiveTimeType)
-	m.TimeZone = types.StringValue(data.TimeZone)
+	m.ActiveDays = jsonapitypes.NullableSetValueOfSlice(ctx, data.ActiveDays)
+	m.ActiveTimeType = jsonapitypes.NullableStringValue(data.ActiveTimeType)
+	m.TimeZone = jsonapitypes.NullableStringValue(data.TimeZone)
 	m.StartTime = jsonapitypes.NullableStringValue(data.StartTime)
 	m.EndTime = jsonapitypes.NullableStringValue(data.EndTime)
 
 	scheduleRotationableAttributes := map[string]string{}
-	if v, err := data.ScheduleRotationableAttributes.HandoffTime.Get(); err == nil {
-		scheduleRotationableAttributes["handoff_time"] = v
-	}
-	if v, err := data.ScheduleRotationableAttributes.HandoffDay.Get(); err == nil {
-		scheduleRotationableAttributes["handoff_day"] = v
-	}
-	if v, err := data.ScheduleRotationableAttributes.ShiftLength.Get(); err == nil {
-		scheduleRotationableAttributes["shift_length"] = strconv.FormatInt(v, 10)
-	}
-	if v, err := data.ScheduleRotationableAttributes.ShiftLengthUnit.Get(); err == nil {
-		scheduleRotationableAttributes["shift_length_unit"] = v
+	if attrs, err := data.ScheduleRotationableAttributes.Get(); err == nil {
+		if v, err := attrs.HandoffTime.Get(); err == nil {
+			scheduleRotationableAttributes["handoff_time"] = v
+		}
+		if v, err := attrs.HandoffDay.Get(); err == nil {
+			scheduleRotationableAttributes["handoff_day"] = v
+		}
+		if v, err := attrs.ShiftLength.Get(); err == nil {
+			scheduleRotationableAttributes["shift_length"] = strconv.FormatInt(v, 10)
+		}
+		if v, err := attrs.ShiftLengthUnit.Get(); err == nil {
+			scheduleRotationableAttributes["shift_length_unit"] = v
+		}
 	}
 	var diagss diag.Diagnostics
 	m.ScheduleRotationableAttributes, diagss = supertypes.NewMapValueOfMap(ctx, scheduleRotationableAttributes)
@@ -358,20 +362,22 @@ func (m *ScheduleRotationResourceModel) FromApi(ctx context.Context, data apicli
 	}
 
 	if fwtypes.IsKnown(m.ActiveTimeAttributes) {
-		m.ActiveTimeAttributes = supertypes.NewSetNestedObjectValueOfValueSlice(ctx, lo.Map(data.ActiveTimeAttributes, func(v apiclient.ScheduleRotationActiveTimeAttributes, _ int) ScheduleRotationResourceActiveTimeModel {
+		activeTimeAttributes, _ := data.ActiveTimeAttributes.Get()
+		m.ActiveTimeAttributes = supertypes.NewSetNestedObjectValueOfValueSlice(ctx, lo.Map(activeTimeAttributes, func(v apiclient.ScheduleRotationActiveTimeAttributes, _ int) ScheduleRotationResourceActiveTimeModel {
 			return ScheduleRotationResourceActiveTimeModel{
-				StartTime: types.StringValue(v.StartTime),
-				EndTime:   types.StringValue(v.EndTime),
+				StartTime: jsonapitypes.NullableStringValue(v.StartTime),
+				EndTime:   jsonapitypes.NullableStringValue(v.EndTime),
 			}
 		}))
 	}
 
 	if fwtypes.IsKnown(m.ScheduleRotationMembers) {
-		m.ScheduleRotationMembers = supertypes.NewSetNestedObjectValueOfValueSlice(ctx, lo.Map(data.ScheduleRotationMembers, func(v apiclient.ScheduleRotationMember, _ int) ScheduleRotationResourceScheduleRotationMemberModel {
+		members, _ := data.ScheduleRotationMembers.Get()
+		m.ScheduleRotationMembers = supertypes.NewSetNestedObjectValueOfValueSlice(ctx, lo.Map(members, func(v apiclient.ScheduleRotationMember, _ int) ScheduleRotationResourceScheduleRotationMemberModel {
 			return ScheduleRotationResourceScheduleRotationMemberModel{
-				MemberId:   types.StringValue(v.MemberID),
-				MemberType: types.StringValue(v.MemberType),
-				Position:   types.Int64Value(v.Position),
+				MemberId:   jsonapitypes.NullableStringValue(v.MemberID),
+				MemberType: jsonapitypes.NullableStringValue(v.MemberType),
+				Position:   jsonapitypes.NullableInt64Value(v.Position),
 			}
 		}))
 	}
@@ -387,25 +393,11 @@ func (m *ScheduleRotationResourceModel) ToApi(ctx context.Context) (*apiclient.S
 		data.ID = m.Id.ValueString()
 	}
 
-	if fwtypes.IsKnown(m.ScheduleId) {
-		data.ScheduleId = m.ScheduleId.ValueString()
-	}
-
-	if fwtypes.IsKnown(m.Name) {
-		data.Name = m.Name.ValueString()
-	}
-
-	if fwtypes.IsKnown(m.Position) {
-		data.Position = m.Position.ValueInt64()
-	}
-
-	if fwtypes.IsKnown(m.ScheduleRotationableType) {
-		data.ScheduleRotationableType = m.ScheduleRotationableType.ValueString()
-	}
-
-	if fwtypes.IsKnown(m.ActiveAllWeek) {
-		data.ActiveAllWeek.Set(m.ActiveAllWeek.ValueBool())
-	}
+	data.ScheduleId = jsonapitypes.NewNullableFromString(m.ScheduleId)
+	data.Name = jsonapitypes.NewNullableFromString(m.Name)
+	data.Position = jsonapitypes.NewNullableFromInt64(m.Position)
+	data.ScheduleRotationableType = jsonapitypes.NewNullableFromString(m.ScheduleRotationableType)
+	data.ActiveAllWeek = jsonapitypes.NewNullableFromBool(m.ActiveAllWeek)
 
 	if fwtypes.IsKnown(m.ActiveDays) {
 		vv, diagss := m.ActiveDays.Get(ctx)
@@ -414,18 +406,13 @@ func (m *ScheduleRotationResourceModel) ToApi(ctx context.Context) (*apiclient.S
 			return nil, diags
 		}
 
-		data.ActiveDays = vv
+		data.ActiveDays.Set(vv)
 	} else {
-		data.ActiveDays = []string{}
+		data.ActiveDays.Set([]string{})
 	}
 
-	if fwtypes.IsKnown(m.ActiveTimeType) {
-		data.ActiveTimeType = m.ActiveTimeType.ValueString()
-	}
-
-	if fwtypes.IsKnown(m.TimeZone) {
-		data.TimeZone = m.TimeZone.ValueString()
-	}
+	data.ActiveTimeType = jsonapitypes.NewNullableFromString(m.ActiveTimeType)
+	data.TimeZone = jsonapitypes.NewNullableFromString(m.TimeZone)
 
 	if fwtypes.IsKnown(m.StartTime) {
 		data.StartTime.Set(m.StartTime.ValueString())
@@ -452,10 +439,10 @@ func (m *ScheduleRotationResourceModel) ToApi(ctx context.Context) (*apiclient.S
 			return nil, diags
 		}
 
-		data.ScheduleRotationableAttributes = *vvv
+		data.ScheduleRotationableAttributes.Set(*vvv)
 	}
 
-	data.ActiveTimeAttributes = []apiclient.ScheduleRotationActiveTimeAttributes{}
+	activeTimeAttributes := []apiclient.ScheduleRotationActiveTimeAttributes{}
 	if fwtypes.IsKnown(m.ActiveTimeAttributes) {
 		vv, diagss := m.ActiveTimeAttributes.Get(ctx)
 		diags.Append(diagss...)
@@ -470,11 +457,12 @@ func (m *ScheduleRotationResourceModel) ToApi(ctx context.Context) (*apiclient.S
 				return nil, diags
 			}
 
-			data.ActiveTimeAttributes = append(data.ActiveTimeAttributes, *vvv)
+			activeTimeAttributes = append(activeTimeAttributes, *vvv)
 		}
 	}
+	data.ActiveTimeAttributes.Set(activeTimeAttributes)
 
-	data.ScheduleRotationMembers = []apiclient.ScheduleRotationMember{}
+	members := []apiclient.ScheduleRotationMember{}
 	if fwtypes.IsKnown(m.ScheduleRotationMembers) {
 		vv, diagss := m.ScheduleRotationMembers.Get(ctx)
 		diags.Append(diagss...)
@@ -489,9 +477,10 @@ func (m *ScheduleRotationResourceModel) ToApi(ctx context.Context) (*apiclient.S
 				return nil, diags
 			}
 
-			data.ScheduleRotationMembers = append(data.ScheduleRotationMembers, *vvv)
+			members = append(members, *vvv)
 		}
 	}
+	data.ScheduleRotationMembers.Set(members)
 
 	return &data, diags
 }
@@ -543,8 +532,8 @@ type ScheduleRotationResourceActiveTimeModel struct {
 
 func (m *ScheduleRotationResourceActiveTimeModel) ToApi(ctx context.Context) (*apiclient.ScheduleRotationActiveTimeAttributes, diag.Diagnostics) {
 	return &apiclient.ScheduleRotationActiveTimeAttributes{
-		StartTime: m.StartTime.ValueString(),
-		EndTime:   m.EndTime.ValueString(),
+		StartTime: jsonapitypes.NewNullableFromString(m.StartTime),
+		EndTime:   jsonapitypes.NewNullableFromString(m.EndTime),
 	}, nil
 }
 
@@ -556,8 +545,8 @@ type ScheduleRotationResourceScheduleRotationMemberModel struct {
 
 func (m *ScheduleRotationResourceScheduleRotationMemberModel) ToApi(ctx context.Context) (*apiclient.ScheduleRotationMember, diag.Diagnostics) {
 	return &apiclient.ScheduleRotationMember{
-		MemberID:   m.MemberId.ValueString(),
-		MemberType: m.MemberType.ValueString(),
-		Position:   m.Position.ValueInt64(),
+		MemberID:   jsonapitypes.NewNullableFromString(m.MemberId),
+		MemberType: jsonapitypes.NewNullableFromString(m.MemberType),
+		Position:   jsonapitypes.NewNullableFromInt64(m.Position),
 	}, nil
 }

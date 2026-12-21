@@ -70,7 +70,7 @@ func resourceCatalogProperty() *schema.Resource {
 				Sensitive:    false,
 				ForceNew:     false,
 				WriteOnly:    false,
-				Description:  "Helper text shown under the property when filling in a catalog entry.",
+				Description:  "Helper text shown under the property when filling in a catalog entry. Omit to preserve an existing value; set to an empty string to clear it.",
 				ValidateFunc: validation.StringLenBetween(0, 500),
 			},
 
@@ -82,7 +82,7 @@ func resourceCatalogProperty() *schema.Resource {
 				Sensitive:   false,
 				ForceNew:    false,
 				WriteOnly:   false,
-				Description: "Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incident_type`, `user`.",
+				Description: "Value must be one of `text`, `reference`, `boolean`, `service`, `functionality`, `environment`, `group`, `cause`, `incident_type`, `user`, `slack_channel`, `slack_alias`.",
 				ValidateFunc: validation.StringInSlice(
 					[]string{
 						"text",
@@ -95,6 +95,8 @@ func resourceCatalogProperty() *schema.Resource {
 						"cause",
 						"incident_type",
 						"user",
+						"slack_channel",
+						"slack_alias",
 					},
 					false,
 				),
