@@ -155,6 +155,28 @@ func TestAccResourceAlertsSource_CloudWatchAutoResolve(t *testing.T) {
 	})
 }
 
+func TestAccResourceAlertsSource_GenericWebhookAutoResolve(t *testing.T) {
+	resName := "rootly_alerts_source.test"
+	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
+
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+		},
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config: testAccResourceAlertsSourceConfigWithAutoResolve(alertsSourceName, "generic_webhook", false),
+				Check:  resource.TestCheckResourceAttr(resName, "auto_resolve", "false"),
+			},
+			{
+				Config: testAccResourceAlertsSourceConfigWithAutoResolve(alertsSourceName, "generic_webhook", true),
+				Check:  resource.TestCheckResourceAttr(resName, "auto_resolve", "true"),
+			},
+		},
+	})
+}
+
 func TestAccResourceAlertsSource_AutoResolveOffRejectedForOtherSources(t *testing.T) {
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
@@ -165,7 +187,7 @@ func TestAccResourceAlertsSource_AutoResolveOffRejectedForOtherSources(t *testin
 			{
 				Config:      testAccResourceAlertsSourceConfigWithAutoResolve(acctest.RandomWithPrefix("tf-alerts-source"), "datadog", false),
 				PlanOnly:    true,
-				ExpectError: regexp.MustCompile(`auto_resolve can only be set to false on cloud_watch alert sources`),
+				ExpectError: regexp.MustCompile(`auto_resolve can only be set to false on cloud_watch and generic_webhook alert sources`),
 			},
 		},
 	})

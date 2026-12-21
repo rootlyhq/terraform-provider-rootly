@@ -71,7 +71,7 @@ func resourceAlertsSource() *schema.Resource {
 				Sensitive:   false,
 				ForceNew:    false,
 				WriteOnly:   false,
-				Description: "CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable_attributes.auto_resolve instead.",
+				Description: "CloudWatch and generic_webhook sources only. Set to false to keep alerts open. For CloudWatch, Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. For generic_webhook, Rootly adds each payload that matches the resolve condition to the open alert's timeline instead of resolving it. Defaults to true.",
 			},
 
 			"deduplicate_alerts_by_key": &schema.Schema{
@@ -324,6 +324,7 @@ func resourceAlertsSource() *schema.Resource {
 							Sensitive:   false,
 							ForceNew:    false,
 							WriteOnly:   false,
+							Deprecated:  "Configure auto-resolve with resolution_rule_attributes, and use the top-level auto_resolve to keep alerts open. This field will be removed in a future major version.",
 							Description: "Set this to true to auto-resolve alerts based on field_mappings_attributes conditions. Value must be one of true or false",
 						},
 
@@ -1124,8 +1125,8 @@ func validateAlertsSourceAutoResolve(_ context.Context, d *schema.ResourceDiff, 
 	if autoResolve.IsNull() || !autoResolve.IsKnown() || autoResolve.True() {
 		return nil
 	}
-	if sourceType := d.Get("source_type").(string); sourceType != "cloud_watch" {
-		return fmt.Errorf("auto_resolve can only be set to false on cloud_watch alert sources, not %s", sourceType)
+	if sourceType := d.Get("source_type").(string); sourceType != "cloud_watch" && sourceType != "generic_webhook" {
+		return fmt.Errorf("auto_resolve can only be set to false on cloud_watch and generic_webhook alert sources, not %s", sourceType)
 	}
 	return nil
 }
