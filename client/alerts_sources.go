@@ -17,6 +17,7 @@ type AlertsSource struct {
 	SourceType                        string                 `jsonapi:"attr,source_type,omitempty"`
 	AlertUrgencyId                    string                 `jsonapi:"attr,alert_urgency_id,omitempty"`
 	DeduplicateAlertsByKey            *bool                  `jsonapi:"attr,deduplicate_alerts_by_key,omitempty"`
+	AutoResolve                       *bool                  `jsonapi:"attr,auto_resolve,omitempty"`
 	DeduplicationKeyKind              string                 `jsonapi:"attr,deduplication_key_kind,omitempty"`
 	DeduplicationKeyPath              string                 `jsonapi:"attr,deduplication_key_path,omitempty"`
 	DeduplicationKeyRegexp            string                 `jsonapi:"attr,deduplication_key_regexp,omitempty"`
