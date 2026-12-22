@@ -6,6 +6,9 @@ on:
       ROOTLY_API_TOKEN:
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   # Must finish before the tests start: it deletes every tf-* resource in the org,
   # so running it alongside them deletes resources they are mid-test on.
