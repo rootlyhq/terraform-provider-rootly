@@ -644,45 +644,6 @@ func (e ActionItemTriggerParamsIncidentConditionResolvedAt) Valid() bool {
 	}
 }
 
-// Defines values for ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus.
-const (
-	ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusANY          ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus = "ANY"
-	ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusCONTAINS     ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus = "CONTAINS"
-	ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusCONTAINSALL  ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus = "CONTAINS_ALL"
-	ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusCONTAINSNONE ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus = "CONTAINS_NONE"
-	ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusIS           ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus = "IS"
-	ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusISNOT        ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus = "IS NOT"
-	ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusNONE         ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus = "NONE"
-	ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusSET          ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus = "SET"
-	ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusUNSET        ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus = "UNSET"
-)
-
-// Valid indicates whether the value is a known member of the ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus enum.
-func (e ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus) Valid() bool {
-	switch e {
-	case ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusANY:
-		return true
-	case ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusCONTAINS:
-		return true
-	case ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusCONTAINSALL:
-		return true
-	case ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusCONTAINSNONE:
-		return true
-	case ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusIS:
-		return true
-	case ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusISNOT:
-		return true
-	case ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusNONE:
-		return true
-	case ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusSET:
-		return true
-	case ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatusUNSET:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ActionItemTriggerParamsIncidentConditionScheduledFor.
 const (
 	ActionItemTriggerParamsIncidentConditionScheduledForSET   ActionItemTriggerParamsIncidentConditionScheduledFor = "SET"
@@ -998,30 +959,6 @@ func (e ActionItemTriggerParamsIncidentKinds) Valid() bool {
 	case ActionItemTriggerParamsIncidentKindsTest:
 		return true
 	case ActionItemTriggerParamsIncidentKindsTestSub:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ActionItemTriggerParamsIncidentRetrospectiveProgressStatuses.
-const (
-	ActionItemTriggerParamsIncidentRetrospectiveProgressStatusesActive     ActionItemTriggerParamsIncidentRetrospectiveProgressStatuses = "active"
-	ActionItemTriggerParamsIncidentRetrospectiveProgressStatusesCompleted  ActionItemTriggerParamsIncidentRetrospectiveProgressStatuses = "completed"
-	ActionItemTriggerParamsIncidentRetrospectiveProgressStatusesNotStarted ActionItemTriggerParamsIncidentRetrospectiveProgressStatuses = "not_started"
-	ActionItemTriggerParamsIncidentRetrospectiveProgressStatusesSkipped    ActionItemTriggerParamsIncidentRetrospectiveProgressStatuses = "skipped"
-)
-
-// Valid indicates whether the value is a known member of the ActionItemTriggerParamsIncidentRetrospectiveProgressStatuses enum.
-func (e ActionItemTriggerParamsIncidentRetrospectiveProgressStatuses) Valid() bool {
-	switch e {
-	case ActionItemTriggerParamsIncidentRetrospectiveProgressStatusesActive:
-		return true
-	case ActionItemTriggerParamsIncidentRetrospectiveProgressStatusesCompleted:
-		return true
-	case ActionItemTriggerParamsIncidentRetrospectiveProgressStatusesNotStarted:
-		return true
-	case ActionItemTriggerParamsIncidentRetrospectiveProgressStatusesSkipped:
 		return true
 	default:
 		return false
@@ -1414,12 +1351,9 @@ func (e AiAutomationAttributesDestinationKind) Valid() bool {
 
 // Defines values for AiAutomationAttributesDestinationSlackTarget.
 const (
-	AiAutomationAttributesDestinationSlackTargetChannel            AiAutomationAttributesDestinationSlackTarget = "channel"
-	AiAutomationAttributesDestinationSlackTargetDirectMessageAsker AiAutomationAttributesDestinationSlackTarget = "direct_message_asker"
-	AiAutomationAttributesDestinationSlackTargetDirectMessageRole  AiAutomationAttributesDestinationSlackTarget = "direct_message_role"
-	AiAutomationAttributesDestinationSlackTargetIncidentChannel    AiAutomationAttributesDestinationSlackTarget = "incident_channel"
-	AiAutomationAttributesDestinationSlackTargetIncidentThread     AiAutomationAttributesDestinationSlackTarget = "incident_thread"
-	AiAutomationAttributesDestinationSlackTargetTriggerThread      AiAutomationAttributesDestinationSlackTarget = "trigger_thread"
+	AiAutomationAttributesDestinationSlackTargetChannel         AiAutomationAttributesDestinationSlackTarget = "channel"
+	AiAutomationAttributesDestinationSlackTargetIncidentChannel AiAutomationAttributesDestinationSlackTarget = "incident_channel"
+	AiAutomationAttributesDestinationSlackTargetTriggerThread   AiAutomationAttributesDestinationSlackTarget = "trigger_thread"
 )
 
 // Valid indicates whether the value is a known member of the AiAutomationAttributesDestinationSlackTarget enum.
@@ -1427,13 +1361,7 @@ func (e AiAutomationAttributesDestinationSlackTarget) Valid() bool {
 	switch e {
 	case AiAutomationAttributesDestinationSlackTargetChannel:
 		return true
-	case AiAutomationAttributesDestinationSlackTargetDirectMessageAsker:
-		return true
-	case AiAutomationAttributesDestinationSlackTargetDirectMessageRole:
-		return true
 	case AiAutomationAttributesDestinationSlackTargetIncidentChannel:
-		return true
-	case AiAutomationAttributesDestinationSlackTargetIncidentThread:
 		return true
 	case AiAutomationAttributesDestinationSlackTargetTriggerThread:
 		return true
@@ -2034,13 +1962,11 @@ const (
 	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsFromSeverity  AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "from_severity"
 	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsGroup         AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "group"
 	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsGroupStatus   AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "group_status"
-	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsGroups        AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "groups"
 	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsIncidentType  AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "incident_type"
 	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsItemUser      AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "item_user"
 	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsPayload       AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "payload"
 	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsSenderType    AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "sender_type"
 	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsService       AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "service"
-	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsServices      AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "services"
 	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsSeverity      AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "severity"
 	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsSource        AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "source"
 	AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsStatus        AiAutomationTriggerOptionsDataAttributesEventsConditionFields = "status"
@@ -2073,8 +1999,6 @@ func (e AiAutomationTriggerOptionsDataAttributesEventsConditionFields) Valid() b
 		return true
 	case AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsGroupStatus:
 		return true
-	case AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsGroups:
-		return true
 	case AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsIncidentType:
 		return true
 	case AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsItemUser:
@@ -2084,8 +2008,6 @@ func (e AiAutomationTriggerOptionsDataAttributesEventsConditionFields) Valid() b
 	case AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsSenderType:
 		return true
 	case AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsService:
-		return true
-	case AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsServices:
 		return true
 	case AiAutomationTriggerOptionsDataAttributesEventsConditionFieldsSeverity:
 		return true
@@ -2431,12 +2353,9 @@ func (e AiAutomationTriggerOptionsDataAttributesSlackTargetsTriggerSources) Vali
 
 // Defines values for AiAutomationTriggerOptionsDataAttributesSlackTargetsValue.
 const (
-	AiAutomationTriggerOptionsDataAttributesSlackTargetsValueChannel            AiAutomationTriggerOptionsDataAttributesSlackTargetsValue = "channel"
-	AiAutomationTriggerOptionsDataAttributesSlackTargetsValueDirectMessageAsker AiAutomationTriggerOptionsDataAttributesSlackTargetsValue = "direct_message_asker"
-	AiAutomationTriggerOptionsDataAttributesSlackTargetsValueDirectMessageRole  AiAutomationTriggerOptionsDataAttributesSlackTargetsValue = "direct_message_role"
-	AiAutomationTriggerOptionsDataAttributesSlackTargetsValueIncidentChannel    AiAutomationTriggerOptionsDataAttributesSlackTargetsValue = "incident_channel"
-	AiAutomationTriggerOptionsDataAttributesSlackTargetsValueIncidentThread     AiAutomationTriggerOptionsDataAttributesSlackTargetsValue = "incident_thread"
-	AiAutomationTriggerOptionsDataAttributesSlackTargetsValueTriggerThread      AiAutomationTriggerOptionsDataAttributesSlackTargetsValue = "trigger_thread"
+	AiAutomationTriggerOptionsDataAttributesSlackTargetsValueChannel         AiAutomationTriggerOptionsDataAttributesSlackTargetsValue = "channel"
+	AiAutomationTriggerOptionsDataAttributesSlackTargetsValueIncidentChannel AiAutomationTriggerOptionsDataAttributesSlackTargetsValue = "incident_channel"
+	AiAutomationTriggerOptionsDataAttributesSlackTargetsValueTriggerThread   AiAutomationTriggerOptionsDataAttributesSlackTargetsValue = "trigger_thread"
 )
 
 // Valid indicates whether the value is a known member of the AiAutomationTriggerOptionsDataAttributesSlackTargetsValue enum.
@@ -2444,13 +2363,7 @@ func (e AiAutomationTriggerOptionsDataAttributesSlackTargetsValue) Valid() bool 
 	switch e {
 	case AiAutomationTriggerOptionsDataAttributesSlackTargetsValueChannel:
 		return true
-	case AiAutomationTriggerOptionsDataAttributesSlackTargetsValueDirectMessageAsker:
-		return true
-	case AiAutomationTriggerOptionsDataAttributesSlackTargetsValueDirectMessageRole:
-		return true
 	case AiAutomationTriggerOptionsDataAttributesSlackTargetsValueIncidentChannel:
-		return true
-	case AiAutomationTriggerOptionsDataAttributesSlackTargetsValueIncidentThread:
 		return true
 	case AiAutomationTriggerOptionsDataAttributesSlackTargetsValueTriggerThread:
 		return true
@@ -2765,123 +2678,6 @@ func (e AiChatSessionMessageRole) Valid() bool {
 	}
 }
 
-// Defines values for AiInstructionDataAttributesSource.
-const (
-	AiInstructionDataAttributesSourceBestPractice AiInstructionDataAttributesSource = "best_practice"
-	AiInstructionDataAttributesSourceCustom       AiInstructionDataAttributesSource = "custom"
-)
-
-// Valid indicates whether the value is a known member of the AiInstructionDataAttributesSource enum.
-func (e AiInstructionDataAttributesSource) Valid() bool {
-	switch e {
-	case AiInstructionDataAttributesSourceBestPractice:
-		return true
-	case AiInstructionDataAttributesSourceCustom:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AiInstructionDataAttributesSurface.
-const (
-	AiInstructionDataAttributesSurfaceGlobal AiInstructionDataAttributesSurface = "global"
-	AiInstructionDataAttributesSurfaceSre    AiInstructionDataAttributesSurface = "sre"
-)
-
-// Valid indicates whether the value is a known member of the AiInstructionDataAttributesSurface enum.
-func (e AiInstructionDataAttributesSurface) Valid() bool {
-	switch e {
-	case AiInstructionDataAttributesSurfaceGlobal:
-		return true
-	case AiInstructionDataAttributesSurfaceSre:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AiInstructionDataType.
-const (
-	AiInstructionDataTypeAiInstructions AiInstructionDataType = "ai_instructions"
-)
-
-// Valid indicates whether the value is a known member of the AiInstructionDataType enum.
-func (e AiInstructionDataType) Valid() bool {
-	switch e {
-	case AiInstructionDataTypeAiInstructions:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AiInstructionListDataAttributesSource.
-const (
-	AiInstructionListDataAttributesSourceBestPractice AiInstructionListDataAttributesSource = "best_practice"
-	AiInstructionListDataAttributesSourceCustom       AiInstructionListDataAttributesSource = "custom"
-)
-
-// Valid indicates whether the value is a known member of the AiInstructionListDataAttributesSource enum.
-func (e AiInstructionListDataAttributesSource) Valid() bool {
-	switch e {
-	case AiInstructionListDataAttributesSourceBestPractice:
-		return true
-	case AiInstructionListDataAttributesSourceCustom:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AiInstructionListDataAttributesSurface.
-const (
-	AiInstructionListDataAttributesSurfaceGlobal AiInstructionListDataAttributesSurface = "global"
-	AiInstructionListDataAttributesSurfaceSre    AiInstructionListDataAttributesSurface = "sre"
-)
-
-// Valid indicates whether the value is a known member of the AiInstructionListDataAttributesSurface enum.
-func (e AiInstructionListDataAttributesSurface) Valid() bool {
-	switch e {
-	case AiInstructionListDataAttributesSurfaceGlobal:
-		return true
-	case AiInstructionListDataAttributesSurfaceSre:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AiInstructionListDataType.
-const (
-	AiInstructionListDataTypeAiInstructions AiInstructionListDataType = "ai_instructions"
-)
-
-// Valid indicates whether the value is a known member of the AiInstructionListDataType enum.
-func (e AiInstructionListDataType) Valid() bool {
-	switch e {
-	case AiInstructionListDataTypeAiInstructions:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AiInstructionUpdateDataType.
-const (
-	AiInstructions AiInstructionUpdateDataType = "ai_instructions"
-)
-
-// Valid indicates whether the value is a known member of the AiInstructionUpdateDataType enum.
-func (e AiInstructionUpdateDataType) Valid() bool {
-	switch e {
-	case AiInstructions:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for AiSkillInvocableBy.
 const (
 	AiSkillInvocableByAutomation AiSkillInvocableBy = "automation"
@@ -3016,16 +2812,11 @@ func (e AlertNoise) Valid() bool {
 
 // Defines values for AlertNotificationTargetType.
 const (
-	AlertNotificationTargetTypeEscalationPolicy                     AlertNotificationTargetType = "EscalationPolicy"
-	AlertNotificationTargetTypeFunctionality                        AlertNotificationTargetType = "Functionality"
-	AlertNotificationTargetTypeGroup                                AlertNotificationTargetType = "Group"
-	AlertNotificationTargetTypeIntegrationsGoogleChatSpace          AlertNotificationTargetType = "Integrations::GoogleChat::Space"
-	AlertNotificationTargetTypeIntegrationsMicrosoftTeamsChannel    AlertNotificationTargetType = "Integrations::MicrosoftTeams::Channel"
-	AlertNotificationTargetTypeIntegrationsSlackAccountChannel      AlertNotificationTargetType = "Integrations::SlackAccount::Channel"
-	AlertNotificationTargetTypeIntegrationsSlackAccountSlackChannel AlertNotificationTargetType = "Integrations::SlackAccount::SlackChannel"
-	AlertNotificationTargetTypeService                              AlertNotificationTargetType = "Service"
-	AlertNotificationTargetTypeTeam                                 AlertNotificationTargetType = "Team"
-	AlertNotificationTargetTypeUser                                 AlertNotificationTargetType = "User"
+	AlertNotificationTargetTypeEscalationPolicy AlertNotificationTargetType = "EscalationPolicy"
+	AlertNotificationTargetTypeFunctionality    AlertNotificationTargetType = "Functionality"
+	AlertNotificationTargetTypeGroup            AlertNotificationTargetType = "Group"
+	AlertNotificationTargetTypeService          AlertNotificationTargetType = "Service"
+	AlertNotificationTargetTypeUser             AlertNotificationTargetType = "User"
 )
 
 // Valid indicates whether the value is a known member of the AlertNotificationTargetType enum.
@@ -3037,17 +2828,7 @@ func (e AlertNotificationTargetType) Valid() bool {
 		return true
 	case AlertNotificationTargetTypeGroup:
 		return true
-	case AlertNotificationTargetTypeIntegrationsGoogleChatSpace:
-		return true
-	case AlertNotificationTargetTypeIntegrationsMicrosoftTeamsChannel:
-		return true
-	case AlertNotificationTargetTypeIntegrationsSlackAccountChannel:
-		return true
-	case AlertNotificationTargetTypeIntegrationsSlackAccountSlackChannel:
-		return true
 	case AlertNotificationTargetTypeService:
-		return true
-	case AlertNotificationTargetTypeTeam:
 		return true
 	case AlertNotificationTargetTypeUser:
 		return true
@@ -3241,7 +3022,6 @@ const (
 	AlertEventActionCleared                   AlertEventAction = "cleared"
 	AlertEventActionCreated                   AlertEventAction = "created"
 	AlertEventActionDeferred                  AlertEventAction = "deferred"
-	AlertEventActionDetailsUpdated            AlertEventAction = "details_updated"
 	AlertEventActionEmailed                   AlertEventAction = "emailed"
 	AlertEventActionEscalated                 AlertEventAction = "escalated"
 	AlertEventActionEscalationPolicyPaged     AlertEventAction = "escalation_policy_paged"
@@ -3300,8 +3080,6 @@ func (e AlertEventAction) Valid() bool {
 	case AlertEventActionCreated:
 		return true
 	case AlertEventActionDeferred:
-		return true
-	case AlertEventActionDetailsUpdated:
 		return true
 	case AlertEventActionEmailed:
 		return true
@@ -3381,7 +3159,6 @@ const (
 	AlertEventKindNote          AlertEventKind = "note"
 	AlertEventKindNotification  AlertEventKind = "notification"
 	AlertEventKindRecording     AlertEventKind = "recording"
-	AlertEventKindSlackReply    AlertEventKind = "slack_reply"
 	AlertEventKindStatusUpdate  AlertEventKind = "status_update"
 )
 
@@ -3410,27 +3187,7 @@ func (e AlertEventKind) Valid() bool {
 		return true
 	case AlertEventKindRecording:
 		return true
-	case AlertEventKindSlackReply:
-		return true
 	case AlertEventKindStatusUpdate:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AlertEventNotificationType.
-const (
-	AlertEventNotificationTypeAudible AlertEventNotificationType = "audible"
-	AlertEventNotificationTypeQuiet   AlertEventNotificationType = "quiet"
-)
-
-// Valid indicates whether the value is a known member of the AlertEventNotificationType enum.
-func (e AlertEventNotificationType) Valid() bool {
-	switch e {
-	case AlertEventNotificationTypeAudible:
-		return true
-	case AlertEventNotificationTypeQuiet:
 		return true
 	default:
 		return false
@@ -3794,33 +3551,6 @@ func (e AlertRouteRulesDestinationsCatalogType) Valid() bool {
 	case AlertRouteRulesDestinationsCatalogTypeGroup:
 		return true
 	case AlertRouteRulesDestinationsCatalogTypeService:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for AlertRouteRulesDestinationsFallbackTargetType.
-const (
-	AlertRouteRulesDestinationsFallbackTargetTypeCatalogEntity    AlertRouteRulesDestinationsFallbackTargetType = "CatalogEntity"
-	AlertRouteRulesDestinationsFallbackTargetTypeEscalationPolicy AlertRouteRulesDestinationsFallbackTargetType = "EscalationPolicy"
-	AlertRouteRulesDestinationsFallbackTargetTypeFunctionality    AlertRouteRulesDestinationsFallbackTargetType = "Functionality"
-	AlertRouteRulesDestinationsFallbackTargetTypeGroup            AlertRouteRulesDestinationsFallbackTargetType = "Group"
-	AlertRouteRulesDestinationsFallbackTargetTypeService          AlertRouteRulesDestinationsFallbackTargetType = "Service"
-)
-
-// Valid indicates whether the value is a known member of the AlertRouteRulesDestinationsFallbackTargetType enum.
-func (e AlertRouteRulesDestinationsFallbackTargetType) Valid() bool {
-	switch e {
-	case AlertRouteRulesDestinationsFallbackTargetTypeCatalogEntity:
-		return true
-	case AlertRouteRulesDestinationsFallbackTargetTypeEscalationPolicy:
-		return true
-	case AlertRouteRulesDestinationsFallbackTargetTypeFunctionality:
-		return true
-	case AlertRouteRulesDestinationsFallbackTargetTypeGroup:
-		return true
-	case AlertRouteRulesDestinationsFallbackTargetTypeService:
 		return true
 	default:
 		return false
@@ -4247,45 +3977,6 @@ func (e AlertTriggerParamsAlertConditionSource) Valid() bool {
 	}
 }
 
-// Defines values for AlertTriggerParamsAlertConditionSourceId.
-const (
-	AlertTriggerParamsAlertConditionSourceIdANY          AlertTriggerParamsAlertConditionSourceId = "ANY"
-	AlertTriggerParamsAlertConditionSourceIdCONTAINS     AlertTriggerParamsAlertConditionSourceId = "CONTAINS"
-	AlertTriggerParamsAlertConditionSourceIdCONTAINSALL  AlertTriggerParamsAlertConditionSourceId = "CONTAINS_ALL"
-	AlertTriggerParamsAlertConditionSourceIdCONTAINSNONE AlertTriggerParamsAlertConditionSourceId = "CONTAINS_NONE"
-	AlertTriggerParamsAlertConditionSourceIdIS           AlertTriggerParamsAlertConditionSourceId = "IS"
-	AlertTriggerParamsAlertConditionSourceIdISNOT        AlertTriggerParamsAlertConditionSourceId = "IS NOT"
-	AlertTriggerParamsAlertConditionSourceIdNONE         AlertTriggerParamsAlertConditionSourceId = "NONE"
-	AlertTriggerParamsAlertConditionSourceIdSET          AlertTriggerParamsAlertConditionSourceId = "SET"
-	AlertTriggerParamsAlertConditionSourceIdUNSET        AlertTriggerParamsAlertConditionSourceId = "UNSET"
-)
-
-// Valid indicates whether the value is a known member of the AlertTriggerParamsAlertConditionSourceId enum.
-func (e AlertTriggerParamsAlertConditionSourceId) Valid() bool {
-	switch e {
-	case AlertTriggerParamsAlertConditionSourceIdANY:
-		return true
-	case AlertTriggerParamsAlertConditionSourceIdCONTAINS:
-		return true
-	case AlertTriggerParamsAlertConditionSourceIdCONTAINSALL:
-		return true
-	case AlertTriggerParamsAlertConditionSourceIdCONTAINSNONE:
-		return true
-	case AlertTriggerParamsAlertConditionSourceIdIS:
-		return true
-	case AlertTriggerParamsAlertConditionSourceIdISNOT:
-		return true
-	case AlertTriggerParamsAlertConditionSourceIdNONE:
-		return true
-	case AlertTriggerParamsAlertConditionSourceIdSET:
-		return true
-	case AlertTriggerParamsAlertConditionSourceIdUNSET:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for AlertTriggerParamsAlertConditionStatus.
 const (
 	AlertTriggerParamsAlertConditionStatusANY          AlertTriggerParamsAlertConditionStatus = "ANY"
@@ -4480,27 +4171,8 @@ func (e AlertTriggerParamsTriggerType) Valid() bool {
 
 // Defines values for AlertTriggerParamsTriggers.
 const (
-	AlertTriggerParamsTriggersAlertCreated                AlertTriggerParamsTriggers = "alert_created"
-	AlertTriggerParamsTriggersAlertDescriptionUpdated     AlertTriggerParamsTriggers = "alert_description_updated"
-	AlertTriggerParamsTriggersAlertEnvironmentsAdded      AlertTriggerParamsTriggers = "alert_environments_added"
-	AlertTriggerParamsTriggersAlertEnvironmentsRemoved    AlertTriggerParamsTriggers = "alert_environments_removed"
-	AlertTriggerParamsTriggersAlertEnvironmentsUpdated    AlertTriggerParamsTriggers = "alert_environments_updated"
-	AlertTriggerParamsTriggersAlertFunctionalitiesAdded   AlertTriggerParamsTriggers = "alert_functionalities_added"
-	AlertTriggerParamsTriggersAlertFunctionalitiesRemoved AlertTriggerParamsTriggers = "alert_functionalities_removed"
-	AlertTriggerParamsTriggersAlertFunctionalitiesUpdated AlertTriggerParamsTriggers = "alert_functionalities_updated"
-	AlertTriggerParamsTriggersAlertIncidentAttached       AlertTriggerParamsTriggers = "alert_incident_attached"
-	AlertTriggerParamsTriggersAlertLabelsUpdated          AlertTriggerParamsTriggers = "alert_labels_updated"
-	AlertTriggerParamsTriggersAlertResponderAdded         AlertTriggerParamsTriggers = "alert_responder_added"
-	AlertTriggerParamsTriggersAlertServicesAdded          AlertTriggerParamsTriggers = "alert_services_added"
-	AlertTriggerParamsTriggersAlertServicesRemoved        AlertTriggerParamsTriggers = "alert_services_removed"
-	AlertTriggerParamsTriggersAlertServicesUpdated        AlertTriggerParamsTriggers = "alert_services_updated"
-	AlertTriggerParamsTriggersAlertStatusUpdated          AlertTriggerParamsTriggers = "alert_status_updated"
-	AlertTriggerParamsTriggersAlertSummaryUpdated         AlertTriggerParamsTriggers = "alert_summary_updated"
-	AlertTriggerParamsTriggersAlertTeamsAdded             AlertTriggerParamsTriggers = "alert_teams_added"
-	AlertTriggerParamsTriggersAlertTeamsRemoved           AlertTriggerParamsTriggers = "alert_teams_removed"
-	AlertTriggerParamsTriggersAlertTeamsUpdated           AlertTriggerParamsTriggers = "alert_teams_updated"
-	AlertTriggerParamsTriggersAlertTimelineEventAdded     AlertTriggerParamsTriggers = "alert_timeline_event_added"
-	AlertTriggerParamsTriggersAlertUpdated                AlertTriggerParamsTriggers = "alert_updated"
+	AlertTriggerParamsTriggersAlertCreated       AlertTriggerParamsTriggers = "alert_created"
+	AlertTriggerParamsTriggersAlertStatusUpdated AlertTriggerParamsTriggers = "alert_status_updated"
 )
 
 // Valid indicates whether the value is a known member of the AlertTriggerParamsTriggers enum.
@@ -4508,45 +4180,7 @@ func (e AlertTriggerParamsTriggers) Valid() bool {
 	switch e {
 	case AlertTriggerParamsTriggersAlertCreated:
 		return true
-	case AlertTriggerParamsTriggersAlertDescriptionUpdated:
-		return true
-	case AlertTriggerParamsTriggersAlertEnvironmentsAdded:
-		return true
-	case AlertTriggerParamsTriggersAlertEnvironmentsRemoved:
-		return true
-	case AlertTriggerParamsTriggersAlertEnvironmentsUpdated:
-		return true
-	case AlertTriggerParamsTriggersAlertFunctionalitiesAdded:
-		return true
-	case AlertTriggerParamsTriggersAlertFunctionalitiesRemoved:
-		return true
-	case AlertTriggerParamsTriggersAlertFunctionalitiesUpdated:
-		return true
-	case AlertTriggerParamsTriggersAlertIncidentAttached:
-		return true
-	case AlertTriggerParamsTriggersAlertLabelsUpdated:
-		return true
-	case AlertTriggerParamsTriggersAlertResponderAdded:
-		return true
-	case AlertTriggerParamsTriggersAlertServicesAdded:
-		return true
-	case AlertTriggerParamsTriggersAlertServicesRemoved:
-		return true
-	case AlertTriggerParamsTriggersAlertServicesUpdated:
-		return true
 	case AlertTriggerParamsTriggersAlertStatusUpdated:
-		return true
-	case AlertTriggerParamsTriggersAlertSummaryUpdated:
-		return true
-	case AlertTriggerParamsTriggersAlertTeamsAdded:
-		return true
-	case AlertTriggerParamsTriggersAlertTeamsRemoved:
-		return true
-	case AlertTriggerParamsTriggersAlertTeamsUpdated:
-		return true
-	case AlertTriggerParamsTriggersAlertTimelineEventAdded:
-		return true
-	case AlertTriggerParamsTriggersAlertUpdated:
 		return true
 	default:
 		return false
@@ -4839,7 +4473,6 @@ const (
 	AlertsSourceSourceTypeChronosphere   AlertsSourceSourceType = "chronosphere"
 	AlertsSourceSourceTypeCloudWatch     AlertsSourceSourceType = "cloud_watch"
 	AlertsSourceSourceTypeCloudflare     AlertsSourceSourceType = "cloudflare"
-	AlertsSourceSourceTypeCrowdstrike    AlertsSourceSourceType = "crowdstrike"
 	AlertsSourceSourceTypeDatadog        AlertsSourceSourceType = "datadog"
 	AlertsSourceSourceTypeDynatrace      AlertsSourceSourceType = "dynatrace"
 	AlertsSourceSourceTypeEmail          AlertsSourceSourceType = "email"
@@ -4847,7 +4480,6 @@ const (
 	AlertsSourceSourceTypeGoogleCloud    AlertsSourceSourceType = "google_cloud"
 	AlertsSourceSourceTypeGrafana        AlertsSourceSourceType = "grafana"
 	AlertsSourceSourceTypeHoneycomb      AlertsSourceSourceType = "honeycomb"
-	AlertsSourceSourceTypeKibana         AlertsSourceSourceType = "kibana"
 	AlertsSourceSourceTypeMonteCarlo     AlertsSourceSourceType = "monte_carlo"
 	AlertsSourceSourceTypeNagios         AlertsSourceSourceType = "nagios"
 	AlertsSourceSourceTypeNewRelic       AlertsSourceSourceType = "new_relic"
@@ -4881,8 +4513,6 @@ func (e AlertsSourceSourceType) Valid() bool {
 		return true
 	case AlertsSourceSourceTypeCloudflare:
 		return true
-	case AlertsSourceSourceTypeCrowdstrike:
-		return true
 	case AlertsSourceSourceTypeDatadog:
 		return true
 	case AlertsSourceSourceTypeDynatrace:
@@ -4896,8 +4526,6 @@ func (e AlertsSourceSourceType) Valid() bool {
 	case AlertsSourceSourceTypeGrafana:
 		return true
 	case AlertsSourceSourceTypeHoneycomb:
-		return true
-	case AlertsSourceSourceTypeKibana:
 		return true
 	case AlertsSourceSourceTypeMonteCarlo:
 		return true
@@ -5236,11 +4864,6 @@ func (e AttachRetrospectivePdfToJiraIssueTaskParamsTaskType) Valid() bool {
 
 // Defines values for AuditItemType.
 const (
-	AuditItemTypeAlertGroup                        AuditItemType = "AlertGroup"
-	AuditItemTypeAlertGroupAttribute               AuditItemType = "AlertGroupAttribute"
-	AuditItemTypeAlertGroupCondition               AuditItemType = "AlertGroupCondition"
-	AuditItemTypeAlertGroupConditionValueRecord    AuditItemType = "AlertGroupConditionValueRecord"
-	AuditItemTypeAlertGroupTarget                  AuditItemType = "AlertGroupTarget"
 	AuditItemTypeAlertRoute                        AuditItemType = "AlertRoute"
 	AuditItemTypeAlertRoutingRule                  AuditItemType = "AlertRoutingRule"
 	AuditItemTypeAlertsSource                      AuditItemType = "Alerts::Source"
@@ -5311,10 +4934,6 @@ const (
 	AuditItemTypeMembership                        AuditItemType = "Membership"
 	AuditItemTypeOauthApplication                  AuditItemType = "OauthApplication"
 	AuditItemTypeOnCallRole                        AuditItemType = "OnCallRole"
-	AuditItemTypePattern                           AuditItemType = "Pattern"
-	AuditItemTypePatternActionItem                 AuditItemType = "PatternActionItem"
-	AuditItemTypePatternLink                       AuditItemType = "PatternLink"
-	AuditItemTypePatternRoleAssignment             AuditItemType = "PatternRoleAssignment"
 	AuditItemTypePlaybook                          AuditItemType = "Playbook"
 	AuditItemTypePlaybookTask                      AuditItemType = "PlaybookTask"
 	AuditItemTypeProblem                           AuditItemType = "Problem"
@@ -5333,16 +4952,6 @@ const (
 // Valid indicates whether the value is a known member of the AuditItemType enum.
 func (e AuditItemType) Valid() bool {
 	switch e {
-	case AuditItemTypeAlertGroup:
-		return true
-	case AuditItemTypeAlertGroupAttribute:
-		return true
-	case AuditItemTypeAlertGroupCondition:
-		return true
-	case AuditItemTypeAlertGroupConditionValueRecord:
-		return true
-	case AuditItemTypeAlertGroupTarget:
-		return true
 	case AuditItemTypeAlertRoute:
 		return true
 	case AuditItemTypeAlertRoutingRule:
@@ -5482,14 +5091,6 @@ func (e AuditItemType) Valid() bool {
 	case AuditItemTypeOauthApplication:
 		return true
 	case AuditItemTypeOnCallRole:
-		return true
-	case AuditItemTypePattern:
-		return true
-	case AuditItemTypePatternActionItem:
-		return true
-	case AuditItemTypePatternLink:
-		return true
-	case AuditItemTypePatternRoleAssignment:
 		return true
 	case AuditItemTypePlaybook:
 		return true
@@ -6836,30 +6437,6 @@ func (e CreateGoogleCalendarEventTaskParamsConferenceSolutionKey) Valid() bool {
 	}
 }
 
-// Defines values for CreateGoogleCalendarEventTaskParamsRecordingMode.
-const (
-	CreateGoogleCalendarEventTaskParamsRecordingModeAudioOnly     CreateGoogleCalendarEventTaskParamsRecordingMode = "audio_only"
-	CreateGoogleCalendarEventTaskParamsRecordingModeGalleryView   CreateGoogleCalendarEventTaskParamsRecordingMode = "gallery_view"
-	CreateGoogleCalendarEventTaskParamsRecordingModeGalleryViewV2 CreateGoogleCalendarEventTaskParamsRecordingMode = "gallery_view_v2"
-	CreateGoogleCalendarEventTaskParamsRecordingModeSpeakerView   CreateGoogleCalendarEventTaskParamsRecordingMode = "speaker_view"
-)
-
-// Valid indicates whether the value is a known member of the CreateGoogleCalendarEventTaskParamsRecordingMode enum.
-func (e CreateGoogleCalendarEventTaskParamsRecordingMode) Valid() bool {
-	switch e {
-	case CreateGoogleCalendarEventTaskParamsRecordingModeAudioOnly:
-		return true
-	case CreateGoogleCalendarEventTaskParamsRecordingModeGalleryView:
-		return true
-	case CreateGoogleCalendarEventTaskParamsRecordingModeGalleryViewV2:
-		return true
-	case CreateGoogleCalendarEventTaskParamsRecordingModeSpeakerView:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for CreateGoogleCalendarEventTaskParamsTaskType.
 const (
 	CreateGoogleCalendarEventTaskParamsTaskTypeCreateGoogleCalendarEvent CreateGoogleCalendarEventTaskParamsTaskType = "create_google_calendar_event"
@@ -7831,22 +7408,22 @@ func (e CreateZoomMeetingTaskParamsAutoRecording) Valid() bool {
 
 // Defines values for CreateZoomMeetingTaskParamsRecordingMode.
 const (
-	AudioOnly     CreateZoomMeetingTaskParamsRecordingMode = "audio_only"
-	GalleryView   CreateZoomMeetingTaskParamsRecordingMode = "gallery_view"
-	GalleryViewV2 CreateZoomMeetingTaskParamsRecordingMode = "gallery_view_v2"
-	SpeakerView   CreateZoomMeetingTaskParamsRecordingMode = "speaker_view"
+	CreateZoomMeetingTaskParamsRecordingModeAudioOnly     CreateZoomMeetingTaskParamsRecordingMode = "audio_only"
+	CreateZoomMeetingTaskParamsRecordingModeGalleryView   CreateZoomMeetingTaskParamsRecordingMode = "gallery_view"
+	CreateZoomMeetingTaskParamsRecordingModeGalleryViewV2 CreateZoomMeetingTaskParamsRecordingMode = "gallery_view_v2"
+	CreateZoomMeetingTaskParamsRecordingModeSpeakerView   CreateZoomMeetingTaskParamsRecordingMode = "speaker_view"
 )
 
 // Valid indicates whether the value is a known member of the CreateZoomMeetingTaskParamsRecordingMode enum.
 func (e CreateZoomMeetingTaskParamsRecordingMode) Valid() bool {
 	switch e {
-	case AudioOnly:
+	case CreateZoomMeetingTaskParamsRecordingModeAudioOnly:
 		return true
-	case GalleryView:
+	case CreateZoomMeetingTaskParamsRecordingModeGalleryView:
 		return true
-	case GalleryViewV2:
+	case CreateZoomMeetingTaskParamsRecordingModeGalleryViewV2:
 		return true
-	case SpeakerView:
+	case CreateZoomMeetingTaskParamsRecordingModeSpeakerView:
 		return true
 	default:
 		return false
@@ -8129,39 +7706,6 @@ const (
 func (e DashboardResponseDataType) Valid() bool {
 	switch e {
 	case DashboardResponseDataTypeDashboards:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for EdgeConnectorActionRunResponseDataAttributesEntityType.
-const (
-	EdgeConnectorActionRunResponseDataAttributesEntityTypeAlert    EdgeConnectorActionRunResponseDataAttributesEntityType = "alert"
-	EdgeConnectorActionRunResponseDataAttributesEntityTypeIncident EdgeConnectorActionRunResponseDataAttributesEntityType = "incident"
-)
-
-// Valid indicates whether the value is a known member of the EdgeConnectorActionRunResponseDataAttributesEntityType enum.
-func (e EdgeConnectorActionRunResponseDataAttributesEntityType) Valid() bool {
-	switch e {
-	case EdgeConnectorActionRunResponseDataAttributesEntityTypeAlert:
-		return true
-	case EdgeConnectorActionRunResponseDataAttributesEntityTypeIncident:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for EdgeConnectorActionRunResponseDataType.
-const (
-	EdgeConnectorActionRunResponseDataTypeEdgeConnectorActionRuns EdgeConnectorActionRunResponseDataType = "edge_connector_action_runs"
-)
-
-// Valid indicates whether the value is a known member of the EdgeConnectorActionRunResponseDataType enum.
-func (e EdgeConnectorActionRunResponseDataType) Valid() bool {
-	switch e {
-	case EdgeConnectorActionRunResponseDataTypeEdgeConnectorActionRuns:
 		return true
 	default:
 		return false
@@ -8502,7 +8046,6 @@ const (
 	EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaChicago              EscalationPathNotificationTypeRulesConditionsTimeZone = "America/Chicago"
 	EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaChihuahua            EscalationPathNotificationTypeRulesConditionsTimeZone = "America/Chihuahua"
 	EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaDenver               EscalationPathNotificationTypeRulesConditionsTimeZone = "America/Denver"
-	EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaEdmonton             EscalationPathNotificationTypeRulesConditionsTimeZone = "America/Edmonton"
 	EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaGuatemala            EscalationPathNotificationTypeRulesConditionsTimeZone = "America/Guatemala"
 	EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaGuyana               EscalationPathNotificationTypeRulesConditionsTimeZone = "America/Guyana"
 	EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaHalifax              EscalationPathNotificationTypeRulesConditionsTimeZone = "America/Halifax"
@@ -8526,7 +8069,6 @@ const (
 	EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaStJohns              EscalationPathNotificationTypeRulesConditionsTimeZone = "America/St_Johns"
 	EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaTijuana              EscalationPathNotificationTypeRulesConditionsTimeZone = "America/Tijuana"
 	EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaVancouver            EscalationPathNotificationTypeRulesConditionsTimeZone = "America/Vancouver"
-	EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaWinnipeg             EscalationPathNotificationTypeRulesConditionsTimeZone = "America/Winnipeg"
 	EscalationPathNotificationTypeRulesConditionsTimeZoneAmericanSamoa               EscalationPathNotificationTypeRulesConditionsTimeZone = "American Samoa"
 	EscalationPathNotificationTypeRulesConditionsTimeZoneAmsterdam                   EscalationPathNotificationTypeRulesConditionsTimeZone = "Amsterdam"
 	EscalationPathNotificationTypeRulesConditionsTimeZoneArizona                     EscalationPathNotificationTypeRulesConditionsTimeZone = "Arizona"
@@ -8836,8 +8378,6 @@ func (e EscalationPathNotificationTypeRulesConditionsTimeZone) Valid() bool {
 		return true
 	case EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaDenver:
 		return true
-	case EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaEdmonton:
-		return true
 	case EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaGuatemala:
 		return true
 	case EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaGuyana:
@@ -8883,8 +8423,6 @@ func (e EscalationPathNotificationTypeRulesConditionsTimeZone) Valid() bool {
 	case EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaTijuana:
 		return true
 	case EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaVancouver:
-		return true
-	case EscalationPathNotificationTypeRulesConditionsTimeZoneAmericaWinnipeg:
 		return true
 	case EscalationPathNotificationTypeRulesConditionsTimeZoneAmericanSamoa:
 		return true
@@ -9585,7 +9123,6 @@ const (
 	EscalationPathRulesTimeZoneAmericaChicago              EscalationPathRulesTimeZone = "America/Chicago"
 	EscalationPathRulesTimeZoneAmericaChihuahua            EscalationPathRulesTimeZone = "America/Chihuahua"
 	EscalationPathRulesTimeZoneAmericaDenver               EscalationPathRulesTimeZone = "America/Denver"
-	EscalationPathRulesTimeZoneAmericaEdmonton             EscalationPathRulesTimeZone = "America/Edmonton"
 	EscalationPathRulesTimeZoneAmericaGuatemala            EscalationPathRulesTimeZone = "America/Guatemala"
 	EscalationPathRulesTimeZoneAmericaGuyana               EscalationPathRulesTimeZone = "America/Guyana"
 	EscalationPathRulesTimeZoneAmericaHalifax              EscalationPathRulesTimeZone = "America/Halifax"
@@ -9609,7 +9146,6 @@ const (
 	EscalationPathRulesTimeZoneAmericaStJohns              EscalationPathRulesTimeZone = "America/St_Johns"
 	EscalationPathRulesTimeZoneAmericaTijuana              EscalationPathRulesTimeZone = "America/Tijuana"
 	EscalationPathRulesTimeZoneAmericaVancouver            EscalationPathRulesTimeZone = "America/Vancouver"
-	EscalationPathRulesTimeZoneAmericaWinnipeg             EscalationPathRulesTimeZone = "America/Winnipeg"
 	EscalationPathRulesTimeZoneAmericanSamoa               EscalationPathRulesTimeZone = "American Samoa"
 	EscalationPathRulesTimeZoneAmsterdam                   EscalationPathRulesTimeZone = "Amsterdam"
 	EscalationPathRulesTimeZoneArizona                     EscalationPathRulesTimeZone = "Arizona"
@@ -9919,8 +9455,6 @@ func (e EscalationPathRulesTimeZone) Valid() bool {
 		return true
 	case EscalationPathRulesTimeZoneAmericaDenver:
 		return true
-	case EscalationPathRulesTimeZoneAmericaEdmonton:
-		return true
 	case EscalationPathRulesTimeZoneAmericaGuatemala:
 		return true
 	case EscalationPathRulesTimeZoneAmericaGuyana:
@@ -9966,8 +9500,6 @@ func (e EscalationPathRulesTimeZone) Valid() bool {
 	case EscalationPathRulesTimeZoneAmericaTijuana:
 		return true
 	case EscalationPathRulesTimeZoneAmericaVancouver:
-		return true
-	case EscalationPathRulesTimeZoneAmericaWinnipeg:
 		return true
 	case EscalationPathRulesTimeZoneAmericanSamoa:
 		return true
@@ -10524,7 +10056,6 @@ const (
 	EscalationPathTimeRestrictionTimeZoneAmericaChicago              EscalationPathTimeRestrictionTimeZone = "America/Chicago"
 	EscalationPathTimeRestrictionTimeZoneAmericaChihuahua            EscalationPathTimeRestrictionTimeZone = "America/Chihuahua"
 	EscalationPathTimeRestrictionTimeZoneAmericaDenver               EscalationPathTimeRestrictionTimeZone = "America/Denver"
-	EscalationPathTimeRestrictionTimeZoneAmericaEdmonton             EscalationPathTimeRestrictionTimeZone = "America/Edmonton"
 	EscalationPathTimeRestrictionTimeZoneAmericaGuatemala            EscalationPathTimeRestrictionTimeZone = "America/Guatemala"
 	EscalationPathTimeRestrictionTimeZoneAmericaGuyana               EscalationPathTimeRestrictionTimeZone = "America/Guyana"
 	EscalationPathTimeRestrictionTimeZoneAmericaHalifax              EscalationPathTimeRestrictionTimeZone = "America/Halifax"
@@ -10548,7 +10079,6 @@ const (
 	EscalationPathTimeRestrictionTimeZoneAmericaStJohns              EscalationPathTimeRestrictionTimeZone = "America/St_Johns"
 	EscalationPathTimeRestrictionTimeZoneAmericaTijuana              EscalationPathTimeRestrictionTimeZone = "America/Tijuana"
 	EscalationPathTimeRestrictionTimeZoneAmericaVancouver            EscalationPathTimeRestrictionTimeZone = "America/Vancouver"
-	EscalationPathTimeRestrictionTimeZoneAmericaWinnipeg             EscalationPathTimeRestrictionTimeZone = "America/Winnipeg"
 	EscalationPathTimeRestrictionTimeZoneAmericanSamoa               EscalationPathTimeRestrictionTimeZone = "American Samoa"
 	EscalationPathTimeRestrictionTimeZoneAmsterdam                   EscalationPathTimeRestrictionTimeZone = "Amsterdam"
 	EscalationPathTimeRestrictionTimeZoneArizona                     EscalationPathTimeRestrictionTimeZone = "Arizona"
@@ -10858,8 +10388,6 @@ func (e EscalationPathTimeRestrictionTimeZone) Valid() bool {
 		return true
 	case EscalationPathTimeRestrictionTimeZoneAmericaDenver:
 		return true
-	case EscalationPathTimeRestrictionTimeZoneAmericaEdmonton:
-		return true
 	case EscalationPathTimeRestrictionTimeZoneAmericaGuatemala:
 		return true
 	case EscalationPathTimeRestrictionTimeZoneAmericaGuyana:
@@ -10905,8 +10433,6 @@ func (e EscalationPathTimeRestrictionTimeZone) Valid() bool {
 	case EscalationPathTimeRestrictionTimeZoneAmericaTijuana:
 		return true
 	case EscalationPathTimeRestrictionTimeZoneAmericaVancouver:
-		return true
-	case EscalationPathTimeRestrictionTimeZoneAmericaWinnipeg:
 		return true
 	case EscalationPathTimeRestrictionTimeZoneAmericanSamoa:
 		return true
@@ -11577,7 +11103,6 @@ const (
 	EscalationPolicyBusinessHoursTimeZoneAmericaChicago              EscalationPolicyBusinessHoursTimeZone = "America/Chicago"
 	EscalationPolicyBusinessHoursTimeZoneAmericaChihuahua            EscalationPolicyBusinessHoursTimeZone = "America/Chihuahua"
 	EscalationPolicyBusinessHoursTimeZoneAmericaDenver               EscalationPolicyBusinessHoursTimeZone = "America/Denver"
-	EscalationPolicyBusinessHoursTimeZoneAmericaEdmonton             EscalationPolicyBusinessHoursTimeZone = "America/Edmonton"
 	EscalationPolicyBusinessHoursTimeZoneAmericaGuatemala            EscalationPolicyBusinessHoursTimeZone = "America/Guatemala"
 	EscalationPolicyBusinessHoursTimeZoneAmericaGuyana               EscalationPolicyBusinessHoursTimeZone = "America/Guyana"
 	EscalationPolicyBusinessHoursTimeZoneAmericaHalifax              EscalationPolicyBusinessHoursTimeZone = "America/Halifax"
@@ -11601,7 +11126,6 @@ const (
 	EscalationPolicyBusinessHoursTimeZoneAmericaStJohns              EscalationPolicyBusinessHoursTimeZone = "America/St_Johns"
 	EscalationPolicyBusinessHoursTimeZoneAmericaTijuana              EscalationPolicyBusinessHoursTimeZone = "America/Tijuana"
 	EscalationPolicyBusinessHoursTimeZoneAmericaVancouver            EscalationPolicyBusinessHoursTimeZone = "America/Vancouver"
-	EscalationPolicyBusinessHoursTimeZoneAmericaWinnipeg             EscalationPolicyBusinessHoursTimeZone = "America/Winnipeg"
 	EscalationPolicyBusinessHoursTimeZoneAmericanSamoa               EscalationPolicyBusinessHoursTimeZone = "American Samoa"
 	EscalationPolicyBusinessHoursTimeZoneAmsterdam                   EscalationPolicyBusinessHoursTimeZone = "Amsterdam"
 	EscalationPolicyBusinessHoursTimeZoneArizona                     EscalationPolicyBusinessHoursTimeZone = "Arizona"
@@ -11911,8 +11435,6 @@ func (e EscalationPolicyBusinessHoursTimeZone) Valid() bool {
 		return true
 	case EscalationPolicyBusinessHoursTimeZoneAmericaDenver:
 		return true
-	case EscalationPolicyBusinessHoursTimeZoneAmericaEdmonton:
-		return true
 	case EscalationPolicyBusinessHoursTimeZoneAmericaGuatemala:
 		return true
 	case EscalationPolicyBusinessHoursTimeZoneAmericaGuyana:
@@ -11958,8 +11480,6 @@ func (e EscalationPolicyBusinessHoursTimeZone) Valid() bool {
 	case EscalationPolicyBusinessHoursTimeZoneAmericaTijuana:
 		return true
 	case EscalationPolicyBusinessHoursTimeZoneAmericaVancouver:
-		return true
-	case EscalationPolicyBusinessHoursTimeZoneAmericaWinnipeg:
 		return true
 	case EscalationPolicyBusinessHoursTimeZoneAmericanSamoa:
 		return true
@@ -14222,21 +13742,6 @@ func (e IncidentPostMortemStatus) Valid() bool {
 	}
 }
 
-// Defines values for IncidentPostMortemCommentListDataType.
-const (
-	IncidentPostMortemComments IncidentPostMortemCommentListDataType = "incident_post_mortem_comments"
-)
-
-// Valid indicates whether the value is a known member of the IncidentPostMortemCommentListDataType enum.
-func (e IncidentPostMortemCommentListDataType) Valid() bool {
-	switch e {
-	case IncidentPostMortemComments:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for IncidentPostMortemListDataType.
 const (
 	IncidentPostMortemListDataTypeIncidentPostMortems IncidentPostMortemListDataType = "incident_post_mortems"
@@ -14924,45 +14429,6 @@ func (e IncidentTriggerParamsIncidentConditionResolvedAt) Valid() bool {
 	}
 }
 
-// Defines values for IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus.
-const (
-	IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusANY          IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus = "ANY"
-	IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusCONTAINS     IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus = "CONTAINS"
-	IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusCONTAINSALL  IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus = "CONTAINS_ALL"
-	IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusCONTAINSNONE IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus = "CONTAINS_NONE"
-	IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusIS           IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus = "IS"
-	IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusISNOT        IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus = "IS NOT"
-	IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusNONE         IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus = "NONE"
-	IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusSET          IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus = "SET"
-	IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusUNSET        IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus = "UNSET"
-)
-
-// Valid indicates whether the value is a known member of the IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus enum.
-func (e IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus) Valid() bool {
-	switch e {
-	case IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusANY:
-		return true
-	case IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusCONTAINS:
-		return true
-	case IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusCONTAINSALL:
-		return true
-	case IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusCONTAINSNONE:
-		return true
-	case IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusIS:
-		return true
-	case IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusISNOT:
-		return true
-	case IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusNONE:
-		return true
-	case IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusSET:
-		return true
-	case IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatusUNSET:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for IncidentTriggerParamsIncidentConditionScheduledFor.
 const (
 	IncidentTriggerParamsIncidentConditionScheduledForSET   IncidentTriggerParamsIncidentConditionScheduledFor = "SET"
@@ -15323,30 +14789,6 @@ func (e IncidentTriggerParamsIncidentPostMortemConditionCause) Valid() bool {
 	}
 }
 
-// Defines values for IncidentTriggerParamsIncidentRetrospectiveProgressStatuses.
-const (
-	IncidentTriggerParamsIncidentRetrospectiveProgressStatusesActive     IncidentTriggerParamsIncidentRetrospectiveProgressStatuses = "active"
-	IncidentTriggerParamsIncidentRetrospectiveProgressStatusesCompleted  IncidentTriggerParamsIncidentRetrospectiveProgressStatuses = "completed"
-	IncidentTriggerParamsIncidentRetrospectiveProgressStatusesNotStarted IncidentTriggerParamsIncidentRetrospectiveProgressStatuses = "not_started"
-	IncidentTriggerParamsIncidentRetrospectiveProgressStatusesSkipped    IncidentTriggerParamsIncidentRetrospectiveProgressStatuses = "skipped"
-)
-
-// Valid indicates whether the value is a known member of the IncidentTriggerParamsIncidentRetrospectiveProgressStatuses enum.
-func (e IncidentTriggerParamsIncidentRetrospectiveProgressStatuses) Valid() bool {
-	switch e {
-	case IncidentTriggerParamsIncidentRetrospectiveProgressStatusesActive:
-		return true
-	case IncidentTriggerParamsIncidentRetrospectiveProgressStatusesCompleted:
-		return true
-	case IncidentTriggerParamsIncidentRetrospectiveProgressStatusesNotStarted:
-		return true
-	case IncidentTriggerParamsIncidentRetrospectiveProgressStatusesSkipped:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for IncidentTriggerParamsIncidentStatuses.
 const (
 	IncidentTriggerParamsIncidentStatusesAcknowledged IncidentTriggerParamsIncidentStatuses = "acknowledged"
@@ -15437,13 +14879,75 @@ func (e IncidentTypeResponseDataType) Valid() bool {
 	}
 }
 
+// Defines values for InvestigationDataAttributesCausalChainStatus.
+const (
+	InvestigationDataAttributesCausalChainStatusConfirmed InvestigationDataAttributesCausalChainStatus = "confirmed"
+	InvestigationDataAttributesCausalChainStatusLikely    InvestigationDataAttributesCausalChainStatus = "likely"
+	InvestigationDataAttributesCausalChainStatusRefuted   InvestigationDataAttributesCausalChainStatus = "refuted"
+)
+
+// Valid indicates whether the value is a known member of the InvestigationDataAttributesCausalChainStatus enum.
+func (e InvestigationDataAttributesCausalChainStatus) Valid() bool {
+	switch e {
+	case InvestigationDataAttributesCausalChainStatusConfirmed:
+		return true
+	case InvestigationDataAttributesCausalChainStatusLikely:
+		return true
+	case InvestigationDataAttributesCausalChainStatusRefuted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InvestigationDataAttributesEvidenceWeight.
+const (
+	InvestigationDataAttributesEvidenceWeightDecisive   InvestigationDataAttributesEvidenceWeight = "decisive"
+	InvestigationDataAttributesEvidenceWeightSupporting InvestigationDataAttributesEvidenceWeight = "supporting"
+)
+
+// Valid indicates whether the value is a known member of the InvestigationDataAttributesEvidenceWeight enum.
+func (e InvestigationDataAttributesEvidenceWeight) Valid() bool {
+	switch e {
+	case InvestigationDataAttributesEvidenceWeightDecisive:
+		return true
+	case InvestigationDataAttributesEvidenceWeightSupporting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InvestigationDataAttributesHypothesesVerdict.
+const (
+	InvestigationDataAttributesHypothesesVerdictConfirmed     InvestigationDataAttributesHypothesesVerdict = "confirmed"
+	InvestigationDataAttributesHypothesesVerdictInconclusive  InvestigationDataAttributesHypothesesVerdict = "inconclusive"
+	InvestigationDataAttributesHypothesesVerdictInvestigating InvestigationDataAttributesHypothesesVerdict = "investigating"
+	InvestigationDataAttributesHypothesesVerdictRefuted       InvestigationDataAttributesHypothesesVerdict = "refuted"
+)
+
+// Valid indicates whether the value is a known member of the InvestigationDataAttributesHypothesesVerdict enum.
+func (e InvestigationDataAttributesHypothesesVerdict) Valid() bool {
+	switch e {
+	case InvestigationDataAttributesHypothesesVerdictConfirmed:
+		return true
+	case InvestigationDataAttributesHypothesesVerdictInconclusive:
+		return true
+	case InvestigationDataAttributesHypothesesVerdictInvestigating:
+		return true
+	case InvestigationDataAttributesHypothesesVerdictRefuted:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for InvestigationDataAttributesOutcome.
 const (
 	InvestigationDataAttributesOutcomeBestEffort          InvestigationDataAttributesOutcome = "best_effort"
 	InvestigationDataAttributesOutcomeBlocked             InvestigationDataAttributesOutcome = "blocked"
 	InvestigationDataAttributesOutcomeCouldNotInvestigate InvestigationDataAttributesOutcome = "could_not_investigate"
 	InvestigationDataAttributesOutcomeInconclusive        InvestigationDataAttributesOutcome = "inconclusive"
-	InvestigationDataAttributesOutcomeLeadFound           InvestigationDataAttributesOutcome = "lead_found"
 	InvestigationDataAttributesOutcomeLessThannil         InvestigationDataAttributesOutcome = "<nil>"
 	InvestigationDataAttributesOutcomeRootCauseIdentified InvestigationDataAttributesOutcome = "root_cause_identified"
 )
@@ -15459,11 +14963,45 @@ func (e InvestigationDataAttributesOutcome) Valid() bool {
 		return true
 	case InvestigationDataAttributesOutcomeInconclusive:
 		return true
-	case InvestigationDataAttributesOutcomeLeadFound:
-		return true
 	case InvestigationDataAttributesOutcomeLessThannil:
 		return true
 	case InvestigationDataAttributesOutcomeRootCauseIdentified:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InvestigationDataAttributesReviewStatusKind.
+const (
+	InvestigationDataAttributesReviewStatusKindRetainedPriorReview InvestigationDataAttributesReviewStatusKind = "retained_prior_review"
+)
+
+// Valid indicates whether the value is a known member of the InvestigationDataAttributesReviewStatusKind enum.
+func (e InvestigationDataAttributesReviewStatusKind) Valid() bool {
+	switch e {
+	case InvestigationDataAttributesReviewStatusKindRetainedPriorReview:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InvestigationDataAttributesReviewStatusRetainedDecision.
+const (
+	InvestigationDataAttributesReviewStatusRetainedDecisionAccept      InvestigationDataAttributesReviewStatusRetainedDecision = "accept"
+	InvestigationDataAttributesReviewStatusRetainedDecisionLessThannil InvestigationDataAttributesReviewStatusRetainedDecision = "<nil>"
+	InvestigationDataAttributesReviewStatusRetainedDecisionUpgrade     InvestigationDataAttributesReviewStatusRetainedDecision = "upgrade"
+)
+
+// Valid indicates whether the value is a known member of the InvestigationDataAttributesReviewStatusRetainedDecision enum.
+func (e InvestigationDataAttributesReviewStatusRetainedDecision) Valid() bool {
+	switch e {
+	case InvestigationDataAttributesReviewStatusRetainedDecisionAccept:
+		return true
+	case InvestigationDataAttributesReviewStatusRetainedDecisionLessThannil:
+		return true
+	case InvestigationDataAttributesReviewStatusRetainedDecisionUpgrade:
 		return true
 	default:
 		return false
@@ -15497,27 +15035,6 @@ func (e InvestigationDataAttributesStatus) Valid() bool {
 	}
 }
 
-// Defines values for InvestigationDataAttributesTriggerSource.
-const (
-	InvestigationDataAttributesTriggerSourceAuto        InvestigationDataAttributesTriggerSource = "auto"
-	InvestigationDataAttributesTriggerSourceLessThannil InvestigationDataAttributesTriggerSource = "<nil>"
-	InvestigationDataAttributesTriggerSourceManual      InvestigationDataAttributesTriggerSource = "manual"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationDataAttributesTriggerSource enum.
-func (e InvestigationDataAttributesTriggerSource) Valid() bool {
-	switch e {
-	case InvestigationDataAttributesTriggerSourceAuto:
-		return true
-	case InvestigationDataAttributesTriggerSourceLessThannil:
-		return true
-	case InvestigationDataAttributesTriggerSourceManual:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for InvestigationDataType.
 const (
 	InvestigationDataTypeInvestigations InvestigationDataType = "investigations"
@@ -15533,13 +15050,75 @@ func (e InvestigationDataType) Valid() bool {
 	}
 }
 
+// Defines values for InvestigationListDataAttributesCausalChainStatus.
+const (
+	InvestigationListDataAttributesCausalChainStatusConfirmed InvestigationListDataAttributesCausalChainStatus = "confirmed"
+	InvestigationListDataAttributesCausalChainStatusLikely    InvestigationListDataAttributesCausalChainStatus = "likely"
+	InvestigationListDataAttributesCausalChainStatusRefuted   InvestigationListDataAttributesCausalChainStatus = "refuted"
+)
+
+// Valid indicates whether the value is a known member of the InvestigationListDataAttributesCausalChainStatus enum.
+func (e InvestigationListDataAttributesCausalChainStatus) Valid() bool {
+	switch e {
+	case InvestigationListDataAttributesCausalChainStatusConfirmed:
+		return true
+	case InvestigationListDataAttributesCausalChainStatusLikely:
+		return true
+	case InvestigationListDataAttributesCausalChainStatusRefuted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InvestigationListDataAttributesEvidenceWeight.
+const (
+	InvestigationListDataAttributesEvidenceWeightDecisive   InvestigationListDataAttributesEvidenceWeight = "decisive"
+	InvestigationListDataAttributesEvidenceWeightSupporting InvestigationListDataAttributesEvidenceWeight = "supporting"
+)
+
+// Valid indicates whether the value is a known member of the InvestigationListDataAttributesEvidenceWeight enum.
+func (e InvestigationListDataAttributesEvidenceWeight) Valid() bool {
+	switch e {
+	case InvestigationListDataAttributesEvidenceWeightDecisive:
+		return true
+	case InvestigationListDataAttributesEvidenceWeightSupporting:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InvestigationListDataAttributesHypothesesVerdict.
+const (
+	InvestigationListDataAttributesHypothesesVerdictConfirmed     InvestigationListDataAttributesHypothesesVerdict = "confirmed"
+	InvestigationListDataAttributesHypothesesVerdictInconclusive  InvestigationListDataAttributesHypothesesVerdict = "inconclusive"
+	InvestigationListDataAttributesHypothesesVerdictInvestigating InvestigationListDataAttributesHypothesesVerdict = "investigating"
+	InvestigationListDataAttributesHypothesesVerdictRefuted       InvestigationListDataAttributesHypothesesVerdict = "refuted"
+)
+
+// Valid indicates whether the value is a known member of the InvestigationListDataAttributesHypothesesVerdict enum.
+func (e InvestigationListDataAttributesHypothesesVerdict) Valid() bool {
+	switch e {
+	case InvestigationListDataAttributesHypothesesVerdictConfirmed:
+		return true
+	case InvestigationListDataAttributesHypothesesVerdictInconclusive:
+		return true
+	case InvestigationListDataAttributesHypothesesVerdictInvestigating:
+		return true
+	case InvestigationListDataAttributesHypothesesVerdictRefuted:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for InvestigationListDataAttributesOutcome.
 const (
 	InvestigationListDataAttributesOutcomeBestEffort          InvestigationListDataAttributesOutcome = "best_effort"
 	InvestigationListDataAttributesOutcomeBlocked             InvestigationListDataAttributesOutcome = "blocked"
 	InvestigationListDataAttributesOutcomeCouldNotInvestigate InvestigationListDataAttributesOutcome = "could_not_investigate"
 	InvestigationListDataAttributesOutcomeInconclusive        InvestigationListDataAttributesOutcome = "inconclusive"
-	InvestigationListDataAttributesOutcomeLeadFound           InvestigationListDataAttributesOutcome = "lead_found"
 	InvestigationListDataAttributesOutcomeLessThannil         InvestigationListDataAttributesOutcome = "<nil>"
 	InvestigationListDataAttributesOutcomeRootCauseIdentified InvestigationListDataAttributesOutcome = "root_cause_identified"
 )
@@ -15555,11 +15134,45 @@ func (e InvestigationListDataAttributesOutcome) Valid() bool {
 		return true
 	case InvestigationListDataAttributesOutcomeInconclusive:
 		return true
-	case InvestigationListDataAttributesOutcomeLeadFound:
-		return true
 	case InvestigationListDataAttributesOutcomeLessThannil:
 		return true
 	case InvestigationListDataAttributesOutcomeRootCauseIdentified:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InvestigationListDataAttributesReviewStatusKind.
+const (
+	InvestigationListDataAttributesReviewStatusKindRetainedPriorReview InvestigationListDataAttributesReviewStatusKind = "retained_prior_review"
+)
+
+// Valid indicates whether the value is a known member of the InvestigationListDataAttributesReviewStatusKind enum.
+func (e InvestigationListDataAttributesReviewStatusKind) Valid() bool {
+	switch e {
+	case InvestigationListDataAttributesReviewStatusKindRetainedPriorReview:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for InvestigationListDataAttributesReviewStatusRetainedDecision.
+const (
+	InvestigationListDataAttributesReviewStatusRetainedDecisionAccept      InvestigationListDataAttributesReviewStatusRetainedDecision = "accept"
+	InvestigationListDataAttributesReviewStatusRetainedDecisionLessThannil InvestigationListDataAttributesReviewStatusRetainedDecision = "<nil>"
+	InvestigationListDataAttributesReviewStatusRetainedDecisionUpgrade     InvestigationListDataAttributesReviewStatusRetainedDecision = "upgrade"
+)
+
+// Valid indicates whether the value is a known member of the InvestigationListDataAttributesReviewStatusRetainedDecision enum.
+func (e InvestigationListDataAttributesReviewStatusRetainedDecision) Valid() bool {
+	switch e {
+	case InvestigationListDataAttributesReviewStatusRetainedDecisionAccept:
+		return true
+	case InvestigationListDataAttributesReviewStatusRetainedDecisionLessThannil:
+		return true
+	case InvestigationListDataAttributesReviewStatusRetainedDecisionUpgrade:
 		return true
 	default:
 		return false
@@ -15593,27 +15206,6 @@ func (e InvestigationListDataAttributesStatus) Valid() bool {
 	}
 }
 
-// Defines values for InvestigationListDataAttributesTriggerSource.
-const (
-	InvestigationListDataAttributesTriggerSourceAuto        InvestigationListDataAttributesTriggerSource = "auto"
-	InvestigationListDataAttributesTriggerSourceLessThannil InvestigationListDataAttributesTriggerSource = "<nil>"
-	InvestigationListDataAttributesTriggerSourceManual      InvestigationListDataAttributesTriggerSource = "manual"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationListDataAttributesTriggerSource enum.
-func (e InvestigationListDataAttributesTriggerSource) Valid() bool {
-	switch e {
-	case InvestigationListDataAttributesTriggerSourceAuto:
-		return true
-	case InvestigationListDataAttributesTriggerSourceLessThannil:
-		return true
-	case InvestigationListDataAttributesTriggerSourceManual:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for InvestigationListDataType.
 const (
 	InvestigationListDataTypeInvestigations InvestigationListDataType = "investigations"
@@ -15629,300 +15221,60 @@ func (e InvestigationListDataType) Valid() bool {
 	}
 }
 
-// Defines values for InvestigationRuleDataAttributesConditionsOperator.
+// Defines values for InvestigationProgressDataAttributesEntriesKind.
 const (
-	InvestigationRuleDataAttributesConditionsOperatorContainsOneOf InvestigationRuleDataAttributesConditionsOperator = "contains_one_of"
-	InvestigationRuleDataAttributesConditionsOperatorIsNotOneOf    InvestigationRuleDataAttributesConditionsOperator = "is_not_one_of"
-	InvestigationRuleDataAttributesConditionsOperatorIsOneOf       InvestigationRuleDataAttributesConditionsOperator = "is_one_of"
+	Step InvestigationProgressDataAttributesEntriesKind = "step"
+	Tool InvestigationProgressDataAttributesEntriesKind = "tool"
 )
 
-// Valid indicates whether the value is a known member of the InvestigationRuleDataAttributesConditionsOperator enum.
-func (e InvestigationRuleDataAttributesConditionsOperator) Valid() bool {
+// Valid indicates whether the value is a known member of the InvestigationProgressDataAttributesEntriesKind enum.
+func (e InvestigationProgressDataAttributesEntriesKind) Valid() bool {
 	switch e {
-	case InvestigationRuleDataAttributesConditionsOperatorContainsOneOf:
+	case Step:
 		return true
-	case InvestigationRuleDataAttributesConditionsOperatorIsNotOneOf:
-		return true
-	case InvestigationRuleDataAttributesConditionsOperatorIsOneOf:
+	case Tool:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for InvestigationRuleDataAttributesResourceType.
+// Defines values for InvestigationProgressDataAttributesStatus.
 const (
-	InvestigationRuleDataAttributesResourceTypeAlert    InvestigationRuleDataAttributesResourceType = "alert"
-	InvestigationRuleDataAttributesResourceTypeIncident InvestigationRuleDataAttributesResourceType = "incident"
+	InvestigationProgressDataAttributesStatusCancelled InvestigationProgressDataAttributesStatus = "cancelled"
+	InvestigationProgressDataAttributesStatusCompleted InvestigationProgressDataAttributesStatus = "completed"
+	InvestigationProgressDataAttributesStatusFailed    InvestigationProgressDataAttributesStatus = "failed"
+	InvestigationProgressDataAttributesStatusPending   InvestigationProgressDataAttributesStatus = "pending"
+	InvestigationProgressDataAttributesStatusRunning   InvestigationProgressDataAttributesStatus = "running"
 )
 
-// Valid indicates whether the value is a known member of the InvestigationRuleDataAttributesResourceType enum.
-func (e InvestigationRuleDataAttributesResourceType) Valid() bool {
+// Valid indicates whether the value is a known member of the InvestigationProgressDataAttributesStatus enum.
+func (e InvestigationProgressDataAttributesStatus) Valid() bool {
 	switch e {
-	case InvestigationRuleDataAttributesResourceTypeAlert:
+	case InvestigationProgressDataAttributesStatusCancelled:
 		return true
-	case InvestigationRuleDataAttributesResourceTypeIncident:
+	case InvestigationProgressDataAttributesStatusCompleted:
+		return true
+	case InvestigationProgressDataAttributesStatusFailed:
+		return true
+	case InvestigationProgressDataAttributesStatusPending:
+		return true
+	case InvestigationProgressDataAttributesStatusRunning:
 		return true
 	default:
 		return false
 	}
 }
 
-// Defines values for InvestigationRuleDataAttributesStatus.
+// Defines values for InvestigationProgressDataType.
 const (
-	InvestigationRuleDataAttributesStatusAutoRun InvestigationRuleDataAttributesStatus = "auto_run"
-	InvestigationRuleDataAttributesStatusManual  InvestigationRuleDataAttributesStatus = "manual"
-	InvestigationRuleDataAttributesStatusPaused  InvestigationRuleDataAttributesStatus = "paused"
+	InvestigationProgressDataTypeInvestigationProgress InvestigationProgressDataType = "investigation_progress"
 )
 
-// Valid indicates whether the value is a known member of the InvestigationRuleDataAttributesStatus enum.
-func (e InvestigationRuleDataAttributesStatus) Valid() bool {
+// Valid indicates whether the value is a known member of the InvestigationProgressDataType enum.
+func (e InvestigationProgressDataType) Valid() bool {
 	switch e {
-	case InvestigationRuleDataAttributesStatusAutoRun:
-		return true
-	case InvestigationRuleDataAttributesStatusManual:
-		return true
-	case InvestigationRuleDataAttributesStatusPaused:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleDataType.
-const (
-	InvestigationRuleDataTypeInvestigationRules InvestigationRuleDataType = "investigation_rules"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleDataType enum.
-func (e InvestigationRuleDataType) Valid() bool {
-	switch e {
-	case InvestigationRuleDataTypeInvestigationRules:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleCreateDataAttributesConditionsOperator.
-const (
-	InvestigationRuleCreateDataAttributesConditionsOperatorContainsOneOf InvestigationRuleCreateDataAttributesConditionsOperator = "contains_one_of"
-	InvestigationRuleCreateDataAttributesConditionsOperatorIsNotOneOf    InvestigationRuleCreateDataAttributesConditionsOperator = "is_not_one_of"
-	InvestigationRuleCreateDataAttributesConditionsOperatorIsOneOf       InvestigationRuleCreateDataAttributesConditionsOperator = "is_one_of"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleCreateDataAttributesConditionsOperator enum.
-func (e InvestigationRuleCreateDataAttributesConditionsOperator) Valid() bool {
-	switch e {
-	case InvestigationRuleCreateDataAttributesConditionsOperatorContainsOneOf:
-		return true
-	case InvestigationRuleCreateDataAttributesConditionsOperatorIsNotOneOf:
-		return true
-	case InvestigationRuleCreateDataAttributesConditionsOperatorIsOneOf:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleCreateDataAttributesResourceType.
-const (
-	InvestigationRuleCreateDataAttributesResourceTypeAlert    InvestigationRuleCreateDataAttributesResourceType = "alert"
-	InvestigationRuleCreateDataAttributesResourceTypeIncident InvestigationRuleCreateDataAttributesResourceType = "incident"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleCreateDataAttributesResourceType enum.
-func (e InvestigationRuleCreateDataAttributesResourceType) Valid() bool {
-	switch e {
-	case InvestigationRuleCreateDataAttributesResourceTypeAlert:
-		return true
-	case InvestigationRuleCreateDataAttributesResourceTypeIncident:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleCreateDataAttributesStatus.
-const (
-	InvestigationRuleCreateDataAttributesStatusAutoRun InvestigationRuleCreateDataAttributesStatus = "auto_run"
-	InvestigationRuleCreateDataAttributesStatusManual  InvestigationRuleCreateDataAttributesStatus = "manual"
-	InvestigationRuleCreateDataAttributesStatusPaused  InvestigationRuleCreateDataAttributesStatus = "paused"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleCreateDataAttributesStatus enum.
-func (e InvestigationRuleCreateDataAttributesStatus) Valid() bool {
-	switch e {
-	case InvestigationRuleCreateDataAttributesStatusAutoRun:
-		return true
-	case InvestigationRuleCreateDataAttributesStatusManual:
-		return true
-	case InvestigationRuleCreateDataAttributesStatusPaused:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleCreateDataType.
-const (
-	InvestigationRuleCreateDataTypeInvestigationRules InvestigationRuleCreateDataType = "investigation_rules"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleCreateDataType enum.
-func (e InvestigationRuleCreateDataType) Valid() bool {
-	switch e {
-	case InvestigationRuleCreateDataTypeInvestigationRules:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleListDataAttributesConditionsOperator.
-const (
-	InvestigationRuleListDataAttributesConditionsOperatorContainsOneOf InvestigationRuleListDataAttributesConditionsOperator = "contains_one_of"
-	InvestigationRuleListDataAttributesConditionsOperatorIsNotOneOf    InvestigationRuleListDataAttributesConditionsOperator = "is_not_one_of"
-	InvestigationRuleListDataAttributesConditionsOperatorIsOneOf       InvestigationRuleListDataAttributesConditionsOperator = "is_one_of"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleListDataAttributesConditionsOperator enum.
-func (e InvestigationRuleListDataAttributesConditionsOperator) Valid() bool {
-	switch e {
-	case InvestigationRuleListDataAttributesConditionsOperatorContainsOneOf:
-		return true
-	case InvestigationRuleListDataAttributesConditionsOperatorIsNotOneOf:
-		return true
-	case InvestigationRuleListDataAttributesConditionsOperatorIsOneOf:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleListDataAttributesResourceType.
-const (
-	InvestigationRuleListDataAttributesResourceTypeAlert    InvestigationRuleListDataAttributesResourceType = "alert"
-	InvestigationRuleListDataAttributesResourceTypeIncident InvestigationRuleListDataAttributesResourceType = "incident"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleListDataAttributesResourceType enum.
-func (e InvestigationRuleListDataAttributesResourceType) Valid() bool {
-	switch e {
-	case InvestigationRuleListDataAttributesResourceTypeAlert:
-		return true
-	case InvestigationRuleListDataAttributesResourceTypeIncident:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleListDataAttributesStatus.
-const (
-	InvestigationRuleListDataAttributesStatusAutoRun InvestigationRuleListDataAttributesStatus = "auto_run"
-	InvestigationRuleListDataAttributesStatusManual  InvestigationRuleListDataAttributesStatus = "manual"
-	InvestigationRuleListDataAttributesStatusPaused  InvestigationRuleListDataAttributesStatus = "paused"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleListDataAttributesStatus enum.
-func (e InvestigationRuleListDataAttributesStatus) Valid() bool {
-	switch e {
-	case InvestigationRuleListDataAttributesStatusAutoRun:
-		return true
-	case InvestigationRuleListDataAttributesStatusManual:
-		return true
-	case InvestigationRuleListDataAttributesStatusPaused:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleListDataType.
-const (
-	InvestigationRuleListDataTypeInvestigationRules InvestigationRuleListDataType = "investigation_rules"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleListDataType enum.
-func (e InvestigationRuleListDataType) Valid() bool {
-	switch e {
-	case InvestigationRuleListDataTypeInvestigationRules:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleUpdateDataAttributesConditionsOperator.
-const (
-	InvestigationRuleUpdateDataAttributesConditionsOperatorContainsOneOf InvestigationRuleUpdateDataAttributesConditionsOperator = "contains_one_of"
-	InvestigationRuleUpdateDataAttributesConditionsOperatorIsNotOneOf    InvestigationRuleUpdateDataAttributesConditionsOperator = "is_not_one_of"
-	InvestigationRuleUpdateDataAttributesConditionsOperatorIsOneOf       InvestigationRuleUpdateDataAttributesConditionsOperator = "is_one_of"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleUpdateDataAttributesConditionsOperator enum.
-func (e InvestigationRuleUpdateDataAttributesConditionsOperator) Valid() bool {
-	switch e {
-	case InvestigationRuleUpdateDataAttributesConditionsOperatorContainsOneOf:
-		return true
-	case InvestigationRuleUpdateDataAttributesConditionsOperatorIsNotOneOf:
-		return true
-	case InvestigationRuleUpdateDataAttributesConditionsOperatorIsOneOf:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleUpdateDataAttributesResourceType.
-const (
-	InvestigationRuleUpdateDataAttributesResourceTypeAlert    InvestigationRuleUpdateDataAttributesResourceType = "alert"
-	InvestigationRuleUpdateDataAttributesResourceTypeIncident InvestigationRuleUpdateDataAttributesResourceType = "incident"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleUpdateDataAttributesResourceType enum.
-func (e InvestigationRuleUpdateDataAttributesResourceType) Valid() bool {
-	switch e {
-	case InvestigationRuleUpdateDataAttributesResourceTypeAlert:
-		return true
-	case InvestigationRuleUpdateDataAttributesResourceTypeIncident:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleUpdateDataAttributesStatus.
-const (
-	InvestigationRuleUpdateDataAttributesStatusAutoRun InvestigationRuleUpdateDataAttributesStatus = "auto_run"
-	InvestigationRuleUpdateDataAttributesStatusManual  InvestigationRuleUpdateDataAttributesStatus = "manual"
-	InvestigationRuleUpdateDataAttributesStatusPaused  InvestigationRuleUpdateDataAttributesStatus = "paused"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleUpdateDataAttributesStatus enum.
-func (e InvestigationRuleUpdateDataAttributesStatus) Valid() bool {
-	switch e {
-	case InvestigationRuleUpdateDataAttributesStatusAutoRun:
-		return true
-	case InvestigationRuleUpdateDataAttributesStatusManual:
-		return true
-	case InvestigationRuleUpdateDataAttributesStatusPaused:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for InvestigationRuleUpdateDataType.
-const (
-	InvestigationRuleUpdateDataTypeInvestigationRules InvestigationRuleUpdateDataType = "investigation_rules"
-)
-
-// Valid indicates whether the value is a known member of the InvestigationRuleUpdateDataType enum.
-func (e InvestigationRuleUpdateDataType) Valid() bool {
-	switch e {
-	case InvestigationRuleUpdateDataTypeInvestigationRules:
+	case InvestigationProgressDataTypeInvestigationProgress:
 		return true
 	default:
 		return false
@@ -16136,24 +15488,6 @@ func (e LiveCallRouterEscalationPolicyTriggerParamsType) Valid() bool {
 	case LiveCallRouterEscalationPolicyTriggerParamsTypeGroup:
 		return true
 	case LiveCallRouterEscalationPolicyTriggerParamsTypeService:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for LiveCallRouterEscalationTiming.
-const (
-	LiveCallRouterEscalationTimingEscalationPolicy LiveCallRouterEscalationTiming = "escalation_policy"
-	LiveCallRouterEscalationTimingLcrOverride      LiveCallRouterEscalationTiming = "lcr_override"
-)
-
-// Valid indicates whether the value is a known member of the LiveCallRouterEscalationTiming enum.
-func (e LiveCallRouterEscalationTiming) Valid() bool {
-	switch e {
-	case LiveCallRouterEscalationTimingEscalationPolicy:
-		return true
-	case LiveCallRouterEscalationTimingLcrOverride:
 		return true
 	default:
 		return false
@@ -16459,12 +15793,9 @@ func (e NewAiAutomationDataAttributesDestinationKind) Valid() bool {
 
 // Defines values for NewAiAutomationDataAttributesDestinationSlackTarget.
 const (
-	NewAiAutomationDataAttributesDestinationSlackTargetChannel            NewAiAutomationDataAttributesDestinationSlackTarget = "channel"
-	NewAiAutomationDataAttributesDestinationSlackTargetDirectMessageAsker NewAiAutomationDataAttributesDestinationSlackTarget = "direct_message_asker"
-	NewAiAutomationDataAttributesDestinationSlackTargetDirectMessageRole  NewAiAutomationDataAttributesDestinationSlackTarget = "direct_message_role"
-	NewAiAutomationDataAttributesDestinationSlackTargetIncidentChannel    NewAiAutomationDataAttributesDestinationSlackTarget = "incident_channel"
-	NewAiAutomationDataAttributesDestinationSlackTargetIncidentThread     NewAiAutomationDataAttributesDestinationSlackTarget = "incident_thread"
-	NewAiAutomationDataAttributesDestinationSlackTargetTriggerThread      NewAiAutomationDataAttributesDestinationSlackTarget = "trigger_thread"
+	NewAiAutomationDataAttributesDestinationSlackTargetChannel         NewAiAutomationDataAttributesDestinationSlackTarget = "channel"
+	NewAiAutomationDataAttributesDestinationSlackTargetIncidentChannel NewAiAutomationDataAttributesDestinationSlackTarget = "incident_channel"
+	NewAiAutomationDataAttributesDestinationSlackTargetTriggerThread   NewAiAutomationDataAttributesDestinationSlackTarget = "trigger_thread"
 )
 
 // Valid indicates whether the value is a known member of the NewAiAutomationDataAttributesDestinationSlackTarget enum.
@@ -16472,13 +15803,7 @@ func (e NewAiAutomationDataAttributesDestinationSlackTarget) Valid() bool {
 	switch e {
 	case NewAiAutomationDataAttributesDestinationSlackTargetChannel:
 		return true
-	case NewAiAutomationDataAttributesDestinationSlackTargetDirectMessageAsker:
-		return true
-	case NewAiAutomationDataAttributesDestinationSlackTargetDirectMessageRole:
-		return true
 	case NewAiAutomationDataAttributesDestinationSlackTargetIncidentChannel:
-		return true
-	case NewAiAutomationDataAttributesDestinationSlackTargetIncidentThread:
 		return true
 	case NewAiAutomationDataAttributesDestinationSlackTargetTriggerThread:
 		return true
@@ -16876,16 +16201,11 @@ func (e NewAlertDataAttributesNoise) Valid() bool {
 
 // Defines values for NewAlertDataAttributesNotificationTargetType.
 const (
-	NewAlertDataAttributesNotificationTargetTypeEscalationPolicy                     NewAlertDataAttributesNotificationTargetType = "EscalationPolicy"
-	NewAlertDataAttributesNotificationTargetTypeFunctionality                        NewAlertDataAttributesNotificationTargetType = "Functionality"
-	NewAlertDataAttributesNotificationTargetTypeGroup                                NewAlertDataAttributesNotificationTargetType = "Group"
-	NewAlertDataAttributesNotificationTargetTypeIntegrationsGoogleChatSpace          NewAlertDataAttributesNotificationTargetType = "Integrations::GoogleChat::Space"
-	NewAlertDataAttributesNotificationTargetTypeIntegrationsMicrosoftTeamsChannel    NewAlertDataAttributesNotificationTargetType = "Integrations::MicrosoftTeams::Channel"
-	NewAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountChannel      NewAlertDataAttributesNotificationTargetType = "Integrations::SlackAccount::Channel"
-	NewAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountSlackChannel NewAlertDataAttributesNotificationTargetType = "Integrations::SlackAccount::SlackChannel"
-	NewAlertDataAttributesNotificationTargetTypeService                              NewAlertDataAttributesNotificationTargetType = "Service"
-	NewAlertDataAttributesNotificationTargetTypeTeam                                 NewAlertDataAttributesNotificationTargetType = "Team"
-	NewAlertDataAttributesNotificationTargetTypeUser                                 NewAlertDataAttributesNotificationTargetType = "User"
+	NewAlertDataAttributesNotificationTargetTypeEscalationPolicy NewAlertDataAttributesNotificationTargetType = "EscalationPolicy"
+	NewAlertDataAttributesNotificationTargetTypeFunctionality    NewAlertDataAttributesNotificationTargetType = "Functionality"
+	NewAlertDataAttributesNotificationTargetTypeGroup            NewAlertDataAttributesNotificationTargetType = "Group"
+	NewAlertDataAttributesNotificationTargetTypeService          NewAlertDataAttributesNotificationTargetType = "Service"
+	NewAlertDataAttributesNotificationTargetTypeUser             NewAlertDataAttributesNotificationTargetType = "User"
 )
 
 // Valid indicates whether the value is a known member of the NewAlertDataAttributesNotificationTargetType enum.
@@ -16897,17 +16217,7 @@ func (e NewAlertDataAttributesNotificationTargetType) Valid() bool {
 		return true
 	case NewAlertDataAttributesNotificationTargetTypeGroup:
 		return true
-	case NewAlertDataAttributesNotificationTargetTypeIntegrationsGoogleChatSpace:
-		return true
-	case NewAlertDataAttributesNotificationTargetTypeIntegrationsMicrosoftTeamsChannel:
-		return true
-	case NewAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountChannel:
-		return true
-	case NewAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountSlackChannel:
-		return true
 	case NewAlertDataAttributesNotificationTargetTypeService:
-		return true
-	case NewAlertDataAttributesNotificationTargetTypeTeam:
 		return true
 	case NewAlertDataAttributesNotificationTargetTypeUser:
 		return true
@@ -16918,16 +16228,11 @@ func (e NewAlertDataAttributesNotificationTargetType) Valid() bool {
 
 // Defines values for NewAlertDataAttributesNotificationTargetsType.
 const (
-	NewAlertDataAttributesNotificationTargetsTypeEscalationPolicy                     NewAlertDataAttributesNotificationTargetsType = "EscalationPolicy"
-	NewAlertDataAttributesNotificationTargetsTypeFunctionality                        NewAlertDataAttributesNotificationTargetsType = "Functionality"
-	NewAlertDataAttributesNotificationTargetsTypeGroup                                NewAlertDataAttributesNotificationTargetsType = "Group"
-	NewAlertDataAttributesNotificationTargetsTypeIntegrationsGoogleChatSpace          NewAlertDataAttributesNotificationTargetsType = "Integrations::GoogleChat::Space"
-	NewAlertDataAttributesNotificationTargetsTypeIntegrationsMicrosoftTeamsChannel    NewAlertDataAttributesNotificationTargetsType = "Integrations::MicrosoftTeams::Channel"
-	NewAlertDataAttributesNotificationTargetsTypeIntegrationsSlackAccountChannel      NewAlertDataAttributesNotificationTargetsType = "Integrations::SlackAccount::Channel"
-	NewAlertDataAttributesNotificationTargetsTypeIntegrationsSlackAccountSlackChannel NewAlertDataAttributesNotificationTargetsType = "Integrations::SlackAccount::SlackChannel"
-	NewAlertDataAttributesNotificationTargetsTypeService                              NewAlertDataAttributesNotificationTargetsType = "Service"
-	NewAlertDataAttributesNotificationTargetsTypeTeam                                 NewAlertDataAttributesNotificationTargetsType = "Team"
-	NewAlertDataAttributesNotificationTargetsTypeUser                                 NewAlertDataAttributesNotificationTargetsType = "User"
+	NewAlertDataAttributesNotificationTargetsTypeEscalationPolicy NewAlertDataAttributesNotificationTargetsType = "EscalationPolicy"
+	NewAlertDataAttributesNotificationTargetsTypeFunctionality    NewAlertDataAttributesNotificationTargetsType = "Functionality"
+	NewAlertDataAttributesNotificationTargetsTypeGroup            NewAlertDataAttributesNotificationTargetsType = "Group"
+	NewAlertDataAttributesNotificationTargetsTypeService          NewAlertDataAttributesNotificationTargetsType = "Service"
+	NewAlertDataAttributesNotificationTargetsTypeUser             NewAlertDataAttributesNotificationTargetsType = "User"
 )
 
 // Valid indicates whether the value is a known member of the NewAlertDataAttributesNotificationTargetsType enum.
@@ -16939,17 +16244,7 @@ func (e NewAlertDataAttributesNotificationTargetsType) Valid() bool {
 		return true
 	case NewAlertDataAttributesNotificationTargetsTypeGroup:
 		return true
-	case NewAlertDataAttributesNotificationTargetsTypeIntegrationsGoogleChatSpace:
-		return true
-	case NewAlertDataAttributesNotificationTargetsTypeIntegrationsMicrosoftTeamsChannel:
-		return true
-	case NewAlertDataAttributesNotificationTargetsTypeIntegrationsSlackAccountChannel:
-		return true
-	case NewAlertDataAttributesNotificationTargetsTypeIntegrationsSlackAccountSlackChannel:
-		return true
 	case NewAlertDataAttributesNotificationTargetsTypeService:
-		return true
-	case NewAlertDataAttributesNotificationTargetsTypeTeam:
 		return true
 	case NewAlertDataAttributesNotificationTargetsTypeUser:
 		return true
@@ -17309,33 +16604,6 @@ func (e NewAlertRouteDataAttributesRulesDestinationsCatalogType) Valid() bool {
 	case NewAlertRouteDataAttributesRulesDestinationsCatalogTypeGroup:
 		return true
 	case NewAlertRouteDataAttributesRulesDestinationsCatalogTypeService:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType.
-const (
-	NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeCatalogEntity    NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "CatalogEntity"
-	NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeEscalationPolicy NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "EscalationPolicy"
-	NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeFunctionality    NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Functionality"
-	NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeGroup            NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Group"
-	NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeService          NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Service"
-)
-
-// Valid indicates whether the value is a known member of the NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType enum.
-func (e NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType) Valid() bool {
-	switch e {
-	case NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeCatalogEntity:
-		return true
-	case NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeEscalationPolicy:
-		return true
-	case NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeFunctionality:
-		return true
-	case NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeGroup:
-		return true
-	case NewAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeService:
 		return true
 	default:
 		return false
@@ -17808,7 +17076,6 @@ const (
 	NewAlertsSourceDataAttributesSourceTypeChronosphere   NewAlertsSourceDataAttributesSourceType = "chronosphere"
 	NewAlertsSourceDataAttributesSourceTypeCloudWatch     NewAlertsSourceDataAttributesSourceType = "cloud_watch"
 	NewAlertsSourceDataAttributesSourceTypeCloudflare     NewAlertsSourceDataAttributesSourceType = "cloudflare"
-	NewAlertsSourceDataAttributesSourceTypeCrowdstrike    NewAlertsSourceDataAttributesSourceType = "crowdstrike"
 	NewAlertsSourceDataAttributesSourceTypeDatadog        NewAlertsSourceDataAttributesSourceType = "datadog"
 	NewAlertsSourceDataAttributesSourceTypeDynatrace      NewAlertsSourceDataAttributesSourceType = "dynatrace"
 	NewAlertsSourceDataAttributesSourceTypeEmail          NewAlertsSourceDataAttributesSourceType = "email"
@@ -17816,7 +17083,6 @@ const (
 	NewAlertsSourceDataAttributesSourceTypeGoogleCloud    NewAlertsSourceDataAttributesSourceType = "google_cloud"
 	NewAlertsSourceDataAttributesSourceTypeGrafana        NewAlertsSourceDataAttributesSourceType = "grafana"
 	NewAlertsSourceDataAttributesSourceTypeHoneycomb      NewAlertsSourceDataAttributesSourceType = "honeycomb"
-	NewAlertsSourceDataAttributesSourceTypeKibana         NewAlertsSourceDataAttributesSourceType = "kibana"
 	NewAlertsSourceDataAttributesSourceTypeMonteCarlo     NewAlertsSourceDataAttributesSourceType = "monte_carlo"
 	NewAlertsSourceDataAttributesSourceTypeNagios         NewAlertsSourceDataAttributesSourceType = "nagios"
 	NewAlertsSourceDataAttributesSourceTypeNewRelic       NewAlertsSourceDataAttributesSourceType = "new_relic"
@@ -17850,8 +17116,6 @@ func (e NewAlertsSourceDataAttributesSourceType) Valid() bool {
 		return true
 	case NewAlertsSourceDataAttributesSourceTypeCloudflare:
 		return true
-	case NewAlertsSourceDataAttributesSourceTypeCrowdstrike:
-		return true
 	case NewAlertsSourceDataAttributesSourceTypeDatadog:
 		return true
 	case NewAlertsSourceDataAttributesSourceTypeDynatrace:
@@ -17865,8 +17129,6 @@ func (e NewAlertsSourceDataAttributesSourceType) Valid() bool {
 	case NewAlertsSourceDataAttributesSourceTypeGrafana:
 		return true
 	case NewAlertsSourceDataAttributesSourceTypeHoneycomb:
-		return true
-	case NewAlertsSourceDataAttributesSourceTypeKibana:
 		return true
 	case NewAlertsSourceDataAttributesSourceTypeMonteCarlo:
 		return true
@@ -18312,8 +17574,6 @@ const (
 	NewCatalogFieldDataAttributesKindIncidentType  NewCatalogFieldDataAttributesKind = "incident_type"
 	NewCatalogFieldDataAttributesKindReference     NewCatalogFieldDataAttributesKind = "reference"
 	NewCatalogFieldDataAttributesKindService       NewCatalogFieldDataAttributesKind = "service"
-	NewCatalogFieldDataAttributesKindSlackAlias    NewCatalogFieldDataAttributesKind = "slack_alias"
-	NewCatalogFieldDataAttributesKindSlackChannel  NewCatalogFieldDataAttributesKind = "slack_channel"
 	NewCatalogFieldDataAttributesKindText          NewCatalogFieldDataAttributesKind = "text"
 	NewCatalogFieldDataAttributesKindUser          NewCatalogFieldDataAttributesKind = "user"
 )
@@ -18336,10 +17596,6 @@ func (e NewCatalogFieldDataAttributesKind) Valid() bool {
 	case NewCatalogFieldDataAttributesKindReference:
 		return true
 	case NewCatalogFieldDataAttributesKindService:
-		return true
-	case NewCatalogFieldDataAttributesKindSlackAlias:
-		return true
-	case NewCatalogFieldDataAttributesKindSlackChannel:
 		return true
 	case NewCatalogFieldDataAttributesKindText:
 		return true
@@ -18408,8 +17664,6 @@ const (
 	NewCatalogPropertyDataAttributesKindIncidentType  NewCatalogPropertyDataAttributesKind = "incident_type"
 	NewCatalogPropertyDataAttributesKindReference     NewCatalogPropertyDataAttributesKind = "reference"
 	NewCatalogPropertyDataAttributesKindService       NewCatalogPropertyDataAttributesKind = "service"
-	NewCatalogPropertyDataAttributesKindSlackAlias    NewCatalogPropertyDataAttributesKind = "slack_alias"
-	NewCatalogPropertyDataAttributesKindSlackChannel  NewCatalogPropertyDataAttributesKind = "slack_channel"
 	NewCatalogPropertyDataAttributesKindText          NewCatalogPropertyDataAttributesKind = "text"
 	NewCatalogPropertyDataAttributesKindUser          NewCatalogPropertyDataAttributesKind = "user"
 )
@@ -18432,10 +17686,6 @@ func (e NewCatalogPropertyDataAttributesKind) Valid() bool {
 	case NewCatalogPropertyDataAttributesKindReference:
 		return true
 	case NewCatalogPropertyDataAttributesKindService:
-		return true
-	case NewCatalogPropertyDataAttributesKindSlackAlias:
-		return true
-	case NewCatalogPropertyDataAttributesKindSlackChannel:
 		return true
 	case NewCatalogPropertyDataAttributesKindText:
 		return true
@@ -19068,7 +18318,6 @@ const (
 	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaChicago              NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Chicago"
 	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaChihuahua            NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Chihuahua"
 	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaDenver               NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Denver"
-	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaEdmonton             NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Edmonton"
 	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaGuatemala            NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Guatemala"
 	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaGuyana               NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Guyana"
 	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaHalifax              NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Halifax"
@@ -19092,7 +18341,6 @@ const (
 	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaStJohns              NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/St_Johns"
 	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaTijuana              NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Tijuana"
 	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaVancouver            NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Vancouver"
-	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaWinnipeg             NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Winnipeg"
 	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericanSamoa               NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "American Samoa"
 	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmsterdam                   NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "Amsterdam"
 	NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneArizona                     NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "Arizona"
@@ -19402,8 +18650,6 @@ func (e NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone) 
 		return true
 	case NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaDenver:
 		return true
-	case NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaEdmonton:
-		return true
 	case NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaGuatemala:
 		return true
 	case NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaGuyana:
@@ -19449,8 +18695,6 @@ func (e NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone) 
 	case NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaTijuana:
 		return true
 	case NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaVancouver:
-		return true
-	case NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaWinnipeg:
 		return true
 	case NewEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericanSamoa:
 		return true
@@ -20151,7 +19395,6 @@ const (
 	NewEscalationPathDataAttributesRulesTimeZoneAmericaChicago              NewEscalationPathDataAttributesRulesTimeZone = "America/Chicago"
 	NewEscalationPathDataAttributesRulesTimeZoneAmericaChihuahua            NewEscalationPathDataAttributesRulesTimeZone = "America/Chihuahua"
 	NewEscalationPathDataAttributesRulesTimeZoneAmericaDenver               NewEscalationPathDataAttributesRulesTimeZone = "America/Denver"
-	NewEscalationPathDataAttributesRulesTimeZoneAmericaEdmonton             NewEscalationPathDataAttributesRulesTimeZone = "America/Edmonton"
 	NewEscalationPathDataAttributesRulesTimeZoneAmericaGuatemala            NewEscalationPathDataAttributesRulesTimeZone = "America/Guatemala"
 	NewEscalationPathDataAttributesRulesTimeZoneAmericaGuyana               NewEscalationPathDataAttributesRulesTimeZone = "America/Guyana"
 	NewEscalationPathDataAttributesRulesTimeZoneAmericaHalifax              NewEscalationPathDataAttributesRulesTimeZone = "America/Halifax"
@@ -20175,7 +19418,6 @@ const (
 	NewEscalationPathDataAttributesRulesTimeZoneAmericaStJohns              NewEscalationPathDataAttributesRulesTimeZone = "America/St_Johns"
 	NewEscalationPathDataAttributesRulesTimeZoneAmericaTijuana              NewEscalationPathDataAttributesRulesTimeZone = "America/Tijuana"
 	NewEscalationPathDataAttributesRulesTimeZoneAmericaVancouver            NewEscalationPathDataAttributesRulesTimeZone = "America/Vancouver"
-	NewEscalationPathDataAttributesRulesTimeZoneAmericaWinnipeg             NewEscalationPathDataAttributesRulesTimeZone = "America/Winnipeg"
 	NewEscalationPathDataAttributesRulesTimeZoneAmericanSamoa               NewEscalationPathDataAttributesRulesTimeZone = "American Samoa"
 	NewEscalationPathDataAttributesRulesTimeZoneAmsterdam                   NewEscalationPathDataAttributesRulesTimeZone = "Amsterdam"
 	NewEscalationPathDataAttributesRulesTimeZoneArizona                     NewEscalationPathDataAttributesRulesTimeZone = "Arizona"
@@ -20485,8 +19727,6 @@ func (e NewEscalationPathDataAttributesRulesTimeZone) Valid() bool {
 		return true
 	case NewEscalationPathDataAttributesRulesTimeZoneAmericaDenver:
 		return true
-	case NewEscalationPathDataAttributesRulesTimeZoneAmericaEdmonton:
-		return true
 	case NewEscalationPathDataAttributesRulesTimeZoneAmericaGuatemala:
 		return true
 	case NewEscalationPathDataAttributesRulesTimeZoneAmericaGuyana:
@@ -20532,8 +19772,6 @@ func (e NewEscalationPathDataAttributesRulesTimeZone) Valid() bool {
 	case NewEscalationPathDataAttributesRulesTimeZoneAmericaTijuana:
 		return true
 	case NewEscalationPathDataAttributesRulesTimeZoneAmericaVancouver:
-		return true
-	case NewEscalationPathDataAttributesRulesTimeZoneAmericaWinnipeg:
 		return true
 	case NewEscalationPathDataAttributesRulesTimeZoneAmericanSamoa:
 		return true
@@ -21090,7 +20328,6 @@ const (
 	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaChicago              NewEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Chicago"
 	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaChihuahua            NewEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Chihuahua"
 	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaDenver               NewEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Denver"
-	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaEdmonton             NewEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Edmonton"
 	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaGuatemala            NewEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Guatemala"
 	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaGuyana               NewEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Guyana"
 	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaHalifax              NewEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Halifax"
@@ -21114,7 +20351,6 @@ const (
 	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaStJohns              NewEscalationPathDataAttributesTimeRestrictionTimeZone = "America/St_Johns"
 	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaTijuana              NewEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Tijuana"
 	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaVancouver            NewEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Vancouver"
-	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaWinnipeg             NewEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Winnipeg"
 	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericanSamoa               NewEscalationPathDataAttributesTimeRestrictionTimeZone = "American Samoa"
 	NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmsterdam                   NewEscalationPathDataAttributesTimeRestrictionTimeZone = "Amsterdam"
 	NewEscalationPathDataAttributesTimeRestrictionTimeZoneArizona                     NewEscalationPathDataAttributesTimeRestrictionTimeZone = "Arizona"
@@ -21424,8 +20660,6 @@ func (e NewEscalationPathDataAttributesTimeRestrictionTimeZone) Valid() bool {
 		return true
 	case NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaDenver:
 		return true
-	case NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaEdmonton:
-		return true
 	case NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaGuatemala:
 		return true
 	case NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaGuyana:
@@ -21471,8 +20705,6 @@ func (e NewEscalationPathDataAttributesTimeRestrictionTimeZone) Valid() bool {
 	case NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaTijuana:
 		return true
 	case NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaVancouver:
-		return true
-	case NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaWinnipeg:
 		return true
 	case NewEscalationPathDataAttributesTimeRestrictionTimeZoneAmericanSamoa:
 		return true
@@ -22143,7 +21375,6 @@ const (
 	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaChicago              NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Chicago"
 	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaChihuahua            NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Chihuahua"
 	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaDenver               NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Denver"
-	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaEdmonton             NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Edmonton"
 	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaGuatemala            NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Guatemala"
 	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaGuyana               NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Guyana"
 	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaHalifax              NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Halifax"
@@ -22167,7 +21398,6 @@ const (
 	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaStJohns              NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/St_Johns"
 	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaTijuana              NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Tijuana"
 	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaVancouver            NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Vancouver"
-	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaWinnipeg             NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Winnipeg"
 	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericanSamoa               NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "American Samoa"
 	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmsterdam                   NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "Amsterdam"
 	NewEscalationPolicyDataAttributesBusinessHoursTimeZoneArizona                     NewEscalationPolicyDataAttributesBusinessHoursTimeZone = "Arizona"
@@ -22477,8 +21707,6 @@ func (e NewEscalationPolicyDataAttributesBusinessHoursTimeZone) Valid() bool {
 		return true
 	case NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaDenver:
 		return true
-	case NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaEdmonton:
-		return true
 	case NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaGuatemala:
 		return true
 	case NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaGuyana:
@@ -22524,8 +21752,6 @@ func (e NewEscalationPolicyDataAttributesBusinessHoursTimeZone) Valid() bool {
 	case NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaTijuana:
 		return true
 	case NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaVancouver:
-		return true
-	case NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaWinnipeg:
 		return true
 	case NewEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericanSamoa:
 		return true
@@ -24491,24 +23717,6 @@ func (e NewLiveCallRouterDataAttributesEscalationPolicyTriggerParamsType) Valid(
 	}
 }
 
-// Defines values for NewLiveCallRouterDataAttributesEscalationTiming.
-const (
-	NewLiveCallRouterDataAttributesEscalationTimingEscalationPolicy NewLiveCallRouterDataAttributesEscalationTiming = "escalation_policy"
-	NewLiveCallRouterDataAttributesEscalationTimingLcrOverride      NewLiveCallRouterDataAttributesEscalationTiming = "lcr_override"
-)
-
-// Valid indicates whether the value is a known member of the NewLiveCallRouterDataAttributesEscalationTiming enum.
-func (e NewLiveCallRouterDataAttributesEscalationTiming) Valid() bool {
-	switch e {
-	case NewLiveCallRouterDataAttributesEscalationTimingEscalationPolicy:
-		return true
-	case NewLiveCallRouterDataAttributesEscalationTimingLcrOverride:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for NewLiveCallRouterDataAttributesKind.
 const (
 	NewLiveCallRouterDataAttributesKindLive      NewLiveCallRouterDataAttributesKind = "live"
@@ -24629,42 +23837,6 @@ const (
 func (e NewOnCallPayReportDataType) Valid() bool {
 	switch e {
 	case NewOnCallPayReportDataTypeOnCallPayReports:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for NewOnCallRoleDataAttributesAiConnectorsPermissions.
-const (
-	NewOnCallRoleDataAttributesAiConnectorsPermissionsManage NewOnCallRoleDataAttributesAiConnectorsPermissions = "manage"
-	NewOnCallRoleDataAttributesAiConnectorsPermissionsRead   NewOnCallRoleDataAttributesAiConnectorsPermissions = "read"
-)
-
-// Valid indicates whether the value is a known member of the NewOnCallRoleDataAttributesAiConnectorsPermissions enum.
-func (e NewOnCallRoleDataAttributesAiConnectorsPermissions) Valid() bool {
-	switch e {
-	case NewOnCallRoleDataAttributesAiConnectorsPermissionsManage:
-		return true
-	case NewOnCallRoleDataAttributesAiConnectorsPermissionsRead:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for NewOnCallRoleDataAttributesAiInvestigationsPermissions.
-const (
-	NewOnCallRoleDataAttributesAiInvestigationsPermissionsRead NewOnCallRoleDataAttributesAiInvestigationsPermissions = "read"
-	NewOnCallRoleDataAttributesAiInvestigationsPermissionsRun  NewOnCallRoleDataAttributesAiInvestigationsPermissions = "run"
-)
-
-// Valid indicates whether the value is a known member of the NewOnCallRoleDataAttributesAiInvestigationsPermissions enum.
-func (e NewOnCallRoleDataAttributesAiInvestigationsPermissions) Valid() bool {
-	switch e {
-	case NewOnCallRoleDataAttributesAiInvestigationsPermissionsRead:
-		return true
-	case NewOnCallRoleDataAttributesAiInvestigationsPermissionsRun:
 		return true
 	default:
 		return false
@@ -25130,24 +24302,6 @@ func (e NewOnCallRoleDataAttributesOnCallRolesPermissions) Valid() bool {
 	}
 }
 
-// Defines values for NewOnCallRoleDataAttributesPayCalculatorPermissions.
-const (
-	NewOnCallRoleDataAttributesPayCalculatorPermissionsManage NewOnCallRoleDataAttributesPayCalculatorPermissions = "manage"
-	NewOnCallRoleDataAttributesPayCalculatorPermissionsRead   NewOnCallRoleDataAttributesPayCalculatorPermissions = "read"
-)
-
-// Valid indicates whether the value is a known member of the NewOnCallRoleDataAttributesPayCalculatorPermissions enum.
-func (e NewOnCallRoleDataAttributesPayCalculatorPermissions) Valid() bool {
-	switch e {
-	case NewOnCallRoleDataAttributesPayCalculatorPermissionsManage:
-		return true
-	case NewOnCallRoleDataAttributesPayCalculatorPermissionsRead:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for NewOnCallRoleDataAttributesScheduleOverridePermissions.
 const (
 	NewOnCallRoleDataAttributesScheduleOverridePermissionsCreate NewOnCallRoleDataAttributesScheduleOverridePermissions = "create"
@@ -25485,7 +24639,6 @@ func (e NewRetrospectiveStepDataType) Valid() bool {
 const (
 	NewRoleDataAttributesAiAutomationsPermissionsManage NewRoleDataAttributesAiAutomationsPermissions = "manage"
 	NewRoleDataAttributesAiAutomationsPermissionsRead   NewRoleDataAttributesAiAutomationsPermissions = "read"
-	NewRoleDataAttributesAiAutomationsPermissionsRun    NewRoleDataAttributesAiAutomationsPermissions = "run"
 )
 
 // Valid indicates whether the value is a known member of the NewRoleDataAttributesAiAutomationsPermissions enum.
@@ -25494,44 +24647,6 @@ func (e NewRoleDataAttributesAiAutomationsPermissions) Valid() bool {
 	case NewRoleDataAttributesAiAutomationsPermissionsManage:
 		return true
 	case NewRoleDataAttributesAiAutomationsPermissionsRead:
-		return true
-	case NewRoleDataAttributesAiAutomationsPermissionsRun:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for NewRoleDataAttributesAiConnectorsPermissions.
-const (
-	NewRoleDataAttributesAiConnectorsPermissionsManage NewRoleDataAttributesAiConnectorsPermissions = "manage"
-	NewRoleDataAttributesAiConnectorsPermissionsRead   NewRoleDataAttributesAiConnectorsPermissions = "read"
-)
-
-// Valid indicates whether the value is a known member of the NewRoleDataAttributesAiConnectorsPermissions enum.
-func (e NewRoleDataAttributesAiConnectorsPermissions) Valid() bool {
-	switch e {
-	case NewRoleDataAttributesAiConnectorsPermissionsManage:
-		return true
-	case NewRoleDataAttributesAiConnectorsPermissionsRead:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for NewRoleDataAttributesAiInvestigationsPermissions.
-const (
-	NewRoleDataAttributesAiInvestigationsPermissionsRead NewRoleDataAttributesAiInvestigationsPermissions = "read"
-	NewRoleDataAttributesAiInvestigationsPermissionsRun  NewRoleDataAttributesAiInvestigationsPermissions = "run"
-)
-
-// Valid indicates whether the value is a known member of the NewRoleDataAttributesAiInvestigationsPermissions enum.
-func (e NewRoleDataAttributesAiInvestigationsPermissions) Valid() bool {
-	switch e {
-	case NewRoleDataAttributesAiInvestigationsPermissionsRead:
-		return true
-	case NewRoleDataAttributesAiInvestigationsPermissionsRun:
 		return true
 	default:
 		return false
@@ -27143,42 +26258,6 @@ func (e NewStatusPageDataAttributesPublicationStatus) Valid() bool {
 	}
 }
 
-// Defines values for NewStatusPageDataAttributesSamlAccessRulesOperator.
-const (
-	NewStatusPageDataAttributesSamlAccessRulesOperatorEmailDomainIsAnyOf NewStatusPageDataAttributesSamlAccessRulesOperator = "email_domain_is_any_of"
-	NewStatusPageDataAttributesSamlAccessRulesOperatorIsAnyOf            NewStatusPageDataAttributesSamlAccessRulesOperator = "is_any_of"
-)
-
-// Valid indicates whether the value is a known member of the NewStatusPageDataAttributesSamlAccessRulesOperator enum.
-func (e NewStatusPageDataAttributesSamlAccessRulesOperator) Valid() bool {
-	switch e {
-	case NewStatusPageDataAttributesSamlAccessRulesOperatorEmailDomainIsAnyOf:
-		return true
-	case NewStatusPageDataAttributesSamlAccessRulesOperatorIsAnyOf:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for NewStatusPageDataAttributesSamlAccessRulesMatch.
-const (
-	NewStatusPageDataAttributesSamlAccessRulesMatchAll NewStatusPageDataAttributesSamlAccessRulesMatch = "all"
-	NewStatusPageDataAttributesSamlAccessRulesMatchAny NewStatusPageDataAttributesSamlAccessRulesMatch = "any"
-)
-
-// Valid indicates whether the value is a known member of the NewStatusPageDataAttributesSamlAccessRulesMatch enum.
-func (e NewStatusPageDataAttributesSamlAccessRulesMatch) Valid() bool {
-	switch e {
-	case NewStatusPageDataAttributesSamlAccessRulesMatchAll:
-		return true
-	case NewStatusPageDataAttributesSamlAccessRulesMatchAny:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for NewStatusPageDataAttributesSamlNameIdentifierFormat.
 const (
 	NewStatusPageDataAttributesSamlNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatEmailAddress NewStatusPageDataAttributesSamlNameIdentifierFormat = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
@@ -27317,45 +26396,6 @@ const (
 func (e NewStatusPageComponentGroupDataType) Valid() bool {
 	switch e {
 	case NewStatusPageComponentGroupDataTypeStatusPageComponentGroups:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormat.
-const (
-	NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatEmailAddress NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormat = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
-	NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatUnspecified  NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormat = "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified"
-	NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatPersistent   NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormat = "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
-	NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatTransient    NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormat = "urn:oasis:names:tc:SAML:2.0:nameid-format:transient"
-)
-
-// Valid indicates whether the value is a known member of the NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormat enum.
-func (e NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormat) Valid() bool {
-	switch e {
-	case NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatEmailAddress:
-		return true
-	case NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatUnspecified:
-		return true
-	case NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatPersistent:
-		return true
-	case NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatTransient:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for NewStatusPageSamlConfigurationDataType.
-const (
-	NewStatusPageSamlConfigurationDataTypeStatusPageSamlConfigurations NewStatusPageSamlConfigurationDataType = "status_page_saml_configurations"
-)
-
-// Valid indicates whether the value is a known member of the NewStatusPageSamlConfigurationDataType enum.
-func (e NewStatusPageSamlConfigurationDataType) Valid() bool {
-	switch e {
-	case NewStatusPageSamlConfigurationDataTypeStatusPageSamlConfigurations:
 		return true
 	default:
 		return false
@@ -27586,44 +26626,40 @@ func (e NewVerifiedDomainDataType) Valid() bool {
 
 // Defines values for NewWebhooksEndpointDataAttributesEventTypes.
 const (
-	NewWebhooksEndpointDataAttributesEventTypesAlertCreated                       NewWebhooksEndpointDataAttributesEventTypes = "alert.created"
-	NewWebhooksEndpointDataAttributesEventTypesAlertUpdated                       NewWebhooksEndpointDataAttributesEventTypes = "alert.updated"
-	NewWebhooksEndpointDataAttributesEventTypesAuditLogCreated                    NewWebhooksEndpointDataAttributesEventTypes = "audit_log.created"
-	NewWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunCanceled          NewWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.canceled"
-	NewWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunCompleted         NewWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.completed"
-	NewWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunFailed            NewWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.failed"
-	NewWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunQueued            NewWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.queued"
-	NewWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunStarted           NewWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.started"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentCancelled                  NewWebhooksEndpointDataAttributesEventTypes = "incident.cancelled"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentClosed                     NewWebhooksEndpointDataAttributesEventTypes = "incident.closed"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentCreated                    NewWebhooksEndpointDataAttributesEventTypes = "incident.created"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentCustomFieldUpdated         NewWebhooksEndpointDataAttributesEventTypes = "incident.custom_field.updated"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentDeleted                    NewWebhooksEndpointDataAttributesEventTypes = "incident.deleted"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentEventCreated               NewWebhooksEndpointDataAttributesEventTypes = "incident_event.created"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentEventDeleted               NewWebhooksEndpointDataAttributesEventTypes = "incident_event.deleted"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentEventUpdated               NewWebhooksEndpointDataAttributesEventTypes = "incident_event.updated"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentInTriage                   NewWebhooksEndpointDataAttributesEventTypes = "incident.in_triage"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentMitigated                  NewWebhooksEndpointDataAttributesEventTypes = "incident.mitigated"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentPostMortemCreated          NewWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.created"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentPostMortemDeleted          NewWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.deleted"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentPostMortemPublished        NewWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.published"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentPostMortemUpdated          NewWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.updated"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentResolved                   NewWebhooksEndpointDataAttributesEventTypes = "incident.resolved"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentRetrospectiveCompleted     NewWebhooksEndpointDataAttributesEventTypes = "incident.retrospective.completed"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentRetrospectiveStepCompleted NewWebhooksEndpointDataAttributesEventTypes = "incident_retrospective_step.completed"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentRetrospectiveStepUpdated   NewWebhooksEndpointDataAttributesEventTypes = "incident_retrospective_step.updated"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentScheduledCompleted         NewWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.completed"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentScheduledCreated           NewWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.created"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentScheduledDeleted           NewWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.deleted"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentScheduledInProgress        NewWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.in_progress"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentScheduledUpdated           NewWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.updated"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentStatusPageEventCreated     NewWebhooksEndpointDataAttributesEventTypes = "incident_status_page_event.created"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentStatusPageEventDeleted     NewWebhooksEndpointDataAttributesEventTypes = "incident_status_page_event.deleted"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentStatusPageEventUpdated     NewWebhooksEndpointDataAttributesEventTypes = "incident_status_page_event.updated"
-	NewWebhooksEndpointDataAttributesEventTypesIncidentUpdated                    NewWebhooksEndpointDataAttributesEventTypes = "incident.updated"
-	NewWebhooksEndpointDataAttributesEventTypesPulseCreated                       NewWebhooksEndpointDataAttributesEventTypes = "pulse.created"
-	NewWebhooksEndpointDataAttributesEventTypesShiftEnded                         NewWebhooksEndpointDataAttributesEventTypes = "shift.ended"
-	NewWebhooksEndpointDataAttributesEventTypesShiftStarted                       NewWebhooksEndpointDataAttributesEventTypes = "shift.started"
+	NewWebhooksEndpointDataAttributesEventTypesAlertCreated                   NewWebhooksEndpointDataAttributesEventTypes = "alert.created"
+	NewWebhooksEndpointDataAttributesEventTypesAlertUpdated                   NewWebhooksEndpointDataAttributesEventTypes = "alert.updated"
+	NewWebhooksEndpointDataAttributesEventTypesAuditLogCreated                NewWebhooksEndpointDataAttributesEventTypes = "audit_log.created"
+	NewWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunCanceled      NewWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.canceled"
+	NewWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunCompleted     NewWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.completed"
+	NewWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunFailed        NewWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.failed"
+	NewWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunQueued        NewWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.queued"
+	NewWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunStarted       NewWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.started"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentCancelled              NewWebhooksEndpointDataAttributesEventTypes = "incident.cancelled"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentCreated                NewWebhooksEndpointDataAttributesEventTypes = "incident.created"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentCustomFieldUpdated     NewWebhooksEndpointDataAttributesEventTypes = "incident.custom_field.updated"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentDeleted                NewWebhooksEndpointDataAttributesEventTypes = "incident.deleted"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentEventCreated           NewWebhooksEndpointDataAttributesEventTypes = "incident_event.created"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentEventDeleted           NewWebhooksEndpointDataAttributesEventTypes = "incident_event.deleted"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentEventUpdated           NewWebhooksEndpointDataAttributesEventTypes = "incident_event.updated"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentInTriage               NewWebhooksEndpointDataAttributesEventTypes = "incident.in_triage"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentMitigated              NewWebhooksEndpointDataAttributesEventTypes = "incident.mitigated"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentPostMortemCreated      NewWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.created"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentPostMortemDeleted      NewWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.deleted"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentPostMortemPublished    NewWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.published"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentPostMortemUpdated      NewWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.updated"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentResolved               NewWebhooksEndpointDataAttributesEventTypes = "incident.resolved"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentScheduledCompleted     NewWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.completed"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentScheduledCreated       NewWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.created"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentScheduledDeleted       NewWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.deleted"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentScheduledInProgress    NewWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.in_progress"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentScheduledUpdated       NewWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.updated"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentStatusPageEventCreated NewWebhooksEndpointDataAttributesEventTypes = "incident_status_page_event.created"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentStatusPageEventDeleted NewWebhooksEndpointDataAttributesEventTypes = "incident_status_page_event.deleted"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentStatusPageEventUpdated NewWebhooksEndpointDataAttributesEventTypes = "incident_status_page_event.updated"
+	NewWebhooksEndpointDataAttributesEventTypesIncidentUpdated                NewWebhooksEndpointDataAttributesEventTypes = "incident.updated"
+	NewWebhooksEndpointDataAttributesEventTypesPulseCreated                   NewWebhooksEndpointDataAttributesEventTypes = "pulse.created"
+	NewWebhooksEndpointDataAttributesEventTypesShiftEnded                     NewWebhooksEndpointDataAttributesEventTypes = "shift.ended"
+	NewWebhooksEndpointDataAttributesEventTypesShiftStarted                   NewWebhooksEndpointDataAttributesEventTypes = "shift.started"
 )
 
 // Valid indicates whether the value is a known member of the NewWebhooksEndpointDataAttributesEventTypes enum.
@@ -27646,8 +26682,6 @@ func (e NewWebhooksEndpointDataAttributesEventTypes) Valid() bool {
 	case NewWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunStarted:
 		return true
 	case NewWebhooksEndpointDataAttributesEventTypesIncidentCancelled:
-		return true
-	case NewWebhooksEndpointDataAttributesEventTypesIncidentClosed:
 		return true
 	case NewWebhooksEndpointDataAttributesEventTypesIncidentCreated:
 		return true
@@ -27674,12 +26708,6 @@ func (e NewWebhooksEndpointDataAttributesEventTypes) Valid() bool {
 	case NewWebhooksEndpointDataAttributesEventTypesIncidentPostMortemUpdated:
 		return true
 	case NewWebhooksEndpointDataAttributesEventTypesIncidentResolved:
-		return true
-	case NewWebhooksEndpointDataAttributesEventTypesIncidentRetrospectiveCompleted:
-		return true
-	case NewWebhooksEndpointDataAttributesEventTypesIncidentRetrospectiveStepCompleted:
-		return true
-	case NewWebhooksEndpointDataAttributesEventTypesIncidentRetrospectiveStepUpdated:
 		return true
 	case NewWebhooksEndpointDataAttributesEventTypesIncidentScheduledCompleted:
 		return true
@@ -28157,42 +27185,6 @@ func (e OnCallPayReportResponseDataType) Valid() bool {
 	}
 }
 
-// Defines values for OnCallRoleAiConnectorsPermissions.
-const (
-	OnCallRoleAiConnectorsPermissionsManage OnCallRoleAiConnectorsPermissions = "manage"
-	OnCallRoleAiConnectorsPermissionsRead   OnCallRoleAiConnectorsPermissions = "read"
-)
-
-// Valid indicates whether the value is a known member of the OnCallRoleAiConnectorsPermissions enum.
-func (e OnCallRoleAiConnectorsPermissions) Valid() bool {
-	switch e {
-	case OnCallRoleAiConnectorsPermissionsManage:
-		return true
-	case OnCallRoleAiConnectorsPermissionsRead:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for OnCallRoleAiInvestigationsPermissions.
-const (
-	OnCallRoleAiInvestigationsPermissionsRead OnCallRoleAiInvestigationsPermissions = "read"
-	OnCallRoleAiInvestigationsPermissionsRun  OnCallRoleAiInvestigationsPermissions = "run"
-)
-
-// Valid indicates whether the value is a known member of the OnCallRoleAiInvestigationsPermissions enum.
-func (e OnCallRoleAiInvestigationsPermissions) Valid() bool {
-	switch e {
-	case OnCallRoleAiInvestigationsPermissionsRead:
-		return true
-	case OnCallRoleAiInvestigationsPermissionsRun:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for OnCallRoleAlertFieldsPermissions.
 const (
 	OnCallRoleAlertFieldsPermissionsCreate OnCallRoleAlertFieldsPermissions = "create"
@@ -28646,24 +27638,6 @@ func (e OnCallRoleOnCallRolesPermissions) Valid() bool {
 	case OnCallRoleOnCallRolesPermissionsRead:
 		return true
 	case OnCallRoleOnCallRolesPermissionsUpdate:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for OnCallRolePayCalculatorPermissions.
-const (
-	OnCallRolePayCalculatorPermissionsManage OnCallRolePayCalculatorPermissions = "manage"
-	OnCallRolePayCalculatorPermissionsRead   OnCallRolePayCalculatorPermissions = "read"
-)
-
-// Valid indicates whether the value is a known member of the OnCallRolePayCalculatorPermissions enum.
-func (e OnCallRolePayCalculatorPermissions) Valid() bool {
-	switch e {
-	case OnCallRolePayCalculatorPermissionsManage:
-		return true
-	case OnCallRolePayCalculatorPermissionsRead:
 		return true
 	default:
 		return false
@@ -29273,33 +28247,6 @@ func (e PatchAlertRouteDataAttributesRulesDestinationsCatalogType) Valid() bool 
 	case PatchAlertRouteDataAttributesRulesDestinationsCatalogTypeGroup:
 		return true
 	case PatchAlertRouteDataAttributesRulesDestinationsCatalogTypeService:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType.
-const (
-	PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeCatalogEntity    PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "CatalogEntity"
-	PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeEscalationPolicy PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "EscalationPolicy"
-	PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeFunctionality    PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Functionality"
-	PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeGroup            PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Group"
-	PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeService          PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Service"
-)
-
-// Valid indicates whether the value is a known member of the PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType enum.
-func (e PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType) Valid() bool {
-	switch e {
-	case PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeCatalogEntity:
-		return true
-	case PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeEscalationPolicy:
-		return true
-	case PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeFunctionality:
-		return true
-	case PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeGroup:
-		return true
-	case PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeService:
 		return true
 	default:
 		return false
@@ -30188,45 +29135,6 @@ func (e RetrospectiveConfigurationKind) Valid() bool {
 	}
 }
 
-// Defines values for RetrospectiveConfigurationRulesIncidentKinds.
-const (
-	RetrospectiveConfigurationRulesIncidentKindsNormal    RetrospectiveConfigurationRulesIncidentKinds = "normal"
-	RetrospectiveConfigurationRulesIncidentKindsScheduled RetrospectiveConfigurationRulesIncidentKinds = "scheduled"
-	RetrospectiveConfigurationRulesIncidentKindsTest      RetrospectiveConfigurationRulesIncidentKinds = "test"
-)
-
-// Valid indicates whether the value is a known member of the RetrospectiveConfigurationRulesIncidentKinds enum.
-func (e RetrospectiveConfigurationRulesIncidentKinds) Valid() bool {
-	switch e {
-	case RetrospectiveConfigurationRulesIncidentKindsNormal:
-		return true
-	case RetrospectiveConfigurationRulesIncidentKindsScheduled:
-		return true
-	case RetrospectiveConfigurationRulesIncidentKindsTest:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for RetrospectiveConfigurationRulesStatuses.
-const (
-	RetrospectiveConfigurationRulesStatusesCancelled RetrospectiveConfigurationRulesStatuses = "cancelled"
-	RetrospectiveConfigurationRulesStatusesResolved  RetrospectiveConfigurationRulesStatuses = "resolved"
-)
-
-// Valid indicates whether the value is a known member of the RetrospectiveConfigurationRulesStatuses enum.
-func (e RetrospectiveConfigurationRulesStatuses) Valid() bool {
-	switch e {
-	case RetrospectiveConfigurationRulesStatusesCancelled:
-		return true
-	case RetrospectiveConfigurationRulesStatusesResolved:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for RetrospectiveConfigurationListDataType.
 const (
 	RetrospectiveConfigurationListDataTypeRetrospectiveConfigurations RetrospectiveConfigurationListDataType = "retrospective_configurations"
@@ -30381,7 +29289,6 @@ func (e RetrospectiveStepResponseDataType) Valid() bool {
 const (
 	RoleAiAutomationsPermissionsManage RoleAiAutomationsPermissions = "manage"
 	RoleAiAutomationsPermissionsRead   RoleAiAutomationsPermissions = "read"
-	RoleAiAutomationsPermissionsRun    RoleAiAutomationsPermissions = "run"
 )
 
 // Valid indicates whether the value is a known member of the RoleAiAutomationsPermissions enum.
@@ -30390,44 +29297,6 @@ func (e RoleAiAutomationsPermissions) Valid() bool {
 	case RoleAiAutomationsPermissionsManage:
 		return true
 	case RoleAiAutomationsPermissionsRead:
-		return true
-	case RoleAiAutomationsPermissionsRun:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for RoleAiConnectorsPermissions.
-const (
-	RoleAiConnectorsPermissionsManage RoleAiConnectorsPermissions = "manage"
-	RoleAiConnectorsPermissionsRead   RoleAiConnectorsPermissions = "read"
-)
-
-// Valid indicates whether the value is a known member of the RoleAiConnectorsPermissions enum.
-func (e RoleAiConnectorsPermissions) Valid() bool {
-	switch e {
-	case RoleAiConnectorsPermissionsManage:
-		return true
-	case RoleAiConnectorsPermissionsRead:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for RoleAiInvestigationsPermissions.
-const (
-	RoleAiInvestigationsPermissionsRead RoleAiInvestigationsPermissions = "read"
-	RoleAiInvestigationsPermissionsRun  RoleAiInvestigationsPermissions = "run"
-)
-
-// Valid indicates whether the value is a known member of the RoleAiInvestigationsPermissions enum.
-func (e RoleAiInvestigationsPermissions) Valid() bool {
-	switch e {
-	case RoleAiInvestigationsPermissionsRead:
-		return true
-	case RoleAiInvestigationsPermissionsRun:
 		return true
 	default:
 		return false
@@ -31412,21 +30281,6 @@ func (e RunCommandHerokuTaskParamsTaskType) Valid() bool {
 	}
 }
 
-// Defines values for RunEdgeConnectorActionTaskParamsTaskType.
-const (
-	RunEdgeConnectorAction RunEdgeConnectorActionTaskParamsTaskType = "run_edge_connector_action"
-)
-
-// Valid indicates whether the value is a known member of the RunEdgeConnectorActionTaskParamsTaskType enum.
-func (e RunEdgeConnectorActionTaskParamsTaskType) Valid() bool {
-	switch e {
-	case RunEdgeConnectorAction:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for ScheduleShiftReportDayOfWeek.
 const (
 	ScheduleShiftReportDayOfWeekFriday    ScheduleShiftReportDayOfWeek = "friday"
@@ -31727,21 +30581,6 @@ const (
 func (e ScheduleRotationUserResponseDataType) Valid() bool {
 	switch e {
 	case ScheduleRotationUserResponseDataTypeScheduleRotationUsers:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for ScimUserResponseDataType.
-const (
-	ScimUserResponseDataTypeUsers ScimUserResponseDataType = "users"
-)
-
-// Valid indicates whether the value is a known member of the ScimUserResponseDataType enum.
-func (e ScimUserResponseDataType) Valid() bool {
-	switch e {
-	case ScimUserResponseDataTypeUsers:
 		return true
 	default:
 		return false
@@ -32486,21 +31325,6 @@ func (e SnoozeAlertDataType) Valid() bool {
 	}
 }
 
-// Defines values for StartAiSreInvestigationTaskParamsTaskType.
-const (
-	StartAiSreInvestigation StartAiSreInvestigationTaskParamsTaskType = "start_ai_sre_investigation"
-)
-
-// Valid indicates whether the value is a known member of the StartAiSreInvestigationTaskParamsTaskType enum.
-func (e StartAiSreInvestigationTaskParamsTaskType) Valid() bool {
-	switch e {
-	case StartAiSreInvestigation:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for StartSessionRequestPlatform.
 const (
 	StartSessionRequestPlatformGoogleMeet     StartSessionRequestPlatform = "google_meet"
@@ -32603,42 +31427,6 @@ func (e StatusPagePublicationStatus) Valid() bool {
 	case StatusPagePublicationStatusDraft:
 		return true
 	case StatusPagePublicationStatusUnpublished:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for StatusPageSamlAccessRulesOperator.
-const (
-	StatusPageSamlAccessRulesOperatorEmailDomainIsAnyOf StatusPageSamlAccessRulesOperator = "email_domain_is_any_of"
-	StatusPageSamlAccessRulesOperatorIsAnyOf            StatusPageSamlAccessRulesOperator = "is_any_of"
-)
-
-// Valid indicates whether the value is a known member of the StatusPageSamlAccessRulesOperator enum.
-func (e StatusPageSamlAccessRulesOperator) Valid() bool {
-	switch e {
-	case StatusPageSamlAccessRulesOperatorEmailDomainIsAnyOf:
-		return true
-	case StatusPageSamlAccessRulesOperatorIsAnyOf:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for StatusPageSamlAccessRulesMatch.
-const (
-	StatusPageSamlAccessRulesMatchAll StatusPageSamlAccessRulesMatch = "all"
-	StatusPageSamlAccessRulesMatchAny StatusPageSamlAccessRulesMatch = "any"
-)
-
-// Valid indicates whether the value is a known member of the StatusPageSamlAccessRulesMatch enum.
-func (e StatusPageSamlAccessRulesMatch) Valid() bool {
-	switch e {
-	case StatusPageSamlAccessRulesMatchAll:
-		return true
-	case StatusPageSamlAccessRulesMatchAny:
 		return true
 	default:
 		return false
@@ -32855,60 +31643,6 @@ const (
 func (e StatusPageResponseDataType) Valid() bool {
 	switch e {
 	case StatusPageResponseDataTypeStatusPages:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for StatusPageSamlConfigurationNameIdentifierFormat.
-const (
-	StatusPageSamlConfigurationNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatEmailAddress StatusPageSamlConfigurationNameIdentifierFormat = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
-	StatusPageSamlConfigurationNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatUnspecified  StatusPageSamlConfigurationNameIdentifierFormat = "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified"
-	StatusPageSamlConfigurationNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatPersistent   StatusPageSamlConfigurationNameIdentifierFormat = "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
-	StatusPageSamlConfigurationNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatTransient    StatusPageSamlConfigurationNameIdentifierFormat = "urn:oasis:names:tc:SAML:2.0:nameid-format:transient"
-)
-
-// Valid indicates whether the value is a known member of the StatusPageSamlConfigurationNameIdentifierFormat enum.
-func (e StatusPageSamlConfigurationNameIdentifierFormat) Valid() bool {
-	switch e {
-	case StatusPageSamlConfigurationNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatEmailAddress:
-		return true
-	case StatusPageSamlConfigurationNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatUnspecified:
-		return true
-	case StatusPageSamlConfigurationNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatPersistent:
-		return true
-	case StatusPageSamlConfigurationNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatTransient:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for StatusPageSamlConfigurationListDataType.
-const (
-	StatusPageSamlConfigurationListDataTypeStatusPageSamlConfigurations StatusPageSamlConfigurationListDataType = "status_page_saml_configurations"
-)
-
-// Valid indicates whether the value is a known member of the StatusPageSamlConfigurationListDataType enum.
-func (e StatusPageSamlConfigurationListDataType) Valid() bool {
-	switch e {
-	case StatusPageSamlConfigurationListDataTypeStatusPageSamlConfigurations:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for StatusPageSamlConfigurationResponseDataType.
-const (
-	StatusPageSamlConfigurationResponseDataTypeStatusPageSamlConfigurations StatusPageSamlConfigurationResponseDataType = "status_page_saml_configurations"
-)
-
-// Valid indicates whether the value is a known member of the StatusPageSamlConfigurationResponseDataType enum.
-func (e StatusPageSamlConfigurationResponseDataType) Valid() bool {
-	switch e {
-	case StatusPageSamlConfigurationResponseDataTypeStatusPageSamlConfigurations:
 		return true
 	default:
 		return false
@@ -33166,31 +31900,31 @@ func (e TeamAutoAddMembersScope) Valid() bool {
 
 // Defines values for TeamManagedBy.
 const (
-	TeamManagedByAdminWeb    TeamManagedBy = "admin_web"
-	TeamManagedByApi         TeamManagedBy = "api"
-	TeamManagedByBackstage   TeamManagedBy = "backstage"
-	TeamManagedByCatalogSync TeamManagedBy = "catalog_sync"
-	TeamManagedByPulumi      TeamManagedBy = "pulumi"
-	TeamManagedByTerraform   TeamManagedBy = "terraform"
-	TeamManagedByWeb         TeamManagedBy = "web"
+	AdminWeb    TeamManagedBy = "admin_web"
+	Api         TeamManagedBy = "api"
+	Backstage   TeamManagedBy = "backstage"
+	CatalogSync TeamManagedBy = "catalog_sync"
+	Pulumi      TeamManagedBy = "pulumi"
+	Terraform   TeamManagedBy = "terraform"
+	Web         TeamManagedBy = "web"
 )
 
 // Valid indicates whether the value is a known member of the TeamManagedBy enum.
 func (e TeamManagedBy) Valid() bool {
 	switch e {
-	case TeamManagedByAdminWeb:
+	case AdminWeb:
 		return true
-	case TeamManagedByApi:
+	case Api:
 		return true
-	case TeamManagedByBackstage:
+	case Backstage:
 		return true
-	case TeamManagedByCatalogSync:
+	case CatalogSync:
 		return true
-	case TeamManagedByPulumi:
+	case Pulumi:
 		return true
-	case TeamManagedByTerraform:
+	case Terraform:
 		return true
-	case TeamManagedByWeb:
+	case Web:
 		return true
 	default:
 		return false
@@ -33580,12 +32314,9 @@ func (e UpdateAiAutomationDataAttributesDestinationKind) Valid() bool {
 
 // Defines values for UpdateAiAutomationDataAttributesDestinationSlackTarget.
 const (
-	Channel            UpdateAiAutomationDataAttributesDestinationSlackTarget = "channel"
-	DirectMessageAsker UpdateAiAutomationDataAttributesDestinationSlackTarget = "direct_message_asker"
-	DirectMessageRole  UpdateAiAutomationDataAttributesDestinationSlackTarget = "direct_message_role"
-	IncidentChannel    UpdateAiAutomationDataAttributesDestinationSlackTarget = "incident_channel"
-	IncidentThread     UpdateAiAutomationDataAttributesDestinationSlackTarget = "incident_thread"
-	TriggerThread      UpdateAiAutomationDataAttributesDestinationSlackTarget = "trigger_thread"
+	Channel         UpdateAiAutomationDataAttributesDestinationSlackTarget = "channel"
+	IncidentChannel UpdateAiAutomationDataAttributesDestinationSlackTarget = "incident_channel"
+	TriggerThread   UpdateAiAutomationDataAttributesDestinationSlackTarget = "trigger_thread"
 )
 
 // Valid indicates whether the value is a known member of the UpdateAiAutomationDataAttributesDestinationSlackTarget enum.
@@ -33593,13 +32324,7 @@ func (e UpdateAiAutomationDataAttributesDestinationSlackTarget) Valid() bool {
 	switch e {
 	case Channel:
 		return true
-	case DirectMessageAsker:
-		return true
-	case DirectMessageRole:
-		return true
 	case IncidentChannel:
-		return true
-	case IncidentThread:
 		return true
 	case TriggerThread:
 		return true
@@ -33995,75 +32720,6 @@ func (e UpdateAlertDataAttributesNoise) Valid() bool {
 	}
 }
 
-// Defines values for UpdateAlertDataAttributesNotificationTargetType.
-const (
-	UpdateAlertDataAttributesNotificationTargetTypeEscalationPolicy                     UpdateAlertDataAttributesNotificationTargetType = "EscalationPolicy"
-	UpdateAlertDataAttributesNotificationTargetTypeFunctionality                        UpdateAlertDataAttributesNotificationTargetType = "Functionality"
-	UpdateAlertDataAttributesNotificationTargetTypeGroup                                UpdateAlertDataAttributesNotificationTargetType = "Group"
-	UpdateAlertDataAttributesNotificationTargetTypeIntegrationsGoogleChatSpace          UpdateAlertDataAttributesNotificationTargetType = "Integrations::GoogleChat::Space"
-	UpdateAlertDataAttributesNotificationTargetTypeIntegrationsMicrosoftTeamsChannel    UpdateAlertDataAttributesNotificationTargetType = "Integrations::MicrosoftTeams::Channel"
-	UpdateAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountChannel      UpdateAlertDataAttributesNotificationTargetType = "Integrations::SlackAccount::Channel"
-	UpdateAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountSlackChannel UpdateAlertDataAttributesNotificationTargetType = "Integrations::SlackAccount::SlackChannel"
-	UpdateAlertDataAttributesNotificationTargetTypeService                              UpdateAlertDataAttributesNotificationTargetType = "Service"
-	UpdateAlertDataAttributesNotificationTargetTypeTeam                                 UpdateAlertDataAttributesNotificationTargetType = "Team"
-	UpdateAlertDataAttributesNotificationTargetTypeUser                                 UpdateAlertDataAttributesNotificationTargetType = "User"
-)
-
-// Valid indicates whether the value is a known member of the UpdateAlertDataAttributesNotificationTargetType enum.
-func (e UpdateAlertDataAttributesNotificationTargetType) Valid() bool {
-	switch e {
-	case UpdateAlertDataAttributesNotificationTargetTypeEscalationPolicy:
-		return true
-	case UpdateAlertDataAttributesNotificationTargetTypeFunctionality:
-		return true
-	case UpdateAlertDataAttributesNotificationTargetTypeGroup:
-		return true
-	case UpdateAlertDataAttributesNotificationTargetTypeIntegrationsGoogleChatSpace:
-		return true
-	case UpdateAlertDataAttributesNotificationTargetTypeIntegrationsMicrosoftTeamsChannel:
-		return true
-	case UpdateAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountChannel:
-		return true
-	case UpdateAlertDataAttributesNotificationTargetTypeIntegrationsSlackAccountSlackChannel:
-		return true
-	case UpdateAlertDataAttributesNotificationTargetTypeService:
-		return true
-	case UpdateAlertDataAttributesNotificationTargetTypeTeam:
-		return true
-	case UpdateAlertDataAttributesNotificationTargetTypeUser:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateAlertDataAttributesStatus.
-const (
-	UpdateAlertDataAttributesStatusAcknowledged UpdateAlertDataAttributesStatus = "acknowledged"
-	UpdateAlertDataAttributesStatusDeferred     UpdateAlertDataAttributesStatus = "deferred"
-	UpdateAlertDataAttributesStatusOpen         UpdateAlertDataAttributesStatus = "open"
-	UpdateAlertDataAttributesStatusResolved     UpdateAlertDataAttributesStatus = "resolved"
-	UpdateAlertDataAttributesStatusTriggered    UpdateAlertDataAttributesStatus = "triggered"
-)
-
-// Valid indicates whether the value is a known member of the UpdateAlertDataAttributesStatus enum.
-func (e UpdateAlertDataAttributesStatus) Valid() bool {
-	switch e {
-	case UpdateAlertDataAttributesStatusAcknowledged:
-		return true
-	case UpdateAlertDataAttributesStatusDeferred:
-		return true
-	case UpdateAlertDataAttributesStatusOpen:
-		return true
-	case UpdateAlertDataAttributesStatusResolved:
-		return true
-	case UpdateAlertDataAttributesStatusTriggered:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for UpdateAlertDataType.
 const (
 	UpdateAlertDataTypeAlerts UpdateAlertDataType = "alerts"
@@ -34421,21 +33077,6 @@ func (e UpdateAlertGroupDataType) Valid() bool {
 	}
 }
 
-// Defines values for UpdateAlertGroupOrderDataType.
-const (
-	AlertGroupOrders UpdateAlertGroupOrderDataType = "alert_group_orders"
-)
-
-// Valid indicates whether the value is a known member of the UpdateAlertGroupOrderDataType enum.
-func (e UpdateAlertGroupOrderDataType) Valid() bool {
-	switch e {
-	case AlertGroupOrders:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for UpdateAlertRouteDataAttributesRulesAiSreProvider.
 const (
 	UpdateAlertRouteDataAttributesRulesAiSreProviderRootly UpdateAlertRouteDataAttributesRulesAiSreProvider = "rootly"
@@ -34541,33 +33182,6 @@ func (e UpdateAlertRouteDataAttributesRulesDestinationsCatalogType) Valid() bool
 	case UpdateAlertRouteDataAttributesRulesDestinationsCatalogTypeGroup:
 		return true
 	case UpdateAlertRouteDataAttributesRulesDestinationsCatalogTypeService:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType.
-const (
-	UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeCatalogEntity    UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "CatalogEntity"
-	UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeEscalationPolicy UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "EscalationPolicy"
-	UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeFunctionality    UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Functionality"
-	UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeGroup            UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Group"
-	UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeService          UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType = "Service"
-)
-
-// Valid indicates whether the value is a known member of the UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType enum.
-func (e UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType) Valid() bool {
-	switch e {
-	case UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeCatalogEntity:
-		return true
-	case UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeEscalationPolicy:
-		return true
-	case UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeFunctionality:
-		return true
-	case UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeGroup:
-		return true
-	case UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetTypeService:
 		return true
 	default:
 		return false
@@ -35040,7 +33654,6 @@ const (
 	UpdateAlertsSourceDataAttributesSourceTypeChronosphere   UpdateAlertsSourceDataAttributesSourceType = "chronosphere"
 	UpdateAlertsSourceDataAttributesSourceTypeCloudWatch     UpdateAlertsSourceDataAttributesSourceType = "cloud_watch"
 	UpdateAlertsSourceDataAttributesSourceTypeCloudflare     UpdateAlertsSourceDataAttributesSourceType = "cloudflare"
-	UpdateAlertsSourceDataAttributesSourceTypeCrowdstrike    UpdateAlertsSourceDataAttributesSourceType = "crowdstrike"
 	UpdateAlertsSourceDataAttributesSourceTypeDatadog        UpdateAlertsSourceDataAttributesSourceType = "datadog"
 	UpdateAlertsSourceDataAttributesSourceTypeDynatrace      UpdateAlertsSourceDataAttributesSourceType = "dynatrace"
 	UpdateAlertsSourceDataAttributesSourceTypeEmail          UpdateAlertsSourceDataAttributesSourceType = "email"
@@ -35048,7 +33661,6 @@ const (
 	UpdateAlertsSourceDataAttributesSourceTypeGoogleCloud    UpdateAlertsSourceDataAttributesSourceType = "google_cloud"
 	UpdateAlertsSourceDataAttributesSourceTypeGrafana        UpdateAlertsSourceDataAttributesSourceType = "grafana"
 	UpdateAlertsSourceDataAttributesSourceTypeHoneycomb      UpdateAlertsSourceDataAttributesSourceType = "honeycomb"
-	UpdateAlertsSourceDataAttributesSourceTypeKibana         UpdateAlertsSourceDataAttributesSourceType = "kibana"
 	UpdateAlertsSourceDataAttributesSourceTypeMonteCarlo     UpdateAlertsSourceDataAttributesSourceType = "monte_carlo"
 	UpdateAlertsSourceDataAttributesSourceTypeNagios         UpdateAlertsSourceDataAttributesSourceType = "nagios"
 	UpdateAlertsSourceDataAttributesSourceTypeNewRelic       UpdateAlertsSourceDataAttributesSourceType = "new_relic"
@@ -35082,8 +33694,6 @@ func (e UpdateAlertsSourceDataAttributesSourceType) Valid() bool {
 		return true
 	case UpdateAlertsSourceDataAttributesSourceTypeCloudflare:
 		return true
-	case UpdateAlertsSourceDataAttributesSourceTypeCrowdstrike:
-		return true
 	case UpdateAlertsSourceDataAttributesSourceTypeDatadog:
 		return true
 	case UpdateAlertsSourceDataAttributesSourceTypeDynatrace:
@@ -35097,8 +33707,6 @@ func (e UpdateAlertsSourceDataAttributesSourceType) Valid() bool {
 	case UpdateAlertsSourceDataAttributesSourceTypeGrafana:
 		return true
 	case UpdateAlertsSourceDataAttributesSourceTypeHoneycomb:
-		return true
-	case UpdateAlertsSourceDataAttributesSourceTypeKibana:
 		return true
 	case UpdateAlertsSourceDataAttributesSourceTypeMonteCarlo:
 		return true
@@ -35505,8 +34113,6 @@ const (
 	UpdateCatalogFieldDataAttributesKindIncidentType  UpdateCatalogFieldDataAttributesKind = "incident_type"
 	UpdateCatalogFieldDataAttributesKindReference     UpdateCatalogFieldDataAttributesKind = "reference"
 	UpdateCatalogFieldDataAttributesKindService       UpdateCatalogFieldDataAttributesKind = "service"
-	UpdateCatalogFieldDataAttributesKindSlackAlias    UpdateCatalogFieldDataAttributesKind = "slack_alias"
-	UpdateCatalogFieldDataAttributesKindSlackChannel  UpdateCatalogFieldDataAttributesKind = "slack_channel"
 	UpdateCatalogFieldDataAttributesKindText          UpdateCatalogFieldDataAttributesKind = "text"
 	UpdateCatalogFieldDataAttributesKindUser          UpdateCatalogFieldDataAttributesKind = "user"
 )
@@ -35529,10 +34135,6 @@ func (e UpdateCatalogFieldDataAttributesKind) Valid() bool {
 	case UpdateCatalogFieldDataAttributesKindReference:
 		return true
 	case UpdateCatalogFieldDataAttributesKindService:
-		return true
-	case UpdateCatalogFieldDataAttributesKindSlackAlias:
-		return true
-	case UpdateCatalogFieldDataAttributesKindSlackChannel:
 		return true
 	case UpdateCatalogFieldDataAttributesKindText:
 		return true
@@ -36267,7 +34869,6 @@ const (
 	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaChicago              UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Chicago"
 	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaChihuahua            UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Chihuahua"
 	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaDenver               UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Denver"
-	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaEdmonton             UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Edmonton"
 	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaGuatemala            UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Guatemala"
 	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaGuyana               UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Guyana"
 	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaHalifax              UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Halifax"
@@ -36291,7 +34892,6 @@ const (
 	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaStJohns              UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/St_Johns"
 	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaTijuana              UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Tijuana"
 	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaVancouver            UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Vancouver"
-	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaWinnipeg             UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "America/Winnipeg"
 	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericanSamoa               UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "American Samoa"
 	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmsterdam                   UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "Amsterdam"
 	UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneArizona                     UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZone = "Arizona"
@@ -36601,8 +35201,6 @@ func (e UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZon
 		return true
 	case UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaDenver:
 		return true
-	case UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaEdmonton:
-		return true
 	case UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaGuatemala:
 		return true
 	case UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaGuyana:
@@ -36648,8 +35246,6 @@ func (e UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZon
 	case UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaTijuana:
 		return true
 	case UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaVancouver:
-		return true
-	case UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericaWinnipeg:
 		return true
 	case UpdateEscalationPathDataAttributesNotificationTypeRulesConditionsTimeZoneAmericanSamoa:
 		return true
@@ -37350,7 +35946,6 @@ const (
 	UpdateEscalationPathDataAttributesRulesTimeZoneAmericaChicago              UpdateEscalationPathDataAttributesRulesTimeZone = "America/Chicago"
 	UpdateEscalationPathDataAttributesRulesTimeZoneAmericaChihuahua            UpdateEscalationPathDataAttributesRulesTimeZone = "America/Chihuahua"
 	UpdateEscalationPathDataAttributesRulesTimeZoneAmericaDenver               UpdateEscalationPathDataAttributesRulesTimeZone = "America/Denver"
-	UpdateEscalationPathDataAttributesRulesTimeZoneAmericaEdmonton             UpdateEscalationPathDataAttributesRulesTimeZone = "America/Edmonton"
 	UpdateEscalationPathDataAttributesRulesTimeZoneAmericaGuatemala            UpdateEscalationPathDataAttributesRulesTimeZone = "America/Guatemala"
 	UpdateEscalationPathDataAttributesRulesTimeZoneAmericaGuyana               UpdateEscalationPathDataAttributesRulesTimeZone = "America/Guyana"
 	UpdateEscalationPathDataAttributesRulesTimeZoneAmericaHalifax              UpdateEscalationPathDataAttributesRulesTimeZone = "America/Halifax"
@@ -37374,7 +35969,6 @@ const (
 	UpdateEscalationPathDataAttributesRulesTimeZoneAmericaStJohns              UpdateEscalationPathDataAttributesRulesTimeZone = "America/St_Johns"
 	UpdateEscalationPathDataAttributesRulesTimeZoneAmericaTijuana              UpdateEscalationPathDataAttributesRulesTimeZone = "America/Tijuana"
 	UpdateEscalationPathDataAttributesRulesTimeZoneAmericaVancouver            UpdateEscalationPathDataAttributesRulesTimeZone = "America/Vancouver"
-	UpdateEscalationPathDataAttributesRulesTimeZoneAmericaWinnipeg             UpdateEscalationPathDataAttributesRulesTimeZone = "America/Winnipeg"
 	UpdateEscalationPathDataAttributesRulesTimeZoneAmericanSamoa               UpdateEscalationPathDataAttributesRulesTimeZone = "American Samoa"
 	UpdateEscalationPathDataAttributesRulesTimeZoneAmsterdam                   UpdateEscalationPathDataAttributesRulesTimeZone = "Amsterdam"
 	UpdateEscalationPathDataAttributesRulesTimeZoneArizona                     UpdateEscalationPathDataAttributesRulesTimeZone = "Arizona"
@@ -37684,8 +36278,6 @@ func (e UpdateEscalationPathDataAttributesRulesTimeZone) Valid() bool {
 		return true
 	case UpdateEscalationPathDataAttributesRulesTimeZoneAmericaDenver:
 		return true
-	case UpdateEscalationPathDataAttributesRulesTimeZoneAmericaEdmonton:
-		return true
 	case UpdateEscalationPathDataAttributesRulesTimeZoneAmericaGuatemala:
 		return true
 	case UpdateEscalationPathDataAttributesRulesTimeZoneAmericaGuyana:
@@ -37731,8 +36323,6 @@ func (e UpdateEscalationPathDataAttributesRulesTimeZone) Valid() bool {
 	case UpdateEscalationPathDataAttributesRulesTimeZoneAmericaTijuana:
 		return true
 	case UpdateEscalationPathDataAttributesRulesTimeZoneAmericaVancouver:
-		return true
-	case UpdateEscalationPathDataAttributesRulesTimeZoneAmericaWinnipeg:
 		return true
 	case UpdateEscalationPathDataAttributesRulesTimeZoneAmericanSamoa:
 		return true
@@ -38289,7 +36879,6 @@ const (
 	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaChicago              UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Chicago"
 	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaChihuahua            UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Chihuahua"
 	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaDenver               UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Denver"
-	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaEdmonton             UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Edmonton"
 	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaGuatemala            UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Guatemala"
 	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaGuyana               UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Guyana"
 	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaHalifax              UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Halifax"
@@ -38313,7 +36902,6 @@ const (
 	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaStJohns              UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "America/St_Johns"
 	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaTijuana              UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Tijuana"
 	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaVancouver            UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Vancouver"
-	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaWinnipeg             UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "America/Winnipeg"
 	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericanSamoa               UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "American Samoa"
 	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmsterdam                   UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "Amsterdam"
 	UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneArizona                     UpdateEscalationPathDataAttributesTimeRestrictionTimeZone = "Arizona"
@@ -38623,8 +37211,6 @@ func (e UpdateEscalationPathDataAttributesTimeRestrictionTimeZone) Valid() bool 
 		return true
 	case UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaDenver:
 		return true
-	case UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaEdmonton:
-		return true
 	case UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaGuatemala:
 		return true
 	case UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaGuyana:
@@ -38670,8 +37256,6 @@ func (e UpdateEscalationPathDataAttributesTimeRestrictionTimeZone) Valid() bool 
 	case UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaTijuana:
 		return true
 	case UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaVancouver:
-		return true
-	case UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericaWinnipeg:
 		return true
 	case UpdateEscalationPathDataAttributesTimeRestrictionTimeZoneAmericanSamoa:
 		return true
@@ -39342,7 +37926,6 @@ const (
 	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaChicago              UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Chicago"
 	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaChihuahua            UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Chihuahua"
 	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaDenver               UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Denver"
-	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaEdmonton             UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Edmonton"
 	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaGuatemala            UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Guatemala"
 	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaGuyana               UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Guyana"
 	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaHalifax              UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Halifax"
@@ -39366,7 +37949,6 @@ const (
 	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaStJohns              UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/St_Johns"
 	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaTijuana              UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Tijuana"
 	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaVancouver            UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Vancouver"
-	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaWinnipeg             UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "America/Winnipeg"
 	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericanSamoa               UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "American Samoa"
 	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmsterdam                   UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "Amsterdam"
 	UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneArizona                     UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone = "Arizona"
@@ -39676,8 +38258,6 @@ func (e UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone) Valid() bool 
 		return true
 	case UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaDenver:
 		return true
-	case UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaEdmonton:
-		return true
 	case UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaGuatemala:
 		return true
 	case UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaGuyana:
@@ -39723,8 +38303,6 @@ func (e UpdateEscalationPolicyDataAttributesBusinessHoursTimeZone) Valid() bool 
 	case UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaTijuana:
 		return true
 	case UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaVancouver:
-		return true
-	case UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericaWinnipeg:
 		return true
 	case UpdateEscalationPolicyDataAttributesBusinessHoursTimeZoneAmericanSamoa:
 		return true
@@ -42050,24 +40628,6 @@ func (e UpdateLiveCallRouterDataAttributesEscalationPolicyTriggerParamsType) Val
 	}
 }
 
-// Defines values for UpdateLiveCallRouterDataAttributesEscalationTiming.
-const (
-	UpdateLiveCallRouterDataAttributesEscalationTimingEscalationPolicy UpdateLiveCallRouterDataAttributesEscalationTiming = "escalation_policy"
-	UpdateLiveCallRouterDataAttributesEscalationTimingLcrOverride      UpdateLiveCallRouterDataAttributesEscalationTiming = "lcr_override"
-)
-
-// Valid indicates whether the value is a known member of the UpdateLiveCallRouterDataAttributesEscalationTiming enum.
-func (e UpdateLiveCallRouterDataAttributesEscalationTiming) Valid() bool {
-	switch e {
-	case UpdateLiveCallRouterDataAttributesEscalationTimingEscalationPolicy:
-		return true
-	case UpdateLiveCallRouterDataAttributesEscalationTimingLcrOverride:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for UpdateLiveCallRouterDataAttributesKind.
 const (
 	Live      UpdateLiveCallRouterDataAttributesKind = "live"
@@ -42218,42 +40778,6 @@ const (
 func (e UpdateOnCallPayReportDataType) Valid() bool {
 	switch e {
 	case UpdateOnCallPayReportDataTypeOnCallPayReports:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateOnCallRoleDataAttributesAiConnectorsPermissions.
-const (
-	UpdateOnCallRoleDataAttributesAiConnectorsPermissionsManage UpdateOnCallRoleDataAttributesAiConnectorsPermissions = "manage"
-	UpdateOnCallRoleDataAttributesAiConnectorsPermissionsRead   UpdateOnCallRoleDataAttributesAiConnectorsPermissions = "read"
-)
-
-// Valid indicates whether the value is a known member of the UpdateOnCallRoleDataAttributesAiConnectorsPermissions enum.
-func (e UpdateOnCallRoleDataAttributesAiConnectorsPermissions) Valid() bool {
-	switch e {
-	case UpdateOnCallRoleDataAttributesAiConnectorsPermissionsManage:
-		return true
-	case UpdateOnCallRoleDataAttributesAiConnectorsPermissionsRead:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateOnCallRoleDataAttributesAiInvestigationsPermissions.
-const (
-	UpdateOnCallRoleDataAttributesAiInvestigationsPermissionsRead UpdateOnCallRoleDataAttributesAiInvestigationsPermissions = "read"
-	UpdateOnCallRoleDataAttributesAiInvestigationsPermissionsRun  UpdateOnCallRoleDataAttributesAiInvestigationsPermissions = "run"
-)
-
-// Valid indicates whether the value is a known member of the UpdateOnCallRoleDataAttributesAiInvestigationsPermissions enum.
-func (e UpdateOnCallRoleDataAttributesAiInvestigationsPermissions) Valid() bool {
-	switch e {
-	case UpdateOnCallRoleDataAttributesAiInvestigationsPermissionsRead:
-		return true
-	case UpdateOnCallRoleDataAttributesAiInvestigationsPermissionsRun:
 		return true
 	default:
 		return false
@@ -42713,24 +41237,6 @@ func (e UpdateOnCallRoleDataAttributesOnCallRolesPermissions) Valid() bool {
 	case UpdateOnCallRoleDataAttributesOnCallRolesPermissionsRead:
 		return true
 	case UpdateOnCallRoleDataAttributesOnCallRolesPermissionsUpdate:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateOnCallRoleDataAttributesPayCalculatorPermissions.
-const (
-	UpdateOnCallRoleDataAttributesPayCalculatorPermissionsManage UpdateOnCallRoleDataAttributesPayCalculatorPermissions = "manage"
-	UpdateOnCallRoleDataAttributesPayCalculatorPermissionsRead   UpdateOnCallRoleDataAttributesPayCalculatorPermissions = "read"
-)
-
-// Valid indicates whether the value is a known member of the UpdateOnCallRoleDataAttributesPayCalculatorPermissions enum.
-func (e UpdateOnCallRoleDataAttributesPayCalculatorPermissions) Valid() bool {
-	switch e {
-	case UpdateOnCallRoleDataAttributesPayCalculatorPermissionsManage:
-		return true
-	case UpdateOnCallRoleDataAttributesPayCalculatorPermissionsRead:
 		return true
 	default:
 		return false
@@ -43268,45 +41774,6 @@ func (e UpdateQuipPageTaskParamsTaskType) Valid() bool {
 	}
 }
 
-// Defines values for UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds.
-const (
-	Normal    UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds = "normal"
-	Scheduled UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds = "scheduled"
-	Test      UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds = "test"
-)
-
-// Valid indicates whether the value is a known member of the UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds enum.
-func (e UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds) Valid() bool {
-	switch e {
-	case Normal:
-		return true
-	case Scheduled:
-		return true
-	case Test:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateRetrospectiveConfigurationDataAttributesRulesStatuses.
-const (
-	UpdateRetrospectiveConfigurationDataAttributesRulesStatusesCancelled UpdateRetrospectiveConfigurationDataAttributesRulesStatuses = "cancelled"
-	UpdateRetrospectiveConfigurationDataAttributesRulesStatusesResolved  UpdateRetrospectiveConfigurationDataAttributesRulesStatuses = "resolved"
-)
-
-// Valid indicates whether the value is a known member of the UpdateRetrospectiveConfigurationDataAttributesRulesStatuses enum.
-func (e UpdateRetrospectiveConfigurationDataAttributesRulesStatuses) Valid() bool {
-	switch e {
-	case UpdateRetrospectiveConfigurationDataAttributesRulesStatusesCancelled:
-		return true
-	case UpdateRetrospectiveConfigurationDataAttributesRulesStatusesResolved:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for UpdateRetrospectiveConfigurationDataType.
 const (
 	RetrospectiveConfigurations UpdateRetrospectiveConfigurationDataType = "retrospective_configurations"
@@ -43386,7 +41853,6 @@ func (e UpdateRetrospectiveStepDataType) Valid() bool {
 const (
 	UpdateRoleDataAttributesAiAutomationsPermissionsManage UpdateRoleDataAttributesAiAutomationsPermissions = "manage"
 	UpdateRoleDataAttributesAiAutomationsPermissionsRead   UpdateRoleDataAttributesAiAutomationsPermissions = "read"
-	UpdateRoleDataAttributesAiAutomationsPermissionsRun    UpdateRoleDataAttributesAiAutomationsPermissions = "run"
 )
 
 // Valid indicates whether the value is a known member of the UpdateRoleDataAttributesAiAutomationsPermissions enum.
@@ -43395,44 +41861,6 @@ func (e UpdateRoleDataAttributesAiAutomationsPermissions) Valid() bool {
 	case UpdateRoleDataAttributesAiAutomationsPermissionsManage:
 		return true
 	case UpdateRoleDataAttributesAiAutomationsPermissionsRead:
-		return true
-	case UpdateRoleDataAttributesAiAutomationsPermissionsRun:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateRoleDataAttributesAiConnectorsPermissions.
-const (
-	UpdateRoleDataAttributesAiConnectorsPermissionsManage UpdateRoleDataAttributesAiConnectorsPermissions = "manage"
-	UpdateRoleDataAttributesAiConnectorsPermissionsRead   UpdateRoleDataAttributesAiConnectorsPermissions = "read"
-)
-
-// Valid indicates whether the value is a known member of the UpdateRoleDataAttributesAiConnectorsPermissions enum.
-func (e UpdateRoleDataAttributesAiConnectorsPermissions) Valid() bool {
-	switch e {
-	case UpdateRoleDataAttributesAiConnectorsPermissionsManage:
-		return true
-	case UpdateRoleDataAttributesAiConnectorsPermissionsRead:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateRoleDataAttributesAiInvestigationsPermissions.
-const (
-	UpdateRoleDataAttributesAiInvestigationsPermissionsRead UpdateRoleDataAttributesAiInvestigationsPermissions = "read"
-	UpdateRoleDataAttributesAiInvestigationsPermissionsRun  UpdateRoleDataAttributesAiInvestigationsPermissions = "run"
-)
-
-// Valid indicates whether the value is a known member of the UpdateRoleDataAttributesAiInvestigationsPermissions enum.
-func (e UpdateRoleDataAttributesAiInvestigationsPermissions) Valid() bool {
-	switch e {
-	case UpdateRoleDataAttributesAiInvestigationsPermissionsRead:
-		return true
-	case UpdateRoleDataAttributesAiInvestigationsPermissionsRun:
 		return true
 	default:
 		return false
@@ -44230,22 +42658,22 @@ func (e UpdateRoleDataAttributesWebhooksPermissions) Valid() bool {
 
 // Defines values for UpdateRoleDataAttributesWorkflowsPermissions.
 const (
-	UpdateRoleDataAttributesWorkflowsPermissionsCreate UpdateRoleDataAttributesWorkflowsPermissions = "create"
-	UpdateRoleDataAttributesWorkflowsPermissionsDelete UpdateRoleDataAttributesWorkflowsPermissions = "delete"
-	UpdateRoleDataAttributesWorkflowsPermissionsRead   UpdateRoleDataAttributesWorkflowsPermissions = "read"
-	UpdateRoleDataAttributesWorkflowsPermissionsUpdate UpdateRoleDataAttributesWorkflowsPermissions = "update"
+	Create UpdateRoleDataAttributesWorkflowsPermissions = "create"
+	Delete UpdateRoleDataAttributesWorkflowsPermissions = "delete"
+	Read   UpdateRoleDataAttributesWorkflowsPermissions = "read"
+	Update UpdateRoleDataAttributesWorkflowsPermissions = "update"
 )
 
 // Valid indicates whether the value is a known member of the UpdateRoleDataAttributesWorkflowsPermissions enum.
 func (e UpdateRoleDataAttributesWorkflowsPermissions) Valid() bool {
 	switch e {
-	case UpdateRoleDataAttributesWorkflowsPermissionsCreate:
+	case Create:
 		return true
-	case UpdateRoleDataAttributesWorkflowsPermissionsDelete:
+	case Delete:
 		return true
-	case UpdateRoleDataAttributesWorkflowsPermissionsRead:
+	case Read:
 		return true
-	case UpdateRoleDataAttributesWorkflowsPermissionsUpdate:
+	case Update:
 		return true
 	default:
 		return false
@@ -44995,19 +43423,19 @@ func (e UpdateSlackChannelTopicTaskParamsTaskType) Valid() bool {
 
 // Defines values for UpdateStatusPageDataAttributesAuthenticationMethod.
 const (
-	None     UpdateStatusPageDataAttributesAuthenticationMethod = "none"
-	Password UpdateStatusPageDataAttributesAuthenticationMethod = "password"
-	Saml     UpdateStatusPageDataAttributesAuthenticationMethod = "saml"
+	UpdateStatusPageDataAttributesAuthenticationMethodNone     UpdateStatusPageDataAttributesAuthenticationMethod = "none"
+	UpdateStatusPageDataAttributesAuthenticationMethodPassword UpdateStatusPageDataAttributesAuthenticationMethod = "password"
+	UpdateStatusPageDataAttributesAuthenticationMethodSaml     UpdateStatusPageDataAttributesAuthenticationMethod = "saml"
 )
 
 // Valid indicates whether the value is a known member of the UpdateStatusPageDataAttributesAuthenticationMethod enum.
 func (e UpdateStatusPageDataAttributesAuthenticationMethod) Valid() bool {
 	switch e {
-	case None:
+	case UpdateStatusPageDataAttributesAuthenticationMethodNone:
 		return true
-	case Password:
+	case UpdateStatusPageDataAttributesAuthenticationMethodPassword:
 		return true
-	case Saml:
+	case UpdateStatusPageDataAttributesAuthenticationMethodSaml:
 		return true
 	default:
 		return false
@@ -45062,60 +43490,24 @@ func (e UpdateStatusPageDataAttributesPublicationStatus) Valid() bool {
 	}
 }
 
-// Defines values for UpdateStatusPageDataAttributesSamlAccessRulesOperator.
-const (
-	EmailDomainIsAnyOf UpdateStatusPageDataAttributesSamlAccessRulesOperator = "email_domain_is_any_of"
-	IsAnyOf            UpdateStatusPageDataAttributesSamlAccessRulesOperator = "is_any_of"
-)
-
-// Valid indicates whether the value is a known member of the UpdateStatusPageDataAttributesSamlAccessRulesOperator enum.
-func (e UpdateStatusPageDataAttributesSamlAccessRulesOperator) Valid() bool {
-	switch e {
-	case EmailDomainIsAnyOf:
-		return true
-	case IsAnyOf:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateStatusPageDataAttributesSamlAccessRulesMatch.
-const (
-	UpdateStatusPageDataAttributesSamlAccessRulesMatchAll UpdateStatusPageDataAttributesSamlAccessRulesMatch = "all"
-	UpdateStatusPageDataAttributesSamlAccessRulesMatchAny UpdateStatusPageDataAttributesSamlAccessRulesMatch = "any"
-)
-
-// Valid indicates whether the value is a known member of the UpdateStatusPageDataAttributesSamlAccessRulesMatch enum.
-func (e UpdateStatusPageDataAttributesSamlAccessRulesMatch) Valid() bool {
-	switch e {
-	case UpdateStatusPageDataAttributesSamlAccessRulesMatchAll:
-		return true
-	case UpdateStatusPageDataAttributesSamlAccessRulesMatchAny:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for UpdateStatusPageDataAttributesSamlNameIdentifierFormat.
 const (
-	UpdateStatusPageDataAttributesSamlNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatEmailAddress UpdateStatusPageDataAttributesSamlNameIdentifierFormat = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
-	UpdateStatusPageDataAttributesSamlNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatUnspecified  UpdateStatusPageDataAttributesSamlNameIdentifierFormat = "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified"
-	UpdateStatusPageDataAttributesSamlNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatPersistent   UpdateStatusPageDataAttributesSamlNameIdentifierFormat = "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
-	UpdateStatusPageDataAttributesSamlNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatTransient    UpdateStatusPageDataAttributesSamlNameIdentifierFormat = "urn:oasis:names:tc:SAML:2.0:nameid-format:transient"
+	UrnOasisNamesTcSAML11NameidFormatEmailAddress UpdateStatusPageDataAttributesSamlNameIdentifierFormat = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
+	UrnOasisNamesTcSAML11NameidFormatUnspecified  UpdateStatusPageDataAttributesSamlNameIdentifierFormat = "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified"
+	UrnOasisNamesTcSAML20NameidFormatPersistent   UpdateStatusPageDataAttributesSamlNameIdentifierFormat = "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
+	UrnOasisNamesTcSAML20NameidFormatTransient    UpdateStatusPageDataAttributesSamlNameIdentifierFormat = "urn:oasis:names:tc:SAML:2.0:nameid-format:transient"
 )
 
 // Valid indicates whether the value is a known member of the UpdateStatusPageDataAttributesSamlNameIdentifierFormat enum.
 func (e UpdateStatusPageDataAttributesSamlNameIdentifierFormat) Valid() bool {
 	switch e {
-	case UpdateStatusPageDataAttributesSamlNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatEmailAddress:
+	case UrnOasisNamesTcSAML11NameidFormatEmailAddress:
 		return true
-	case UpdateStatusPageDataAttributesSamlNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatUnspecified:
+	case UrnOasisNamesTcSAML11NameidFormatUnspecified:
 		return true
-	case UpdateStatusPageDataAttributesSamlNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatPersistent:
+	case UrnOasisNamesTcSAML20NameidFormatPersistent:
 		return true
-	case UpdateStatusPageDataAttributesSamlNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatTransient:
+	case UrnOasisNamesTcSAML20NameidFormatTransient:
 		return true
 	default:
 		return false
@@ -45218,45 +43610,6 @@ const (
 func (e UpdateStatusPageComponentGroupDataType) Valid() bool {
 	switch e {
 	case UpdateStatusPageComponentGroupDataTypeStatusPageComponentGroups:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormat.
-const (
-	UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatEmailAddress UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormat = "urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress"
-	UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatUnspecified  UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormat = "urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified"
-	UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatPersistent   UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormat = "urn:oasis:names:tc:SAML:2.0:nameid-format:persistent"
-	UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatTransient    UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormat = "urn:oasis:names:tc:SAML:2.0:nameid-format:transient"
-)
-
-// Valid indicates whether the value is a known member of the UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormat enum.
-func (e UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormat) Valid() bool {
-	switch e {
-	case UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatEmailAddress:
-		return true
-	case UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML11NameidFormatUnspecified:
-		return true
-	case UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatPersistent:
-		return true
-	case UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormatUrnOasisNamesTcSAML20NameidFormatTransient:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for UpdateStatusPageSamlConfigurationDataType.
-const (
-	UpdateStatusPageSamlConfigurationDataTypeStatusPageSamlConfigurations UpdateStatusPageSamlConfigurationDataType = "status_page_saml_configurations"
-)
-
-// Valid indicates whether the value is a known member of the UpdateStatusPageSamlConfigurationDataType enum.
-func (e UpdateStatusPageSamlConfigurationDataType) Valid() bool {
-	switch e {
-	case UpdateStatusPageSamlConfigurationDataTypeStatusPageSamlConfigurations:
 		return true
 	default:
 		return false
@@ -45580,44 +43933,40 @@ func (e UpdateVictorOpsIncidentTaskParamsTaskType) Valid() bool {
 
 // Defines values for UpdateWebhooksEndpointDataAttributesEventTypes.
 const (
-	UpdateWebhooksEndpointDataAttributesEventTypesAlertCreated                       UpdateWebhooksEndpointDataAttributesEventTypes = "alert.created"
-	UpdateWebhooksEndpointDataAttributesEventTypesAlertUpdated                       UpdateWebhooksEndpointDataAttributesEventTypes = "alert.updated"
-	UpdateWebhooksEndpointDataAttributesEventTypesAuditLogCreated                    UpdateWebhooksEndpointDataAttributesEventTypes = "audit_log.created"
-	UpdateWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunCanceled          UpdateWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.canceled"
-	UpdateWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunCompleted         UpdateWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.completed"
-	UpdateWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunFailed            UpdateWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.failed"
-	UpdateWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunQueued            UpdateWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.queued"
-	UpdateWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunStarted           UpdateWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.started"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentCancelled                  UpdateWebhooksEndpointDataAttributesEventTypes = "incident.cancelled"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentClosed                     UpdateWebhooksEndpointDataAttributesEventTypes = "incident.closed"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentCreated                    UpdateWebhooksEndpointDataAttributesEventTypes = "incident.created"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentCustomFieldUpdated         UpdateWebhooksEndpointDataAttributesEventTypes = "incident.custom_field.updated"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentDeleted                    UpdateWebhooksEndpointDataAttributesEventTypes = "incident.deleted"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentEventCreated               UpdateWebhooksEndpointDataAttributesEventTypes = "incident_event.created"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentEventDeleted               UpdateWebhooksEndpointDataAttributesEventTypes = "incident_event.deleted"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentEventUpdated               UpdateWebhooksEndpointDataAttributesEventTypes = "incident_event.updated"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentInTriage                   UpdateWebhooksEndpointDataAttributesEventTypes = "incident.in_triage"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentMitigated                  UpdateWebhooksEndpointDataAttributesEventTypes = "incident.mitigated"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentPostMortemCreated          UpdateWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.created"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentPostMortemDeleted          UpdateWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.deleted"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentPostMortemPublished        UpdateWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.published"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentPostMortemUpdated          UpdateWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.updated"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentResolved                   UpdateWebhooksEndpointDataAttributesEventTypes = "incident.resolved"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentRetrospectiveCompleted     UpdateWebhooksEndpointDataAttributesEventTypes = "incident.retrospective.completed"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentRetrospectiveStepCompleted UpdateWebhooksEndpointDataAttributesEventTypes = "incident_retrospective_step.completed"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentRetrospectiveStepUpdated   UpdateWebhooksEndpointDataAttributesEventTypes = "incident_retrospective_step.updated"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentScheduledCompleted         UpdateWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.completed"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentScheduledCreated           UpdateWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.created"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentScheduledDeleted           UpdateWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.deleted"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentScheduledInProgress        UpdateWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.in_progress"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentScheduledUpdated           UpdateWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.updated"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentStatusPageEventCreated     UpdateWebhooksEndpointDataAttributesEventTypes = "incident_status_page_event.created"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentStatusPageEventDeleted     UpdateWebhooksEndpointDataAttributesEventTypes = "incident_status_page_event.deleted"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentStatusPageEventUpdated     UpdateWebhooksEndpointDataAttributesEventTypes = "incident_status_page_event.updated"
-	UpdateWebhooksEndpointDataAttributesEventTypesIncidentUpdated                    UpdateWebhooksEndpointDataAttributesEventTypes = "incident.updated"
-	UpdateWebhooksEndpointDataAttributesEventTypesPulseCreated                       UpdateWebhooksEndpointDataAttributesEventTypes = "pulse.created"
-	UpdateWebhooksEndpointDataAttributesEventTypesShiftEnded                         UpdateWebhooksEndpointDataAttributesEventTypes = "shift.ended"
-	UpdateWebhooksEndpointDataAttributesEventTypesShiftStarted                       UpdateWebhooksEndpointDataAttributesEventTypes = "shift.started"
+	UpdateWebhooksEndpointDataAttributesEventTypesAlertCreated                   UpdateWebhooksEndpointDataAttributesEventTypes = "alert.created"
+	UpdateWebhooksEndpointDataAttributesEventTypesAlertUpdated                   UpdateWebhooksEndpointDataAttributesEventTypes = "alert.updated"
+	UpdateWebhooksEndpointDataAttributesEventTypesAuditLogCreated                UpdateWebhooksEndpointDataAttributesEventTypes = "audit_log.created"
+	UpdateWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunCanceled      UpdateWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.canceled"
+	UpdateWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunCompleted     UpdateWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.completed"
+	UpdateWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunFailed        UpdateWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.failed"
+	UpdateWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunQueued        UpdateWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.queued"
+	UpdateWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunStarted       UpdateWebhooksEndpointDataAttributesEventTypes = "genius_workflow_run.started"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentCancelled              UpdateWebhooksEndpointDataAttributesEventTypes = "incident.cancelled"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentCreated                UpdateWebhooksEndpointDataAttributesEventTypes = "incident.created"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentCustomFieldUpdated     UpdateWebhooksEndpointDataAttributesEventTypes = "incident.custom_field.updated"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentDeleted                UpdateWebhooksEndpointDataAttributesEventTypes = "incident.deleted"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentEventCreated           UpdateWebhooksEndpointDataAttributesEventTypes = "incident_event.created"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentEventDeleted           UpdateWebhooksEndpointDataAttributesEventTypes = "incident_event.deleted"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentEventUpdated           UpdateWebhooksEndpointDataAttributesEventTypes = "incident_event.updated"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentInTriage               UpdateWebhooksEndpointDataAttributesEventTypes = "incident.in_triage"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentMitigated              UpdateWebhooksEndpointDataAttributesEventTypes = "incident.mitigated"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentPostMortemCreated      UpdateWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.created"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentPostMortemDeleted      UpdateWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.deleted"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentPostMortemPublished    UpdateWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.published"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentPostMortemUpdated      UpdateWebhooksEndpointDataAttributesEventTypes = "incident_post_mortem.updated"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentResolved               UpdateWebhooksEndpointDataAttributesEventTypes = "incident.resolved"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentScheduledCompleted     UpdateWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.completed"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentScheduledCreated       UpdateWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.created"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentScheduledDeleted       UpdateWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.deleted"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentScheduledInProgress    UpdateWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.in_progress"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentScheduledUpdated       UpdateWebhooksEndpointDataAttributesEventTypes = "incident.scheduled.updated"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentStatusPageEventCreated UpdateWebhooksEndpointDataAttributesEventTypes = "incident_status_page_event.created"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentStatusPageEventDeleted UpdateWebhooksEndpointDataAttributesEventTypes = "incident_status_page_event.deleted"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentStatusPageEventUpdated UpdateWebhooksEndpointDataAttributesEventTypes = "incident_status_page_event.updated"
+	UpdateWebhooksEndpointDataAttributesEventTypesIncidentUpdated                UpdateWebhooksEndpointDataAttributesEventTypes = "incident.updated"
+	UpdateWebhooksEndpointDataAttributesEventTypesPulseCreated                   UpdateWebhooksEndpointDataAttributesEventTypes = "pulse.created"
+	UpdateWebhooksEndpointDataAttributesEventTypesShiftEnded                     UpdateWebhooksEndpointDataAttributesEventTypes = "shift.ended"
+	UpdateWebhooksEndpointDataAttributesEventTypesShiftStarted                   UpdateWebhooksEndpointDataAttributesEventTypes = "shift.started"
 )
 
 // Valid indicates whether the value is a known member of the UpdateWebhooksEndpointDataAttributesEventTypes enum.
@@ -45640,8 +43989,6 @@ func (e UpdateWebhooksEndpointDataAttributesEventTypes) Valid() bool {
 	case UpdateWebhooksEndpointDataAttributesEventTypesGeniusWorkflowRunStarted:
 		return true
 	case UpdateWebhooksEndpointDataAttributesEventTypesIncidentCancelled:
-		return true
-	case UpdateWebhooksEndpointDataAttributesEventTypesIncidentClosed:
 		return true
 	case UpdateWebhooksEndpointDataAttributesEventTypesIncidentCreated:
 		return true
@@ -45668,12 +44015,6 @@ func (e UpdateWebhooksEndpointDataAttributesEventTypes) Valid() bool {
 	case UpdateWebhooksEndpointDataAttributesEventTypesIncidentPostMortemUpdated:
 		return true
 	case UpdateWebhooksEndpointDataAttributesEventTypesIncidentResolved:
-		return true
-	case UpdateWebhooksEndpointDataAttributesEventTypesIncidentRetrospectiveCompleted:
-		return true
-	case UpdateWebhooksEndpointDataAttributesEventTypesIncidentRetrospectiveStepCompleted:
-		return true
-	case UpdateWebhooksEndpointDataAttributesEventTypesIncidentRetrospectiveStepUpdated:
 		return true
 	case UpdateWebhooksEndpointDataAttributesEventTypesIncidentScheduledCompleted:
 		return true
@@ -46025,48 +44366,6 @@ func (e UserEmailAddressResponseDataType) Valid() bool {
 	}
 }
 
-// Defines values for UserListDataAttributesJoinedVia.
-const (
-	UserListDataAttributesJoinedViaGoogleDirectorySync UserListDataAttributesJoinedVia = "google_directory_sync"
-	UserListDataAttributesJoinedViaImport              UserListDataAttributesJoinedVia = "import"
-	UserListDataAttributesJoinedViaInvite              UserListDataAttributesJoinedVia = "invite"
-	UserListDataAttributesJoinedViaRootlyAdmin         UserListDataAttributesJoinedVia = "rootly_admin"
-	UserListDataAttributesJoinedViaScim                UserListDataAttributesJoinedVia = "scim"
-	UserListDataAttributesJoinedViaSso                 UserListDataAttributesJoinedVia = "sso"
-	UserListDataAttributesJoinedViaSsoGoogle           UserListDataAttributesJoinedVia = "sso_google"
-	UserListDataAttributesJoinedViaSsoSlack            UserListDataAttributesJoinedVia = "sso_slack"
-	UserListDataAttributesJoinedViaUnknown             UserListDataAttributesJoinedVia = "unknown"
-	UserListDataAttributesJoinedViaWeb                 UserListDataAttributesJoinedVia = "web"
-)
-
-// Valid indicates whether the value is a known member of the UserListDataAttributesJoinedVia enum.
-func (e UserListDataAttributesJoinedVia) Valid() bool {
-	switch e {
-	case UserListDataAttributesJoinedViaGoogleDirectorySync:
-		return true
-	case UserListDataAttributesJoinedViaImport:
-		return true
-	case UserListDataAttributesJoinedViaInvite:
-		return true
-	case UserListDataAttributesJoinedViaRootlyAdmin:
-		return true
-	case UserListDataAttributesJoinedViaScim:
-		return true
-	case UserListDataAttributesJoinedViaSso:
-		return true
-	case UserListDataAttributesJoinedViaSsoGoogle:
-		return true
-	case UserListDataAttributesJoinedViaSsoSlack:
-		return true
-	case UserListDataAttributesJoinedViaUnknown:
-		return true
-	case UserListDataAttributesJoinedViaWeb:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for UserListDataType.
 const (
 	UserListDataTypeUsers UserListDataType = "users"
@@ -46120,16 +44419,16 @@ func (e UserNotificationRuleEnabledContactTypes) Valid() bool {
 
 // Defines values for UserNotificationRuleNotificationType.
 const (
-	Audible UserNotificationRuleNotificationType = "audible"
-	Quiet   UserNotificationRuleNotificationType = "quiet"
+	UserNotificationRuleNotificationTypeAudible UserNotificationRuleNotificationType = "audible"
+	UserNotificationRuleNotificationTypeQuiet   UserNotificationRuleNotificationType = "quiet"
 )
 
 // Valid indicates whether the value is a known member of the UserNotificationRuleNotificationType enum.
 func (e UserNotificationRuleNotificationType) Valid() bool {
 	switch e {
-	case Audible:
+	case UserNotificationRuleNotificationTypeAudible:
 		return true
-	case Quiet:
+	case UserNotificationRuleNotificationTypeQuiet:
 		return true
 	default:
 		return false
@@ -46228,19 +44527,19 @@ func (e UserResponseDataType) Valid() bool {
 
 // Defines values for VerifiedDomainSource.
 const (
-	VerifiedDomainSourceManual    VerifiedDomainSource = "manual"
-	VerifiedDomainSourceMigration VerifiedDomainSource = "migration"
-	VerifiedDomainSourceOauthAuto VerifiedDomainSource = "oauth_auto"
+	Manual    VerifiedDomainSource = "manual"
+	Migration VerifiedDomainSource = "migration"
+	OauthAuto VerifiedDomainSource = "oauth_auto"
 )
 
 // Valid indicates whether the value is a known member of the VerifiedDomainSource enum.
 func (e VerifiedDomainSource) Valid() bool {
 	switch e {
-	case VerifiedDomainSourceManual:
+	case Manual:
 		return true
-	case VerifiedDomainSourceMigration:
+	case Migration:
 		return true
-	case VerifiedDomainSourceOauthAuto:
+	case OauthAuto:
 		return true
 	default:
 		return false
@@ -46354,44 +44653,40 @@ func (e WebhooksDeliveryResponseDataType) Valid() bool {
 
 // Defines values for WebhooksEndpointEventTypes.
 const (
-	WebhooksEndpointEventTypesAlertCreated                       WebhooksEndpointEventTypes = "alert.created"
-	WebhooksEndpointEventTypesAlertUpdated                       WebhooksEndpointEventTypes = "alert.updated"
-	WebhooksEndpointEventTypesAuditLogCreated                    WebhooksEndpointEventTypes = "audit_log.created"
-	WebhooksEndpointEventTypesGeniusWorkflowRunCanceled          WebhooksEndpointEventTypes = "genius_workflow_run.canceled"
-	WebhooksEndpointEventTypesGeniusWorkflowRunCompleted         WebhooksEndpointEventTypes = "genius_workflow_run.completed"
-	WebhooksEndpointEventTypesGeniusWorkflowRunFailed            WebhooksEndpointEventTypes = "genius_workflow_run.failed"
-	WebhooksEndpointEventTypesGeniusWorkflowRunQueued            WebhooksEndpointEventTypes = "genius_workflow_run.queued"
-	WebhooksEndpointEventTypesGeniusWorkflowRunStarted           WebhooksEndpointEventTypes = "genius_workflow_run.started"
-	WebhooksEndpointEventTypesIncidentCancelled                  WebhooksEndpointEventTypes = "incident.cancelled"
-	WebhooksEndpointEventTypesIncidentClosed                     WebhooksEndpointEventTypes = "incident.closed"
-	WebhooksEndpointEventTypesIncidentCreated                    WebhooksEndpointEventTypes = "incident.created"
-	WebhooksEndpointEventTypesIncidentCustomFieldUpdated         WebhooksEndpointEventTypes = "incident.custom_field.updated"
-	WebhooksEndpointEventTypesIncidentDeleted                    WebhooksEndpointEventTypes = "incident.deleted"
-	WebhooksEndpointEventTypesIncidentEventCreated               WebhooksEndpointEventTypes = "incident_event.created"
-	WebhooksEndpointEventTypesIncidentEventDeleted               WebhooksEndpointEventTypes = "incident_event.deleted"
-	WebhooksEndpointEventTypesIncidentEventUpdated               WebhooksEndpointEventTypes = "incident_event.updated"
-	WebhooksEndpointEventTypesIncidentInTriage                   WebhooksEndpointEventTypes = "incident.in_triage"
-	WebhooksEndpointEventTypesIncidentMitigated                  WebhooksEndpointEventTypes = "incident.mitigated"
-	WebhooksEndpointEventTypesIncidentPostMortemCreated          WebhooksEndpointEventTypes = "incident_post_mortem.created"
-	WebhooksEndpointEventTypesIncidentPostMortemDeleted          WebhooksEndpointEventTypes = "incident_post_mortem.deleted"
-	WebhooksEndpointEventTypesIncidentPostMortemPublished        WebhooksEndpointEventTypes = "incident_post_mortem.published"
-	WebhooksEndpointEventTypesIncidentPostMortemUpdated          WebhooksEndpointEventTypes = "incident_post_mortem.updated"
-	WebhooksEndpointEventTypesIncidentResolved                   WebhooksEndpointEventTypes = "incident.resolved"
-	WebhooksEndpointEventTypesIncidentRetrospectiveCompleted     WebhooksEndpointEventTypes = "incident.retrospective.completed"
-	WebhooksEndpointEventTypesIncidentRetrospectiveStepCompleted WebhooksEndpointEventTypes = "incident_retrospective_step.completed"
-	WebhooksEndpointEventTypesIncidentRetrospectiveStepUpdated   WebhooksEndpointEventTypes = "incident_retrospective_step.updated"
-	WebhooksEndpointEventTypesIncidentScheduledCompleted         WebhooksEndpointEventTypes = "incident.scheduled.completed"
-	WebhooksEndpointEventTypesIncidentScheduledCreated           WebhooksEndpointEventTypes = "incident.scheduled.created"
-	WebhooksEndpointEventTypesIncidentScheduledDeleted           WebhooksEndpointEventTypes = "incident.scheduled.deleted"
-	WebhooksEndpointEventTypesIncidentScheduledInProgress        WebhooksEndpointEventTypes = "incident.scheduled.in_progress"
-	WebhooksEndpointEventTypesIncidentScheduledUpdated           WebhooksEndpointEventTypes = "incident.scheduled.updated"
-	WebhooksEndpointEventTypesIncidentStatusPageEventCreated     WebhooksEndpointEventTypes = "incident_status_page_event.created"
-	WebhooksEndpointEventTypesIncidentStatusPageEventDeleted     WebhooksEndpointEventTypes = "incident_status_page_event.deleted"
-	WebhooksEndpointEventTypesIncidentStatusPageEventUpdated     WebhooksEndpointEventTypes = "incident_status_page_event.updated"
-	WebhooksEndpointEventTypesIncidentUpdated                    WebhooksEndpointEventTypes = "incident.updated"
-	WebhooksEndpointEventTypesPulseCreated                       WebhooksEndpointEventTypes = "pulse.created"
-	WebhooksEndpointEventTypesShiftEnded                         WebhooksEndpointEventTypes = "shift.ended"
-	WebhooksEndpointEventTypesShiftStarted                       WebhooksEndpointEventTypes = "shift.started"
+	WebhooksEndpointEventTypesAlertCreated                   WebhooksEndpointEventTypes = "alert.created"
+	WebhooksEndpointEventTypesAlertUpdated                   WebhooksEndpointEventTypes = "alert.updated"
+	WebhooksEndpointEventTypesAuditLogCreated                WebhooksEndpointEventTypes = "audit_log.created"
+	WebhooksEndpointEventTypesGeniusWorkflowRunCanceled      WebhooksEndpointEventTypes = "genius_workflow_run.canceled"
+	WebhooksEndpointEventTypesGeniusWorkflowRunCompleted     WebhooksEndpointEventTypes = "genius_workflow_run.completed"
+	WebhooksEndpointEventTypesGeniusWorkflowRunFailed        WebhooksEndpointEventTypes = "genius_workflow_run.failed"
+	WebhooksEndpointEventTypesGeniusWorkflowRunQueued        WebhooksEndpointEventTypes = "genius_workflow_run.queued"
+	WebhooksEndpointEventTypesGeniusWorkflowRunStarted       WebhooksEndpointEventTypes = "genius_workflow_run.started"
+	WebhooksEndpointEventTypesIncidentCancelled              WebhooksEndpointEventTypes = "incident.cancelled"
+	WebhooksEndpointEventTypesIncidentCreated                WebhooksEndpointEventTypes = "incident.created"
+	WebhooksEndpointEventTypesIncidentCustomFieldUpdated     WebhooksEndpointEventTypes = "incident.custom_field.updated"
+	WebhooksEndpointEventTypesIncidentDeleted                WebhooksEndpointEventTypes = "incident.deleted"
+	WebhooksEndpointEventTypesIncidentEventCreated           WebhooksEndpointEventTypes = "incident_event.created"
+	WebhooksEndpointEventTypesIncidentEventDeleted           WebhooksEndpointEventTypes = "incident_event.deleted"
+	WebhooksEndpointEventTypesIncidentEventUpdated           WebhooksEndpointEventTypes = "incident_event.updated"
+	WebhooksEndpointEventTypesIncidentInTriage               WebhooksEndpointEventTypes = "incident.in_triage"
+	WebhooksEndpointEventTypesIncidentMitigated              WebhooksEndpointEventTypes = "incident.mitigated"
+	WebhooksEndpointEventTypesIncidentPostMortemCreated      WebhooksEndpointEventTypes = "incident_post_mortem.created"
+	WebhooksEndpointEventTypesIncidentPostMortemDeleted      WebhooksEndpointEventTypes = "incident_post_mortem.deleted"
+	WebhooksEndpointEventTypesIncidentPostMortemPublished    WebhooksEndpointEventTypes = "incident_post_mortem.published"
+	WebhooksEndpointEventTypesIncidentPostMortemUpdated      WebhooksEndpointEventTypes = "incident_post_mortem.updated"
+	WebhooksEndpointEventTypesIncidentResolved               WebhooksEndpointEventTypes = "incident.resolved"
+	WebhooksEndpointEventTypesIncidentScheduledCompleted     WebhooksEndpointEventTypes = "incident.scheduled.completed"
+	WebhooksEndpointEventTypesIncidentScheduledCreated       WebhooksEndpointEventTypes = "incident.scheduled.created"
+	WebhooksEndpointEventTypesIncidentScheduledDeleted       WebhooksEndpointEventTypes = "incident.scheduled.deleted"
+	WebhooksEndpointEventTypesIncidentScheduledInProgress    WebhooksEndpointEventTypes = "incident.scheduled.in_progress"
+	WebhooksEndpointEventTypesIncidentScheduledUpdated       WebhooksEndpointEventTypes = "incident.scheduled.updated"
+	WebhooksEndpointEventTypesIncidentStatusPageEventCreated WebhooksEndpointEventTypes = "incident_status_page_event.created"
+	WebhooksEndpointEventTypesIncidentStatusPageEventDeleted WebhooksEndpointEventTypes = "incident_status_page_event.deleted"
+	WebhooksEndpointEventTypesIncidentStatusPageEventUpdated WebhooksEndpointEventTypes = "incident_status_page_event.updated"
+	WebhooksEndpointEventTypesIncidentUpdated                WebhooksEndpointEventTypes = "incident.updated"
+	WebhooksEndpointEventTypesPulseCreated                   WebhooksEndpointEventTypes = "pulse.created"
+	WebhooksEndpointEventTypesShiftEnded                     WebhooksEndpointEventTypes = "shift.ended"
+	WebhooksEndpointEventTypesShiftStarted                   WebhooksEndpointEventTypes = "shift.started"
 )
 
 // Valid indicates whether the value is a known member of the WebhooksEndpointEventTypes enum.
@@ -46414,8 +44709,6 @@ func (e WebhooksEndpointEventTypes) Valid() bool {
 	case WebhooksEndpointEventTypesGeniusWorkflowRunStarted:
 		return true
 	case WebhooksEndpointEventTypesIncidentCancelled:
-		return true
-	case WebhooksEndpointEventTypesIncidentClosed:
 		return true
 	case WebhooksEndpointEventTypesIncidentCreated:
 		return true
@@ -46442,12 +44735,6 @@ func (e WebhooksEndpointEventTypes) Valid() bool {
 	case WebhooksEndpointEventTypesIncidentPostMortemUpdated:
 		return true
 	case WebhooksEndpointEventTypesIncidentResolved:
-		return true
-	case WebhooksEndpointEventTypesIncidentRetrospectiveCompleted:
-		return true
-	case WebhooksEndpointEventTypesIncidentRetrospectiveStepCompleted:
-		return true
-	case WebhooksEndpointEventTypesIncidentRetrospectiveStepUpdated:
 		return true
 	case WebhooksEndpointEventTypesIncidentScheduledCompleted:
 		return true
@@ -46510,19 +44797,19 @@ func (e WebhooksEndpointResponseDataType) Valid() bool {
 
 // Defines values for WorkflowFailureNotificationMode.
 const (
-	WorkflowFailureNotificationModeCustom  WorkflowFailureNotificationMode = "custom"
-	WorkflowFailureNotificationModeInherit WorkflowFailureNotificationMode = "inherit"
-	WorkflowFailureNotificationModeOff     WorkflowFailureNotificationMode = "off"
+	Custom  WorkflowFailureNotificationMode = "custom"
+	Inherit WorkflowFailureNotificationMode = "inherit"
+	Off     WorkflowFailureNotificationMode = "off"
 )
 
 // Valid indicates whether the value is a known member of the WorkflowFailureNotificationMode enum.
 func (e WorkflowFailureNotificationMode) Valid() bool {
 	switch e {
-	case WorkflowFailureNotificationModeCustom:
+	case Custom:
 		return true
-	case WorkflowFailureNotificationModeInherit:
+	case Inherit:
 		return true
-	case WorkflowFailureNotificationModeOff:
+	case Off:
 		return true
 	default:
 		return false
@@ -46702,37 +44989,37 @@ func (e WorkflowCustomFieldSelectionResponseDataType) Valid() bool {
 
 // Defines values for WorkflowFormFieldConditionIncidentCondition.
 const (
-	ANY          WorkflowFormFieldConditionIncidentCondition = "ANY"
-	CONTAINS     WorkflowFormFieldConditionIncidentCondition = "CONTAINS"
-	CONTAINSALL  WorkflowFormFieldConditionIncidentCondition = "CONTAINS_ALL"
-	CONTAINSNONE WorkflowFormFieldConditionIncidentCondition = "CONTAINS_NONE"
-	IS           WorkflowFormFieldConditionIncidentCondition = "IS"
-	ISNOT        WorkflowFormFieldConditionIncidentCondition = "IS NOT"
-	NONE         WorkflowFormFieldConditionIncidentCondition = "NONE"
-	SET          WorkflowFormFieldConditionIncidentCondition = "SET"
-	UNSET        WorkflowFormFieldConditionIncidentCondition = "UNSET"
+	WorkflowFormFieldConditionIncidentConditionANY          WorkflowFormFieldConditionIncidentCondition = "ANY"
+	WorkflowFormFieldConditionIncidentConditionCONTAINS     WorkflowFormFieldConditionIncidentCondition = "CONTAINS"
+	WorkflowFormFieldConditionIncidentConditionCONTAINSALL  WorkflowFormFieldConditionIncidentCondition = "CONTAINS_ALL"
+	WorkflowFormFieldConditionIncidentConditionCONTAINSNONE WorkflowFormFieldConditionIncidentCondition = "CONTAINS_NONE"
+	WorkflowFormFieldConditionIncidentConditionIS           WorkflowFormFieldConditionIncidentCondition = "IS"
+	WorkflowFormFieldConditionIncidentConditionISNOT        WorkflowFormFieldConditionIncidentCondition = "IS NOT"
+	WorkflowFormFieldConditionIncidentConditionNONE         WorkflowFormFieldConditionIncidentCondition = "NONE"
+	WorkflowFormFieldConditionIncidentConditionSET          WorkflowFormFieldConditionIncidentCondition = "SET"
+	WorkflowFormFieldConditionIncidentConditionUNSET        WorkflowFormFieldConditionIncidentCondition = "UNSET"
 )
 
 // Valid indicates whether the value is a known member of the WorkflowFormFieldConditionIncidentCondition enum.
 func (e WorkflowFormFieldConditionIncidentCondition) Valid() bool {
 	switch e {
-	case ANY:
+	case WorkflowFormFieldConditionIncidentConditionANY:
 		return true
-	case CONTAINS:
+	case WorkflowFormFieldConditionIncidentConditionCONTAINS:
 		return true
-	case CONTAINSALL:
+	case WorkflowFormFieldConditionIncidentConditionCONTAINSALL:
 		return true
-	case CONTAINSNONE:
+	case WorkflowFormFieldConditionIncidentConditionCONTAINSNONE:
 		return true
-	case IS:
+	case WorkflowFormFieldConditionIncidentConditionIS:
 		return true
-	case ISNOT:
+	case WorkflowFormFieldConditionIncidentConditionISNOT:
 		return true
-	case NONE:
+	case WorkflowFormFieldConditionIncidentConditionNONE:
 		return true
-	case SET:
+	case WorkflowFormFieldConditionIncidentConditionSET:
 		return true
-	case UNSET:
+	case WorkflowFormFieldConditionIncidentConditionUNSET:
 		return true
 	default:
 		return false
@@ -46864,28 +45151,28 @@ func (e WorkflowResponseDataType) Valid() bool {
 
 // Defines values for WorkflowRunStatus.
 const (
-	Canceled            WorkflowRunStatus = "canceled"
-	Completed           WorkflowRunStatus = "completed"
-	CompletedWithErrors WorkflowRunStatus = "completed_with_errors"
-	Failed              WorkflowRunStatus = "failed"
-	Queued              WorkflowRunStatus = "queued"
-	Started             WorkflowRunStatus = "started"
+	WorkflowRunStatusCanceled            WorkflowRunStatus = "canceled"
+	WorkflowRunStatusCompleted           WorkflowRunStatus = "completed"
+	WorkflowRunStatusCompletedWithErrors WorkflowRunStatus = "completed_with_errors"
+	WorkflowRunStatusFailed              WorkflowRunStatus = "failed"
+	WorkflowRunStatusQueued              WorkflowRunStatus = "queued"
+	WorkflowRunStatusStarted             WorkflowRunStatus = "started"
 )
 
 // Valid indicates whether the value is a known member of the WorkflowRunStatus enum.
 func (e WorkflowRunStatus) Valid() bool {
 	switch e {
-	case Canceled:
+	case WorkflowRunStatusCanceled:
 		return true
-	case Completed:
+	case WorkflowRunStatusCompleted:
 		return true
-	case CompletedWithErrors:
+	case WorkflowRunStatusCompletedWithErrors:
 		return true
-	case Failed:
+	case WorkflowRunStatusFailed:
 		return true
-	case Queued:
+	case WorkflowRunStatusQueued:
 		return true
-	case Started:
+	case WorkflowRunStatusStarted:
 		return true
 	default:
 		return false
@@ -46973,36 +45260,6 @@ func (e WorkflowTaskResponseDataType) Valid() bool {
 	}
 }
 
-// Defines values for ListAIAutomationsParamsSort.
-const (
-	ListAIAutomationsParamsSortCreatedAt      ListAIAutomationsParamsSort = "created_at"
-	ListAIAutomationsParamsSortMinusCreatedAt ListAIAutomationsParamsSort = "-created_at"
-	ListAIAutomationsParamsSortMinusName      ListAIAutomationsParamsSort = "-name"
-	ListAIAutomationsParamsSortMinusUpdatedAt ListAIAutomationsParamsSort = "-updated_at"
-	ListAIAutomationsParamsSortName           ListAIAutomationsParamsSort = "name"
-	ListAIAutomationsParamsSortUpdatedAt      ListAIAutomationsParamsSort = "updated_at"
-)
-
-// Valid indicates whether the value is a known member of the ListAIAutomationsParamsSort enum.
-func (e ListAIAutomationsParamsSort) Valid() bool {
-	switch e {
-	case ListAIAutomationsParamsSortCreatedAt:
-		return true
-	case ListAIAutomationsParamsSortMinusCreatedAt:
-		return true
-	case ListAIAutomationsParamsSortMinusName:
-		return true
-	case ListAIAutomationsParamsSortMinusUpdatedAt:
-		return true
-	case ListAIAutomationsParamsSortName:
-		return true
-	case ListAIAutomationsParamsSortUpdatedAt:
-		return true
-	default:
-		return false
-	}
-}
-
 // Defines values for CreateAiChatParamsDecision.
 const (
 	CreateAiChatParamsDecisionCancel  CreateAiChatParamsDecision = "cancel"
@@ -47033,6 +45290,36 @@ func (e StreamAiChatParamsDecision) Valid() bool {
 	case StreamAiChatParamsDecisionCancel:
 		return true
 	case StreamAiChatParamsDecisionConfirm:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ListAIAutomationsParamsSort.
+const (
+	ListAIAutomationsParamsSortCreatedAt      ListAIAutomationsParamsSort = "created_at"
+	ListAIAutomationsParamsSortMinusCreatedAt ListAIAutomationsParamsSort = "-created_at"
+	ListAIAutomationsParamsSortMinusName      ListAIAutomationsParamsSort = "-name"
+	ListAIAutomationsParamsSortMinusUpdatedAt ListAIAutomationsParamsSort = "-updated_at"
+	ListAIAutomationsParamsSortName           ListAIAutomationsParamsSort = "name"
+	ListAIAutomationsParamsSortUpdatedAt      ListAIAutomationsParamsSort = "updated_at"
+)
+
+// Valid indicates whether the value is a known member of the ListAIAutomationsParamsSort enum.
+func (e ListAIAutomationsParamsSort) Valid() bool {
+	switch e {
+	case ListAIAutomationsParamsSortCreatedAt:
+		return true
+	case ListAIAutomationsParamsSortMinusCreatedAt:
+		return true
+	case ListAIAutomationsParamsSortMinusName:
+		return true
+	case ListAIAutomationsParamsSortMinusUpdatedAt:
+		return true
+	case ListAIAutomationsParamsSortName:
+		return true
+	case ListAIAutomationsParamsSortUpdatedAt:
 		return true
 	default:
 		return false
@@ -47100,7 +45387,6 @@ const (
 	ListAlertEventsFeedParamsFilterKindNote          ListAlertEventsFeedParamsFilterKind = "note"
 	ListAlertEventsFeedParamsFilterKindNotification  ListAlertEventsFeedParamsFilterKind = "notification"
 	ListAlertEventsFeedParamsFilterKindRecording     ListAlertEventsFeedParamsFilterKind = "recording"
-	ListAlertEventsFeedParamsFilterKindSlackReply    ListAlertEventsFeedParamsFilterKind = "slack_reply"
 	ListAlertEventsFeedParamsFilterKindStatusUpdate  ListAlertEventsFeedParamsFilterKind = "status_update"
 )
 
@@ -47129,8 +45415,6 @@ func (e ListAlertEventsFeedParamsFilterKind) Valid() bool {
 		return true
 	case ListAlertEventsFeedParamsFilterKindRecording:
 		return true
-	case ListAlertEventsFeedParamsFilterKindSlackReply:
-		return true
 	case ListAlertEventsFeedParamsFilterKindStatusUpdate:
 		return true
 	default:
@@ -47152,7 +45436,6 @@ const (
 	Cleared                   ListAlertEventsFeedParamsFilterAction = "cleared"
 	Created                   ListAlertEventsFeedParamsFilterAction = "created"
 	Deferred                  ListAlertEventsFeedParamsFilterAction = "deferred"
-	DetailsUpdated            ListAlertEventsFeedParamsFilterAction = "details_updated"
 	Emailed                   ListAlertEventsFeedParamsFilterAction = "emailed"
 	Escalated                 ListAlertEventsFeedParamsFilterAction = "escalated"
 	EscalationPolicyPaged     ListAlertEventsFeedParamsFilterAction = "escalation_policy_paged"
@@ -47211,8 +45494,6 @@ func (e ListAlertEventsFeedParamsFilterAction) Valid() bool {
 	case Created:
 		return true
 	case Deferred:
-		return true
-	case DetailsUpdated:
 		return true
 	case Emailed:
 		return true
@@ -47827,52 +46108,19 @@ func (e CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionActionType) 
 
 // Defines values for CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersType.
 const (
-	Boolean CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersType = "boolean"
-	Number  CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersType = "number"
-	String  CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersType = "string"
+	CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersTypeBoolean CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersType = "boolean"
+	CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersTypeNumber  CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersType = "number"
+	CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersTypeString  CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersType = "string"
 )
 
 // Valid indicates whether the value is a known member of the CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersType enum.
 func (e CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersType) Valid() bool {
 	switch e {
-	case Boolean:
+	case CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersTypeBoolean:
 		return true
-	case Number:
+	case CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersTypeNumber:
 		return true
-	case String:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataAttributesEntityType.
-const (
-	CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataAttributesEntityTypeAlert    CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataAttributesEntityType = "alert"
-	CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataAttributesEntityTypeIncident CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataAttributesEntityType = "incident"
-)
-
-// Valid indicates whether the value is a known member of the CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataAttributesEntityType enum.
-func (e CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataAttributesEntityType) Valid() bool {
-	switch e {
-	case CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataAttributesEntityTypeAlert:
-		return true
-	case CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataAttributesEntityTypeIncident:
-		return true
-	default:
-		return false
-	}
-}
-
-// Defines values for CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataType.
-const (
-	CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataTypeEdgeConnectorActionRuns CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataType = "edge_connector_action_runs"
-)
-
-// Valid indicates whether the value is a known member of the CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataType enum.
-func (e CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataType) Valid() bool {
-	switch e {
-	case CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataTypeEdgeConnectorActionRuns:
+	case CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersTypeString:
 		return true
 	default:
 		return false
@@ -47899,16 +46147,16 @@ func (e UpdateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionActionType) 
 
 // Defines values for UpdateEdgeConnectorApplicationVndAPIPlusJSONBodyDataAttributesStatus.
 const (
-	Active UpdateEdgeConnectorApplicationVndAPIPlusJSONBodyDataAttributesStatus = "active"
-	Paused UpdateEdgeConnectorApplicationVndAPIPlusJSONBodyDataAttributesStatus = "paused"
+	UpdateEdgeConnectorApplicationVndAPIPlusJSONBodyDataAttributesStatusActive UpdateEdgeConnectorApplicationVndAPIPlusJSONBodyDataAttributesStatus = "active"
+	UpdateEdgeConnectorApplicationVndAPIPlusJSONBodyDataAttributesStatusPaused UpdateEdgeConnectorApplicationVndAPIPlusJSONBodyDataAttributesStatus = "paused"
 )
 
 // Valid indicates whether the value is a known member of the UpdateEdgeConnectorApplicationVndAPIPlusJSONBodyDataAttributesStatus enum.
 func (e UpdateEdgeConnectorApplicationVndAPIPlusJSONBodyDataAttributesStatus) Valid() bool {
 	switch e {
-	case Active:
+	case UpdateEdgeConnectorApplicationVndAPIPlusJSONBodyDataAttributesStatusActive:
 		return true
-	case Paused:
+	case UpdateEdgeConnectorApplicationVndAPIPlusJSONBodyDataAttributesStatusPaused:
 		return true
 	default:
 		return false
@@ -49263,49 +47511,47 @@ type AcknowledgeAlertDataType string
 
 // ActionItemTriggerParams defines model for action_item_trigger_params.
 type ActionItemTriggerParams struct {
-	IncidentActionItemCondition                  *ActionItemTriggerParamsIncidentActionItemCondition                  `json:"incident_action_item_condition,omitempty"`
-	IncidentActionItemConditionGroup             *ActionItemTriggerParamsIncidentActionItemConditionGroup             `json:"incident_action_item_condition_group,omitempty"`
-	IncidentActionItemConditionKind              *ActionItemTriggerParamsIncidentActionItemConditionKind              `json:"incident_action_item_condition_kind,omitempty"`
-	IncidentActionItemConditionPriority          *ActionItemTriggerParamsIncidentActionItemConditionPriority          `json:"incident_action_item_condition_priority,omitempty"`
-	IncidentActionItemConditionStatus            *ActionItemTriggerParamsIncidentActionItemConditionStatus            `json:"incident_action_item_condition_status,omitempty"`
-	IncidentActionItemGroupIds                   *[]string                                                            `json:"incident_action_item_group_ids,omitempty"`
-	IncidentActionItemKinds                      *[]ActionItemTriggerParamsIncidentActionItemKinds                    `json:"incident_action_item_kinds,omitempty"`
-	IncidentActionItemPriorities                 *[]ActionItemTriggerParamsIncidentActionItemPriorities               `json:"incident_action_item_priorities,omitempty"`
-	IncidentActionItemStatuses                   *[]ActionItemTriggerParamsIncidentActionItemStatuses                 `json:"incident_action_item_statuses,omitempty"`
-	IncidentCondition                            *ActionItemTriggerParamsIncidentCondition                            `json:"incident_condition,omitempty"`
-	IncidentConditionAcknowledgedAt              *ActionItemTriggerParamsIncidentConditionAcknowledgedAt              `json:"incident_condition_acknowledged_at,omitempty"`
-	IncidentConditionDetectedAt                  *ActionItemTriggerParamsIncidentConditionDetectedAt                  `json:"incident_condition_detected_at,omitempty"`
-	IncidentConditionEnvironment                 *ActionItemTriggerParamsIncidentConditionEnvironment                 `json:"incident_condition_environment,omitempty"`
-	IncidentConditionFunctionality               *ActionItemTriggerParamsIncidentConditionFunctionality               `json:"incident_condition_functionality,omitempty"`
-	IncidentConditionGroup                       *ActionItemTriggerParamsIncidentConditionGroup                       `json:"incident_condition_group,omitempty"`
-	IncidentConditionIncidentRoles               *ActionItemTriggerParamsIncidentConditionIncidentRoles               `json:"incident_condition_incident_roles,omitempty"`
-	IncidentConditionIncidentType                *ActionItemTriggerParamsIncidentConditionIncidentType                `json:"incident_condition_incident_type,omitempty"`
-	IncidentConditionKind                        *ActionItemTriggerParamsIncidentConditionKind                        `json:"incident_condition_kind,omitempty"`
-	IncidentConditionLabel                       *ActionItemTriggerParamsIncidentConditionLabel                       `json:"incident_condition_label,omitempty"`
-	IncidentConditionLabelUseRegexp              *bool                                                                `json:"incident_condition_label_use_regexp,omitempty"`
-	IncidentConditionMitigatedAt                 *ActionItemTriggerParamsIncidentConditionMitigatedAt                 `json:"incident_condition_mitigated_at,omitempty"`
-	IncidentConditionResolvedAt                  *ActionItemTriggerParamsIncidentConditionResolvedAt                  `json:"incident_condition_resolved_at,omitempty"`
-	IncidentConditionRetrospectiveProgressStatus *ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus `json:"incident_condition_retrospective_progress_status,omitempty"`
-	IncidentConditionScheduledFor                *ActionItemTriggerParamsIncidentConditionScheduledFor                `json:"incident_condition_scheduled_for,omitempty"`
-	IncidentConditionScheduledUntil              *ActionItemTriggerParamsIncidentConditionScheduledUntil              `json:"incident_condition_scheduled_until,omitempty"`
-	IncidentConditionService                     *ActionItemTriggerParamsIncidentConditionService                     `json:"incident_condition_service,omitempty"`
-	IncidentConditionSeverity                    *ActionItemTriggerParamsIncidentConditionSeverity                    `json:"incident_condition_severity,omitempty"`
-	IncidentConditionStartedAt                   *ActionItemTriggerParamsIncidentConditionStartedAt                   `json:"incident_condition_started_at,omitempty"`
-	IncidentConditionStatus                      *ActionItemTriggerParamsIncidentConditionStatus                      `json:"incident_condition_status,omitempty"`
-	IncidentConditionSubStatus                   *ActionItemTriggerParamsIncidentConditionSubStatus                   `json:"incident_condition_sub_status,omitempty"`
-	IncidentConditionSummary                     *ActionItemTriggerParamsIncidentConditionSummary                     `json:"incident_condition_summary,omitempty"`
-	IncidentConditionVisibility                  *ActionItemTriggerParamsIncidentConditionVisibility                  `json:"incident_condition_visibility,omitempty"`
-	IncidentConditionalInactivity                *ActionItemTriggerParamsIncidentConditionalInactivity                `json:"incident_conditional_inactivity,omitempty"`
+	IncidentActionItemCondition         *ActionItemTriggerParamsIncidentActionItemCondition         `json:"incident_action_item_condition,omitempty"`
+	IncidentActionItemConditionGroup    *ActionItemTriggerParamsIncidentActionItemConditionGroup    `json:"incident_action_item_condition_group,omitempty"`
+	IncidentActionItemConditionKind     *ActionItemTriggerParamsIncidentActionItemConditionKind     `json:"incident_action_item_condition_kind,omitempty"`
+	IncidentActionItemConditionPriority *ActionItemTriggerParamsIncidentActionItemConditionPriority `json:"incident_action_item_condition_priority,omitempty"`
+	IncidentActionItemConditionStatus   *ActionItemTriggerParamsIncidentActionItemConditionStatus   `json:"incident_action_item_condition_status,omitempty"`
+	IncidentActionItemGroupIds          *[]string                                                   `json:"incident_action_item_group_ids,omitempty"`
+	IncidentActionItemKinds             *[]ActionItemTriggerParamsIncidentActionItemKinds           `json:"incident_action_item_kinds,omitempty"`
+	IncidentActionItemPriorities        *[]ActionItemTriggerParamsIncidentActionItemPriorities      `json:"incident_action_item_priorities,omitempty"`
+	IncidentActionItemStatuses          *[]ActionItemTriggerParamsIncidentActionItemStatuses        `json:"incident_action_item_statuses,omitempty"`
+	IncidentCondition                   *ActionItemTriggerParamsIncidentCondition                   `json:"incident_condition,omitempty"`
+	IncidentConditionAcknowledgedAt     *ActionItemTriggerParamsIncidentConditionAcknowledgedAt     `json:"incident_condition_acknowledged_at,omitempty"`
+	IncidentConditionDetectedAt         *ActionItemTriggerParamsIncidentConditionDetectedAt         `json:"incident_condition_detected_at,omitempty"`
+	IncidentConditionEnvironment        *ActionItemTriggerParamsIncidentConditionEnvironment        `json:"incident_condition_environment,omitempty"`
+	IncidentConditionFunctionality      *ActionItemTriggerParamsIncidentConditionFunctionality      `json:"incident_condition_functionality,omitempty"`
+	IncidentConditionGroup              *ActionItemTriggerParamsIncidentConditionGroup              `json:"incident_condition_group,omitempty"`
+	IncidentConditionIncidentRoles      *ActionItemTriggerParamsIncidentConditionIncidentRoles      `json:"incident_condition_incident_roles,omitempty"`
+	IncidentConditionIncidentType       *ActionItemTriggerParamsIncidentConditionIncidentType       `json:"incident_condition_incident_type,omitempty"`
+	IncidentConditionKind               *ActionItemTriggerParamsIncidentConditionKind               `json:"incident_condition_kind,omitempty"`
+	IncidentConditionLabel              *ActionItemTriggerParamsIncidentConditionLabel              `json:"incident_condition_label,omitempty"`
+	IncidentConditionLabelUseRegexp     *bool                                                       `json:"incident_condition_label_use_regexp,omitempty"`
+	IncidentConditionMitigatedAt        *ActionItemTriggerParamsIncidentConditionMitigatedAt        `json:"incident_condition_mitigated_at,omitempty"`
+	IncidentConditionResolvedAt         *ActionItemTriggerParamsIncidentConditionResolvedAt         `json:"incident_condition_resolved_at,omitempty"`
+	IncidentConditionScheduledFor       *ActionItemTriggerParamsIncidentConditionScheduledFor       `json:"incident_condition_scheduled_for,omitempty"`
+	IncidentConditionScheduledUntil     *ActionItemTriggerParamsIncidentConditionScheduledUntil     `json:"incident_condition_scheduled_until,omitempty"`
+	IncidentConditionService            *ActionItemTriggerParamsIncidentConditionService            `json:"incident_condition_service,omitempty"`
+	IncidentConditionSeverity           *ActionItemTriggerParamsIncidentConditionSeverity           `json:"incident_condition_severity,omitempty"`
+	IncidentConditionStartedAt          *ActionItemTriggerParamsIncidentConditionStartedAt          `json:"incident_condition_started_at,omitempty"`
+	IncidentConditionStatus             *ActionItemTriggerParamsIncidentConditionStatus             `json:"incident_condition_status,omitempty"`
+	IncidentConditionSubStatus          *ActionItemTriggerParamsIncidentConditionSubStatus          `json:"incident_condition_sub_status,omitempty"`
+	IncidentConditionSummary            *ActionItemTriggerParamsIncidentConditionSummary            `json:"incident_condition_summary,omitempty"`
+	IncidentConditionVisibility         *ActionItemTriggerParamsIncidentConditionVisibility         `json:"incident_condition_visibility,omitempty"`
+	IncidentConditionalInactivity       *ActionItemTriggerParamsIncidentConditionalInactivity       `json:"incident_conditional_inactivity,omitempty"`
 
 	// IncidentInactivityDuration ex. 10 min, 1h, 3 days, 2 weeks
-	IncidentInactivityDuration            *string                                                         `json:"incident_inactivity_duration,omitempty"`
-	IncidentKinds                         *[]ActionItemTriggerParamsIncidentKinds                         `json:"incident_kinds,omitempty"`
-	IncidentLabels                        *[]string                                                       `json:"incident_labels,omitempty"`
-	IncidentRetrospectiveProgressStatuses *[]ActionItemTriggerParamsIncidentRetrospectiveProgressStatuses `json:"incident_retrospective_progress_statuses,omitempty"`
-	IncidentStatuses                      *[]ActionItemTriggerParamsIncidentStatuses                      `json:"incident_statuses,omitempty"`
-	IncidentVisibilities                  *[]bool                                                         `json:"incident_visibilities,omitempty"`
-	TriggerType                           ActionItemTriggerParamsTriggerType                              `json:"trigger_type"`
-	Triggers                              *[]string                                                       `json:"triggers,omitempty"`
+	IncidentInactivityDuration *string                                    `json:"incident_inactivity_duration,omitempty"`
+	IncidentKinds              *[]ActionItemTriggerParamsIncidentKinds    `json:"incident_kinds,omitempty"`
+	IncidentLabels             *[]string                                  `json:"incident_labels,omitempty"`
+	IncidentStatuses           *[]ActionItemTriggerParamsIncidentStatuses `json:"incident_statuses,omitempty"`
+	IncidentVisibilities       *[]bool                                    `json:"incident_visibilities,omitempty"`
+	TriggerType                ActionItemTriggerParamsTriggerType         `json:"trigger_type"`
+	Triggers                   *[]string                                  `json:"triggers,omitempty"`
 }
 
 // ActionItemTriggerParamsIncidentActionItemCondition defines model for ActionItemTriggerParams.IncidentActionItemCondition.
@@ -49368,9 +47614,6 @@ type ActionItemTriggerParamsIncidentConditionMitigatedAt string
 // ActionItemTriggerParamsIncidentConditionResolvedAt defines model for ActionItemTriggerParams.IncidentConditionResolvedAt.
 type ActionItemTriggerParamsIncidentConditionResolvedAt string
 
-// ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus defines model for ActionItemTriggerParams.IncidentConditionRetrospectiveProgressStatus.
-type ActionItemTriggerParamsIncidentConditionRetrospectiveProgressStatus string
-
 // ActionItemTriggerParamsIncidentConditionScheduledFor defines model for ActionItemTriggerParams.IncidentConditionScheduledFor.
 type ActionItemTriggerParamsIncidentConditionScheduledFor string
 
@@ -49403,9 +47646,6 @@ type ActionItemTriggerParamsIncidentConditionalInactivity string
 
 // ActionItemTriggerParamsIncidentKinds defines model for ActionItemTriggerParams.IncidentKinds.
 type ActionItemTriggerParamsIncidentKinds string
-
-// ActionItemTriggerParamsIncidentRetrospectiveProgressStatuses defines model for ActionItemTriggerParams.IncidentRetrospectiveProgressStatuses.
-type ActionItemTriggerParamsIncidentRetrospectiveProgressStatuses string
 
 // ActionItemTriggerParamsIncidentStatuses defines model for ActionItemTriggerParams.IncidentStatuses.
 type ActionItemTriggerParamsIncidentStatuses string
@@ -49696,7 +47936,6 @@ type AiAutomationAttributes struct {
 	ConsecutiveFailuresCount    *int                                          `json:"consecutive_failures_count,omitempty"`
 	CreatedAt                   *time.Time                                    `json:"created_at,omitempty"`
 	CreatedByUserId             *int                                          `json:"created_by_user_id,omitempty"`
-	DestinationIncidentRoleId   *openapi_types.UUID                           `json:"destination_incident_role_id,omitempty"`
 	DestinationKind             *AiAutomationAttributesDestinationKind        `json:"destination_kind,omitempty"`
 	DestinationSlackChannelId   *string                                       `json:"destination_slack_channel_id,omitempty"`
 	DestinationSlackChannelName *string                                       `json:"destination_slack_channel_name,omitempty"`
@@ -49751,18 +47990,15 @@ type AiAutomationAttributes struct {
 			Operator  string   `json:"operator"`
 			Values    []string `json:"values"`
 		} `json:"conditions"`
-		CooldownSeconds int                                      `json:"cooldown_seconds"`
-		EventName       *AiAutomationAttributesTriggersEventName `json:"event_name"`
-		Id              string                                   `json:"id"`
-		NextRunAt       *time.Time                               `json:"next_run_at"`
+		CooldownSeconds  int                                      `json:"cooldown_seconds"`
+		EventName        *AiAutomationAttributesTriggersEventName `json:"event_name"`
+		Id               string                                   `json:"id"`
+		NextRunAt        *time.Time                               `json:"next_run_at"`
+		ScheduleRrule    *string                                  `json:"schedule_rrule"`
+		ScheduleTimezone *string                                  `json:"schedule_timezone"`
+		Source           AiAutomationAttributesTriggersSource     `json:"source"`
 
-		// RepeatIntervalMinutes Incident triggers only. Minutes between repeat runs while the incident is active and still matches; null when the trigger doesn't repeat.
-		RepeatIntervalMinutes *int                                 `json:"repeat_interval_minutes,omitempty"`
-		ScheduleRrule         *string                              `json:"schedule_rrule"`
-		ScheduleTimezone      *string                              `json:"schedule_timezone"`
-		Source                AiAutomationAttributesTriggersSource `json:"source"`
-
-		// WebhookSecretConfigured Webhook triggers only. The secret itself is never returned; generate one with POST /v1/ai/automations/{id}/triggers/{trigger_id}/webhook_secret.
+		// WebhookSecretConfigured Webhook triggers only. The secret itself is never returned; generate one with POST /v1/ai_automations/{id}/triggers/{trigger_id}/webhook_secret.
 		WebhookSecretConfigured *bool `json:"webhook_secret_configured,omitempty"`
 
 		// WebhookSecretRotatedAt Webhook triggers only.
@@ -49943,7 +48179,7 @@ type AiAutomationSlackUsers struct {
 // AiAutomationSlackUsersDataType defines model for AiAutomationSlackUsers.Data.Type.
 type AiAutomationSlackUsersDataType string
 
-// AiAutomationTriggerOptions Options for configuring AI Automation triggers and destinations. `sources` lists each trigger source with its events, condition fields and operators. Send triggers as rows in `triggers`: schedule rows take `schedule_rrule` or the preset fields, and incident, alert, Slack and webhook rows take `event_name` plus `conditions` as `[{field, operator, values}]`, all of which must match. `choice` values must match one of the field's choices (case-insensitive), `text` values are free-form, and `none` operators take no value. Skills are listed by `GET /v1/ai/skills?filter[invocable_by]=automation`; Slack channels, users and user groups are listed by `GET /v1/ai/automations/slack_channels`, `/slack_users` and `/slack_user_groups`. Slack `channel`, `user`, `item_user` and `usergroup` conditions take Slack IDs; `matches_regex` takes Ruby regular expressions (case-insensitive, at most 500 characters). `schedule_rrule` accepts custom RRULEs using `rrule_frequencies`. Any IANA timezone resolved by `ActiveSupport::TimeZone[...]` is accepted; `timezones` is the editor's list.
+// AiAutomationTriggerOptions Options for configuring AI Automation triggers and destinations. `sources` lists each trigger source with its events, condition fields and operators. Send triggers as rows in `triggers`: schedule rows take `schedule_rrule` or the preset fields, and incident, alert, Slack and webhook rows take `event_name` plus `conditions` as `[{field, operator, values}]`, all of which must match. `choice` values must match one of the field's choices (case-insensitive), `text` values are free-form, and `none` operators take no value. Skills are listed by `GET /v1/ai_skills?filter[invocable_by]=automation`; Slack channels, users and user groups are listed by `GET /v1/ai_automations/slack_channels`, `/slack_users` and `/slack_user_groups`. Slack `channel`, `user`, `item_user` and `usergroup` conditions take Slack IDs; `matches_regex` takes Ruby regular expressions (case-insensitive, at most 500 characters). `schedule_rrule` accepts custom RRULEs using `rrule_frequencies`. Any IANA timezone resolved by `ActiveSupport::TimeZone[...]` is accepted; `timezones` is the editor's list.
 type AiAutomationTriggerOptions struct {
 	Data struct {
 		Attributes struct {
@@ -50320,71 +48556,6 @@ type AiChatSessionTitle struct {
 	Title string `json:"title"`
 }
 
-// AiInstruction defines model for ai_instruction.
-type AiInstruction struct {
-	Data struct {
-		Attributes struct {
-			// Body For global, the effective instruction text: Rootly's best-practice default when source is best_practice.
-			Body *string `json:"body,omitempty"`
-
-			// Source Read-only active source: best_practice or custom.
-			Source    *AiInstructionDataAttributesSource  `json:"source,omitempty"`
-			Surface   *AiInstructionDataAttributesSurface `json:"surface,omitempty"`
-			UpdatedAt *time.Time                          `json:"updated_at,omitempty"`
-		} `json:"attributes"`
-		Id   *openapi_types.UUID   `json:"id"`
-		Type AiInstructionDataType `json:"type"`
-	} `json:"data"`
-}
-
-// AiInstructionDataAttributesSource Read-only active source: best_practice or custom.
-type AiInstructionDataAttributesSource string
-
-// AiInstructionDataAttributesSurface defines model for AiInstruction.Data.Attributes.Surface.
-type AiInstructionDataAttributesSurface string
-
-// AiInstructionDataType defines model for AiInstruction.Data.Type.
-type AiInstructionDataType string
-
-// AiInstructionList defines model for ai_instruction_list.
-type AiInstructionList struct {
-	Data []struct {
-		Attributes struct {
-			// Body For global, the effective instruction text: Rootly's best-practice default when source is best_practice.
-			Body *string `json:"body,omitempty"`
-
-			// Source Read-only active source: best_practice or custom.
-			Source    *AiInstructionListDataAttributesSource  `json:"source,omitempty"`
-			Surface   *AiInstructionListDataAttributesSurface `json:"surface,omitempty"`
-			UpdatedAt *time.Time                              `json:"updated_at,omitempty"`
-		} `json:"attributes"`
-		Id   *openapi_types.UUID       `json:"id"`
-		Type AiInstructionListDataType `json:"type"`
-	} `json:"data"`
-}
-
-// AiInstructionListDataAttributesSource Read-only active source: best_practice or custom.
-type AiInstructionListDataAttributesSource string
-
-// AiInstructionListDataAttributesSurface defines model for AiInstructionList.Data.Attributes.Surface.
-type AiInstructionListDataAttributesSurface string
-
-// AiInstructionListDataType defines model for AiInstructionList.Data.Type.
-type AiInstructionListDataType string
-
-// AiInstructionUpdate defines model for ai_instruction_update.
-type AiInstructionUpdate struct {
-	Data struct {
-		Attributes struct {
-			Body string `json:"body"`
-		} `json:"attributes"`
-		Type AiInstructionUpdateDataType `json:"type"`
-	} `json:"data"`
-}
-
-// AiInstructionUpdateDataType defines model for AiInstructionUpdate.Data.Type.
-type AiInstructionUpdateDataType string
-
 // AiSkill defines model for ai_skill.
 type AiSkill struct {
 	Body            *string               `json:"body,omitempty"`
@@ -50511,7 +48682,7 @@ type Alert struct {
 	// AcknowledgedAt When the alert was first acknowledged. Null if it has never been acknowledged. An alert that is retriggered and acknowledged again keeps its original acknowledgement timestamp.
 	AcknowledgedAt *time.Time `json:"acknowledged_at,omitempty"`
 
-	// AlertFieldValues Custom alert field values associated with the alert.
+	// AlertFieldValues Custom alert field values associated with the alert. Only present when the enable_alert_fields feature flag is enabled for the team.
 	AlertFieldValues *[]struct {
 		// AlertFieldId ID of the custom alert field
 		AlertFieldId string `json:"alert_field_id"`
@@ -50536,7 +48707,7 @@ type Alert struct {
 	// AlertUrgencyId The ID of the alert urgency
 	AlertUrgencyId *string `json:"alert_urgency_id,omitempty"`
 
-	// AlertingTargets Alerting targets associated with the alert. Types can include team, user, escalation_policy, service, functionality, slack_channel, microsoft_teams_channel, and google_chat_space. Only present when advanced routing is enabled for the team.
+	// AlertingTargets Alerting targets associated with the alert. Only present when advanced routing is enabled for the team.
 	AlertingTargets *[]struct {
 		// Id ID of the alerting target
 		Id string `json:"id"`
@@ -50603,7 +48774,7 @@ type Alert struct {
 	// NotificationTargetId Only available for organizations with Rootly On-Call enabled. The identifier of the notification target object.
 	NotificationTargetId *string `json:"notification_target_id,omitempty"`
 
-	// NotificationTargetType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.
+	// NotificationTargetType Only available for organizations with Rootly On-Call enabled. Can be one of Group, Service, EscalationPolicy, Functionality, User.
 	NotificationTargetType *AlertNotificationTargetType `json:"notification_target_type,omitempty"`
 
 	// NotifiedUsers Users who were notified about the alert. Included on all non-list responses (show, create, update, resolve, etc.); on list responses only when `include=notified_users` is requested.
@@ -50669,7 +48840,7 @@ type Alert_Labels_Value struct {
 // AlertNoise Whether the alert is marked as noise
 type AlertNoise string
 
-// AlertNotificationTargetType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.
+// AlertNotificationTargetType Only available for organizations with Rootly On-Call enabled. Can be one of Group, Service, EscalationPolicy, Functionality, User.
 type AlertNotificationTargetType string
 
 // AlertStatus The status of the alert
@@ -50690,7 +48861,7 @@ type AlertConfiguration struct {
 	} `json:"alert_acknowledgment,omitempty"`
 	CreatedAt *time.Time `json:"created_at,omitempty"`
 
-	// DefaultUserNotificationSettings Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Only available to organizations with organization-wide default notification settings enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.
+	// DefaultUserNotificationSettings Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Present and accepted only while org-default-notification-settings is on for the team.
 	DefaultUserNotificationSettings *struct {
 		// AudibleContactTypes Channels enabled on a newly created user's audible notification rule. At least one channel is required.
 		AudibleContactTypes *[]AlertConfigurationDefaultUserNotificationSettingsAudibleContactTypes `json:"audible_contact_types,omitempty"`
@@ -50698,14 +48869,14 @@ type AlertConfiguration struct {
 		// QuietContactTypes Channels enabled on a newly created user's quiet notification rule. At least one channel is required.
 		QuietContactTypes *[]AlertConfigurationDefaultUserNotificationSettingsQuietContactTypes `json:"quiet_contact_types,omitempty"`
 
-		// RequireCriticalAlertOrCallOnFirstAudibleLevel Whether users must keep Critical Alerts or Phone Call enabled on level 1 of their audible notification rules. Defaults to true when omitted; updates that omit this key keep the stored value. Only organization owners and admins who can update the alert configuration can change it, and only for organizations with the critical alert or call requirement enabled. Contact support if you need it enabled.
+		// RequireCriticalAlertOrCallOnFirstAudibleLevel Whether users must keep Critical Alerts or Phone Call enabled on level 1 of their audible notification rules. Defaults to true when omitted; updates that omit this key keep the stored value. Only organization owners and admins who can update the alert configuration can change it, and only while the rollout flag is on.
 		RequireCriticalAlertOrCallOnFirstAudibleLevel *bool `json:"require_critical_alert_or_call_on_first_audible_level,omitempty"`
 	} `json:"default_user_notification_settings,omitempty"`
 
 	// ManualPagingFormSettings Stored entity types for the manual paging form, as configured; at least one is required. The form itself may hide a type the team cannot use yet, such as functionality.
 	ManualPagingFormSettings *[]AlertConfigurationManualPagingFormSettings `json:"manual_paging_form_settings,omitempty"`
 
-	// ManualPagingUrgencyIds Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Only available to organizations with the manual paging urgency allowlist enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.
+	// ManualPagingUrgencyIds Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Present and accepted only while the manual-page-urgency-allowlist feature is on for the team.
 	ManualPagingUrgencyIds *[]openapi_types.UUID `json:"manual_paging_urgency_ids,omitempty"`
 	UpdatedAt              *time.Time            `json:"updated_at,omitempty"`
 }
@@ -50744,7 +48915,7 @@ type AlertEvent struct {
 	AlertId   string `json:"alert_id"`
 	CreatedAt string `json:"created_at"`
 
-	// Details Event body. For `slack_reply` events, the reply rendered as HTML once enrichment completes (raw Slack mrkdwn until then).
+	// Details Note message.
 	Details         *string `json:"details,omitempty"`
 	EscalationLevel *int    `json:"escalation_level,omitempty"`
 
@@ -50781,9 +48952,6 @@ type AlertEvent struct {
 	IncidentIds *[]string      `json:"incident_ids,omitempty"`
 	Kind        AlertEventKind `json:"kind"`
 
-	// NotificationType Audible or quiet type of the page that produced this notification event. Null when Rootly cannot tell, and on other event kinds.
-	NotificationType *AlertEventNotificationType `json:"notification_type,omitempty"`
-
 	// PageReason Present on paged events when a user explicitly reassigns the alert to another notification target.
 	PageReason *AlertEventPageReason `json:"page_reason,omitempty"`
 	Schedule   *struct {
@@ -50805,31 +48973,10 @@ type AlertEvent struct {
 	SlackMessagePermalink *string `json:"slack_message_permalink,omitempty"`
 
 	// SlackMessageTs Slack thread ts of the message Rootly posted for this event, when present.
-	SlackMessageTs *string `json:"slack_message_ts,omitempty"`
-
-	// SlackReply Present on slack_reply events: a reply posted in the Slack thread under the alert message.
-	SlackReply *struct {
-		AuthorName        *string `json:"author_name,omitempty"`
-		AuthorSlackUserId *string `json:"author_slack_user_id,omitempty"`
-
-		// Broadcast Whether the reply was also sent to the channel.
-		Broadcast *bool      `json:"broadcast,omitempty"`
-		ChannelId *string    `json:"channel_id,omitempty"`
-		EditedAt  *time.Time `json:"edited_at,omitempty"`
-		Files     *[]struct {
-			Mimetype  *string `json:"mimetype,omitempty"`
-			Name      *string `json:"name,omitempty"`
-			Permalink *string `json:"permalink,omitempty"`
-		} `json:"files,omitempty"`
-		MessageTs *string `json:"message_ts,omitempty"`
-
-		// SlackTeamId Slack workspace ID the reply was posted in.
-		SlackTeamId *string `json:"slack_team_id,omitempty"`
-		ThreadTs    *string `json:"thread_ts,omitempty"`
-	} `json:"slack_reply,omitempty"`
-	Source    string          `json:"source"`
-	UpdatedAt string          `json:"updated_at"`
-	User      *AlertEventUser `json:"user,omitempty"`
+	SlackMessageTs *string         `json:"slack_message_ts,omitempty"`
+	Source         string          `json:"source"`
+	UpdatedAt      string          `json:"updated_at"`
+	User           *AlertEventUser `json:"user,omitempty"`
 
 	// UserId Author of the note.
 	UserId *int `json:"user_id,omitempty"`
@@ -50840,9 +48987,6 @@ type AlertEventAction string
 
 // AlertEventKind defines model for AlertEvent.Kind.
 type AlertEventKind string
-
-// AlertEventNotificationType Audible or quiet type of the page that produced this notification event. Null when Rootly cannot tell, and on other event kinds.
-type AlertEventNotificationType string
 
 // AlertEventPageReason Present on paged events when a user explicitly reassigns the alert to another notification target.
 type AlertEventPageReason string
@@ -51044,9 +49188,6 @@ type AlertGroup struct {
 	// OwnerGroupIds Teams that own this alert group. Admins of an owning team can manage it, and an owned alert group can only target destinations that belong to its owning teams. Only available when owning teams for alert groups are enabled for the organization.
 	OwnerGroupIds *[]openapi_types.UUID `json:"owner_group_ids,omitempty"`
 
-	// Position Where this rule sits in the evaluation order, starting at 1. Null until alert grouping rule ordering is enabled for the organization; rules are then checked from the lowest position up, and new rules are added at the end.
-	Position *int `json:"position,omitempty"`
-
 	// Slug The slug of the alert group
 	Slug    *string `json:"slug,omitempty"`
 	Targets *[]struct {
@@ -51156,10 +49297,7 @@ type AlertRoute struct {
 	OwningTeamIds *[]openapi_types.UUID `json:"owning_team_ids,omitempty"`
 	Rules         *[]struct {
 		// AiSreProvider AI SRE provider that investigates alerts matching this rule. Null disables AI SRE for the rule
-		AiSreProvider *AlertRouteRulesAiSreProvider `json:"ai_sre_provider,omitempty"`
-
-		// AlertsSourceIds Alert sources this rule applies to; empty means all of the route's sources. Returned when the rule is limited to sources or dynamic alert routing is enabled for the organization
-		AlertsSourceIds *[]openapi_types.UUID `json:"alerts_source_ids,omitempty"`
+		AiSreProvider   *AlertRouteRulesAiSreProvider `json:"ai_sre_provider,omitempty"`
 		ConditionGroups []struct {
 			Conditions []struct {
 				// AlertUrgencyIds The Alert Urgency IDs to check in the condition
@@ -51197,33 +49335,18 @@ type AlertRoute struct {
 			// CatalogType Dynamic destinations only. The catalog the matched entity belongs to
 			CatalogType *AlertRouteRulesDestinationsCatalogType `json:"catalog_type,omitempty"`
 
-			// FallbackTargetId Dynamic destinations only. The ID of the fallback target
-			FallbackTargetId *openapi_types.UUID `json:"fallback_target_id,omitempty"`
-
-			// FallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
-			FallbackTargetType *AlertRouteRulesDestinationsFallbackTargetType `json:"fallback_target_type,omitempty"`
-
 			// Id The ID of the destination. Returned when show_nested_ids is true
 			Id *openapi_types.UUID `json:"id,omitempty"`
 
-			// MatchKeys Dynamic destinations only. How alert values are matched to catalog entity properties. An alert routes to the entities that match every key. Each key uses a different property. A second key is only available when dynamic alert routing is enabled for the organization
+			// MatchKeys Dynamic destinations only. How an alert value is matched to a catalog entity property. Exactly one match key is supported
 			MatchKeys *[]struct {
-				// Normalizers How the alert value is cleaned up before it is compared with the catalog property. Only available when dynamic alert routing is enabled for the organization; otherwise the booleans are ignored and a prefix or suffix is rejected
+				// Normalizers Value normalizers. Not supported yet: send the booleans as false and the strings as null or empty, or leave normalizers out
 				Normalizers *struct {
-					// ExtractPattern Not supported. Leave it null or empty
-					ExtractPattern *string `json:"extract_pattern,omitempty"`
-
-					// IgnoreCase Compare the alert value and the catalog value without regard to case
-					IgnoreCase *bool `json:"ignore_case,omitempty"`
-
-					// IgnoreWhitespace Compare the alert value and the catalog value with all whitespace removed
-					IgnoreWhitespace *bool `json:"ignore_whitespace,omitempty"`
-
-					// StripPrefix Removed once from the start of the alert value. Up to 100 characters
-					StripPrefix *string `json:"strip_prefix,omitempty"`
-
-					// StripSuffix Removed once from the end of the alert value. Up to 100 characters
-					StripSuffix *string `json:"strip_suffix,omitempty"`
+					ExtractPattern   *string `json:"extract_pattern,omitempty"`
+					IgnoreCase       *bool   `json:"ignore_case,omitempty"`
+					IgnoreWhitespace *bool   `json:"ignore_whitespace,omitempty"`
+					StripPrefix      *string `json:"strip_prefix,omitempty"`
+					StripSuffix      *string `json:"strip_suffix,omitempty"`
 				} `json:"normalizers,omitempty"`
 
 				// PropertyRef The catalog property to match: `builtin:<name>` (for example `builtin:external_id`) or the ID of a text catalog field
@@ -51247,7 +49370,7 @@ type AlertRoute struct {
 		// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 		Enabled *bool `json:"enabled,omitempty"`
 
-		// FallbackRule Whether this is the fallback rule. The fallback rule is evaluated after every other rule, has no condition groups or alert sources, and supports the same destinations as other rules, including `dynamic`
+		// FallbackRule Whether this is a fallback rule
 		FallbackRule *bool `json:"fallback_rule,omitempty"`
 
 		// Name The name of the alert routing rule
@@ -51275,9 +49398,6 @@ type AlertRouteRulesConditionGroupsConditionsPropertyFieldType string
 
 // AlertRouteRulesDestinationsCatalogType Dynamic destinations only. The catalog the matched entity belongs to
 type AlertRouteRulesDestinationsCatalogType string
-
-// AlertRouteRulesDestinationsFallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
-type AlertRouteRulesDestinationsFallbackTargetType string
 
 // AlertRouteRulesDestinationsMatchKeysSourceKind Where the alert value comes from
 type AlertRouteRulesDestinationsMatchKeysSourceKind string
@@ -51472,17 +49592,16 @@ type AlertRoutingRuleResponseDataType string
 
 // AlertTriggerParams defines model for alert_trigger_params.
 type AlertTriggerParams struct {
-	AlertCondition                 *AlertTriggerParamsAlertCondition         `json:"alert_condition,omitempty"`
-	AlertConditionLabel            *AlertTriggerParamsAlertConditionLabel    `json:"alert_condition_label,omitempty"`
-	AlertConditionLabelUseRegexp   *bool                                     `json:"alert_condition_label_use_regexp,omitempty"`
-	AlertConditionPayload          *AlertTriggerParamsAlertConditionPayload  `json:"alert_condition_payload,omitempty"`
-	AlertConditionPayloadUseRegexp *bool                                     `json:"alert_condition_payload_use_regexp,omitempty"`
-	AlertConditionSource           *AlertTriggerParamsAlertConditionSource   `json:"alert_condition_source,omitempty"`
-	AlertConditionSourceId         *AlertTriggerParamsAlertConditionSourceId `json:"alert_condition_source_id,omitempty"`
-	AlertConditionSourceUseRegexp  *bool                                     `json:"alert_condition_source_use_regexp,omitempty"`
-	AlertConditionStatus           *AlertTriggerParamsAlertConditionStatus   `json:"alert_condition_status,omitempty"`
-	AlertConditionStatusUseRegexp  *bool                                     `json:"alert_condition_status_use_regexp,omitempty"`
-	AlertConditionUrgency          *AlertTriggerParamsAlertConditionUrgency  `json:"alert_condition_urgency,omitempty"`
+	AlertCondition                 *AlertTriggerParamsAlertCondition        `json:"alert_condition,omitempty"`
+	AlertConditionLabel            *AlertTriggerParamsAlertConditionLabel   `json:"alert_condition_label,omitempty"`
+	AlertConditionLabelUseRegexp   *bool                                    `json:"alert_condition_label_use_regexp,omitempty"`
+	AlertConditionPayload          *AlertTriggerParamsAlertConditionPayload `json:"alert_condition_payload,omitempty"`
+	AlertConditionPayloadUseRegexp *bool                                    `json:"alert_condition_payload_use_regexp,omitempty"`
+	AlertConditionSource           *AlertTriggerParamsAlertConditionSource  `json:"alert_condition_source,omitempty"`
+	AlertConditionSourceUseRegexp  *bool                                    `json:"alert_condition_source_use_regexp,omitempty"`
+	AlertConditionStatus           *AlertTriggerParamsAlertConditionStatus  `json:"alert_condition_status,omitempty"`
+	AlertConditionStatusUseRegexp  *bool                                    `json:"alert_condition_status_use_regexp,omitempty"`
+	AlertConditionUrgency          *AlertTriggerParamsAlertConditionUrgency `json:"alert_condition_urgency,omitempty"`
 	AlertFieldConditions           *[]struct {
 		AlertFieldId  string                                              `json:"alert_field_id"`
 		ConditionType AlertTriggerParamsAlertFieldConditionsConditionType `json:"condition_type"`
@@ -51495,23 +49614,18 @@ type AlertTriggerParams struct {
 			Operator  AlertTriggerParamsAlertPayloadConditionsConditionsOperator `json:"operator"`
 			Query     string                                                     `json:"query"`
 			UseRegexp *bool                                                      `json:"use_regexp,omitempty"`
-
-			// Values Required, with at least one value, unless the operator is SET or UNSET
-			Values *[]string `json:"values,omitempty"`
+			Values    *[]string                                                  `json:"values,omitempty"`
 		} `json:"conditions,omitempty"`
 		Logic *AlertTriggerParamsAlertPayloadConditionsLogic `json:"logic,omitempty"`
 	} `json:"alert_payload_conditions,omitempty"`
 
 	// AlertQueryPayload You can use jsonpath syntax. eg: $.incident.teams[*]
-	AlertQueryPayload *string `json:"alert_query_payload,omitempty"`
-
-	// AlertSourceIds IDs of the alert sources the alert must come from. Use alert_sources to match on source type instead.
-	AlertSourceIds  *[]openapi_types.UUID         `json:"alert_source_ids,omitempty"`
-	AlertSources    *[]string                     `json:"alert_sources,omitempty"`
-	AlertStatuses   *[]string                     `json:"alert_statuses,omitempty"`
-	AlertUrgencyIds *[]openapi_types.UUID         `json:"alert_urgency_ids,omitempty"`
-	TriggerType     AlertTriggerParamsTriggerType `json:"trigger_type"`
-	Triggers        *[]AlertTriggerParamsTriggers `json:"triggers,omitempty"`
+	AlertQueryPayload *string                       `json:"alert_query_payload,omitempty"`
+	AlertSources      *[]string                     `json:"alert_sources,omitempty"`
+	AlertStatuses     *[]string                     `json:"alert_statuses,omitempty"`
+	AlertUrgencyIds   *[]openapi_types.UUID         `json:"alert_urgency_ids,omitempty"`
+	TriggerType       AlertTriggerParamsTriggerType `json:"trigger_type"`
+	Triggers          *[]AlertTriggerParamsTriggers `json:"triggers,omitempty"`
 }
 
 // AlertTriggerParamsAlertCondition defines model for AlertTriggerParams.AlertCondition.
@@ -51525,9 +49639,6 @@ type AlertTriggerParamsAlertConditionPayload string
 
 // AlertTriggerParamsAlertConditionSource defines model for AlertTriggerParams.AlertConditionSource.
 type AlertTriggerParamsAlertConditionSource string
-
-// AlertTriggerParamsAlertConditionSourceId defines model for AlertTriggerParams.AlertConditionSourceId.
-type AlertTriggerParamsAlertConditionSourceId string
 
 // AlertTriggerParamsAlertConditionStatus defines model for AlertTriggerParams.AlertConditionStatus.
 type AlertTriggerParamsAlertConditionStatus string
@@ -51693,9 +49804,6 @@ type AlertsSource struct {
 	// Enabled Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.
 	Enabled *bool `json:"enabled,omitempty"`
 
-	// MonitorIdentifierPath JSON Path to a value in the request body that identifies the monitor or rule that fired, and stays the same every time it fires. Unlike the deduplication key, it is not used to deduplicate or resolve alerts. Currently read for generic webhook sources only.
-	MonitorIdentifierPath *string `json:"monitor_identifier_path,omitempty"`
-
 	// Name The name of the alert source
 	Name string `json:"name"`
 
@@ -51789,11 +49897,8 @@ type AlertsSource struct {
 	// UpdatedAt Date of last update
 	UpdatedAt string `json:"updated_at"`
 
-	// WebhookEndpoint The webhook URL generated for non-email alert sources. When on-call is enabled, it ends in a `/notify/<TYPE>/<ID>` placeholder that must be replaced before use; use `webhook_endpoint_base` for the URL without the placeholder.
+	// WebhookEndpoint The webhook URL generated for non-email alert sources
 	WebhookEndpoint *string `json:"webhook_endpoint,omitempty"`
-
-	// WebhookEndpointBase The webhook URL for non-email alert sources, without a notification target placeholder. Null for source types that have no incoming webhook endpoint. Requests must still send `secret` as the source's setup instructions describe; CloudWatch and AWS SNS sources take it as a `?secret=` query parameter. To route alerts to a specific target, append `/notify/<type>/<id>` with the type and ID of the service, team, or escalation policy to page.
-	WebhookEndpointBase *string `json:"webhook_endpoint_base,omitempty"`
 }
 
 // AlertsSourceAlertSourceUrgencyRulesAttributesConditionableType The type of the conditionable
@@ -51901,9 +50006,6 @@ type ApiKey struct {
 
 	// RoleId The role ID
 	RoleId *string `json:"role_id,omitempty"`
-
-	// Token The API key token. Returned only when the key is created or rotated; omitted from list, show, update and delete responses.
-	Token *string `json:"token,omitempty"`
 
 	// UpdatedAt Date of last update
 	UpdatedAt string `json:"updated_at"`
@@ -52534,7 +50636,7 @@ type CatalogEntity struct {
 	// PublicDescription The status page description of the catalog entity
 	PublicDescription *string `json:"public_description,omitempty"`
 
-	// PublicName The public name of the catalog entity shown on status pages instead of its name
+	// PublicName The public name of the catalog entity shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 	PublicName *string `json:"public_name,omitempty"`
 
 	// Slug The slug of the catalog entity. Derived from `name`.
@@ -52782,9 +50884,6 @@ type CatalogProperty struct {
 	CatalogType *CatalogPropertyCatalogType `json:"catalog_type,omitempty"`
 	CreatedAt   string                      `json:"created_at"`
 
-	// Description Helper text shown under the property when filling in a catalog entry.
-	Description *string `json:"description,omitempty"`
-
 	// ExternalId An external identifier for this catalog property. Must be unique within the scope.
 	ExternalId *string             `json:"external_id,omitempty"`
 	Kind       CatalogPropertyKind `json:"kind"`
@@ -52890,7 +50989,7 @@ type Cause struct {
 	// PublicDescription The status page description of the cause
 	PublicDescription *string `json:"public_description,omitempty"`
 
-	// PublicName The public name of the cause shown on status pages instead of its name
+	// PublicName The public name of the cause shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 	PublicName *string `json:"public_name,omitempty"`
 
 	// Slug The slug of the cause
@@ -53172,9 +51271,6 @@ type CommunicationsTemplate struct {
 
 				// EmailSubject Email subject for the stage
 				EmailSubject *string `json:"email_subject,omitempty"`
-
-				// SlackBlocks Slack Block Kit JSON for the stage, with Liquid support. slack_content is sent as the notification text.
-				SlackBlocks *string `json:"slack_blocks,omitempty"`
 
 				// SlackContent Slack content for the stage
 				SlackContent *string `json:"slack_content,omitempty"`
@@ -53503,14 +51599,11 @@ type CreateConfluencePageTaskParams struct {
 	} `json:"ancestor,omitempty"`
 
 	// Content The page content
-	Content                     *string `json:"content,omitempty"`
-	CreateAsLiveDoc             *bool   `json:"create_as_live_doc,omitempty"`
-	IncludeCauses               *bool   `json:"include_causes,omitempty"`
-	IncludeFollowUps            *bool   `json:"include_follow_ups,omitempty"`
-	IncludeOverview             *bool   `json:"include_overview,omitempty"`
-	IncludeRetrospectiveHeading *bool   `json:"include_retrospective_heading,omitempty"`
-	IncludeSummary              *bool   `json:"include_summary,omitempty"`
-	IncludeTimeline             *bool   `json:"include_timeline,omitempty"`
+	Content          *string `json:"content,omitempty"`
+	CreateAsLiveDoc  *bool   `json:"create_as_live_doc,omitempty"`
+	IncludeFollowUps *bool   `json:"include_follow_ups,omitempty"`
+	IncludeOverview  *bool   `json:"include_overview,omitempty"`
+	IncludeTimeline  *bool   `json:"include_timeline,omitempty"`
 
 	// Integration Specify integration id if you have more than one Confluence instance
 	Integration *struct {
@@ -53702,12 +51795,6 @@ type CreateGoogleCalendarEventTaskParams struct {
 		Name *string `json:"name,omitempty"`
 	} `json:"post_to_slack_channels,omitempty"`
 
-	// RecordMeeting Scribe joins the event's Google Meet when the event starts and records it on the incident. Requires conference_solution_key hangoutsMeet.
-	RecordMeeting *bool `json:"record_meeting,omitempty"`
-
-	// RecordingMode The video layout for the bot's recording (e.g. speaker_view, gallery_view, gallery_view_v2, audio_only)
-	RecordingMode *CreateGoogleCalendarEventTaskParamsRecordingMode `json:"recording_mode,omitempty"`
-
 	// SendUpdates Send an email to the attendees notifying them of the event
 	SendUpdates *bool `json:"send_updates,omitempty"`
 
@@ -53724,9 +51811,6 @@ type CreateGoogleCalendarEventTaskParams struct {
 
 // CreateGoogleCalendarEventTaskParamsConferenceSolutionKey Sets the video conference type attached to the meeting
 type CreateGoogleCalendarEventTaskParamsConferenceSolutionKey string
-
-// CreateGoogleCalendarEventTaskParamsRecordingMode The video layout for the bot's recording (e.g. speaker_view, gallery_view, gallery_view_v2, audio_only)
-type CreateGoogleCalendarEventTaskParamsRecordingMode string
 
 // CreateGoogleCalendarEventTaskParamsTaskType defines model for CreateGoogleCalendarEventTaskParams.TaskType.
 type CreateGoogleCalendarEventTaskParamsTaskType string
@@ -53754,14 +51838,11 @@ type CreateGoogleDocsPageTaskParams struct {
 		Id   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"drive,omitempty"`
-	IncludeCauses               *bool `json:"include_causes,omitempty"`
-	IncludeFollowUps            *bool `json:"include_follow_ups,omitempty"`
-	IncludeOverview             *bool `json:"include_overview,omitempty"`
-	IncludeRetrospectiveHeading *bool `json:"include_retrospective_heading,omitempty"`
-	IncludeSummary              *bool `json:"include_summary,omitempty"`
-	IncludeTimeline             *bool `json:"include_timeline,omitempty"`
-	MarkPostMortemAsPublished   *bool `json:"mark_post_mortem_as_published,omitempty"`
-	ParentFolder                *struct {
+	IncludeFollowUps          *bool `json:"include_follow_ups,omitempty"`
+	IncludeOverview           *bool `json:"include_overview,omitempty"`
+	IncludeTimeline           *bool `json:"include_timeline,omitempty"`
+	MarkPostMortemAsPublished *bool `json:"mark_post_mortem_as_published,omitempty"`
+	ParentFolder              *struct {
 		Id   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"parent_folder,omitempty"`
@@ -54323,7 +52404,6 @@ type CreateNotionPageTaskParams struct {
 
 	// IncludeFollowUps Include follow-up items in the page. Defaults to true
 	IncludeFollowUps *bool `json:"include_follow_ups,omitempty"`
-	IncludeOverview  *bool `json:"include_overview,omitempty"`
 
 	// IncludeTimeline Include the incident timeline in the page. Defaults to true
 	IncludeTimeline           *bool `json:"include_timeline,omitempty"`
@@ -54740,27 +52820,6 @@ type CreateSlackChannelTaskParamsTaskType string
 
 // CreateSubIncidentTaskParams defines model for create_sub_incident_task_params.
 type CreateSubIncidentTaskParams struct {
-	// EnvironmentIds Array of environment UUIDs. Inherited from the parent incident when blank
-	EnvironmentIds *[]string `json:"environment_ids,omitempty"`
-
-	// FunctionalityIds Array of functionality UUIDs. Inherited from the parent incident when blank
-	FunctionalityIds *[]string `json:"functionality_ids,omitempty"`
-
-	// GroupIds Array of group/team UUIDs. Inherited from the parent incident when blank
-	GroupIds *[]string `json:"group_ids,omitempty"`
-
-	// IncidentTypeIds Array of incident type UUIDs. Inherited from the parent incident when blank
-	IncidentTypeIds *[]string `json:"incident_type_ids,omitempty"`
-
-	// Private Make the sub incident private. Cannot make it public when the parent incident is private
-	Private *bool `json:"private,omitempty"`
-
-	// ServiceIds Array of service UUIDs. Inherited from the parent incident when blank
-	ServiceIds *[]string `json:"service_ids,omitempty"`
-
-	// SeverityId Inherited from the parent incident when blank
-	SeverityId *string `json:"severity_id,omitempty"`
-
 	// Summary The sub incident summary
 	Summary  *string                              `json:"summary,omitempty"`
 	TaskType *CreateSubIncidentTaskParamsTaskType `json:"task_type,omitempty"`
@@ -54994,7 +53053,7 @@ type CurrentUser struct {
 	// Email The email of the user
 	Email string `json:"email"`
 
-	// FeatureFlags Server-evaluated flags for the calling credential. `ai-native-home` indicates whether the AI-native home is available. `ai-skills` is true only when the organization has AI Skills enabled, the credential is not a group API key, and its role or OAuth scopes allow reading the resource; a true value means `GET /v1/ai/skills` is expected to succeed. `ai-automations` is true only when the organization has AI Automations enabled, the credential is not a group API key, and its role or OAuth scopes allow reading the resource; a true value means `GET /v1/ai/automations` is expected to succeed. `ai-chat` is true when the organization can use the `/v1/ai/chat` endpoints (feature rollout, `config_ai_api_chat_enabled`, and the AI assistant are all on) and, for OAuth tokens, the token has `ai.chat:write` or an AI meta scope; a true value means `POST /v1/ai/chat` is expected to pass these gates. May be absent; treat a missing object or key as unknown, not false.
+	// FeatureFlags Server-evaluated flags for the calling credential. `ai-native-home` indicates whether the AI-native home is available. `ai-skills` is true only when the organization has AI Skills enabled, the credential is not a group API key, and its role or OAuth scopes allow reading the resource; a true value means `GET /v1/ai_skills` is expected to succeed. `ai-automations` is true only when the organization has AI Automations enabled, the credential is not a group API key, and its role or OAuth scopes allow reading the resource; a true value means `GET /v1/ai_automations` is expected to succeed. `ai-chat` is true when the organization can use the `/v1/ai/chat` endpoints (feature rollout, `config_ai_api_chat_enabled`, and the AI assistant are all on) and, for OAuth tokens, the token has `ai.chat:write` or an AI meta scope; a true value means `POST /v1/ai/chat` is expected to pass these gates. May be absent; treat a missing object or key as unknown, not false.
 	FeatureFlags *map[string]bool `json:"feature_flags,omitempty"`
 
 	// FirstName First name of the user
@@ -55008,15 +53067,6 @@ type CurrentUser struct {
 
 	// LastName Last name of the user
 	LastName *string `json:"last_name,omitempty"`
-
-	// Organization The organization the calling credential is scoped to, which every request made with it reads from and writes to. It can differ from the organization the user last opened in the web app. May be absent on older servers.
-	Organization *struct {
-		// Id The organization's ID
-		Id int `json:"id"`
-
-		// Name The organization's name
-		Name string `json:"name"`
-	} `json:"organization,omitempty"`
 
 	// TimeZone Configured time zone
 	TimeZone *string `json:"time_zone,omitempty"`
@@ -55303,37 +53353,6 @@ type DashboardResponse struct {
 // DashboardResponseDataType defines model for DashboardResponse.Data.Type.
 type DashboardResponseDataType string
 
-// EdgeConnectorActionRunResponse defines model for edge_connector_action_run_response.
-type EdgeConnectorActionRunResponse struct {
-	Data struct {
-		Attributes struct {
-			ActionId          openapi_types.UUID                                      `json:"action_id"`
-			CompletedAt       *time.Time                                              `json:"completed_at"`
-			CreatedAt         time.Time                                               `json:"created_at"`
-			DurationMs        *int                                                    `json:"duration_ms"`
-			EntityId          *openapi_types.UUID                                     `json:"entity_id"`
-			EntityType        *EdgeConnectorActionRunResponseDataAttributesEntityType `json:"entity_type"`
-			Error             *string                                                 `json:"error"`
-			ExitCode          *int                                                    `json:"exit_code"`
-			FailedAt          *time.Time                                              `json:"failed_at"`
-			GeniusTaskRunId   *openapi_types.UUID                                     `json:"genius_task_run_id"`
-			Status            string                                                  `json:"status"`
-			Stderr            *string                                                 `json:"stderr"`
-			Stdout            *string                                                 `json:"stdout"`
-			TriggeredByUserId *int                                                    `json:"triggered_by_user_id"`
-		} `json:"attributes"`
-		Id   openapi_types.UUID                     `json:"id"`
-		Type EdgeConnectorActionRunResponseDataType `json:"type"`
-	} `json:"data"`
-	Included *[]JsonapiIncludedResource `json:"included,omitempty"`
-}
-
-// EdgeConnectorActionRunResponseDataAttributesEntityType defines model for EdgeConnectorActionRunResponse.Data.Attributes.EntityType.
-type EdgeConnectorActionRunResponseDataAttributesEntityType string
-
-// EdgeConnectorActionRunResponseDataType defines model for EdgeConnectorActionRunResponse.Data.Type.
-type EdgeConnectorActionRunResponseDataType string
-
 // Environment defines model for environment.
 type Environment struct {
 	// Color The hex color of the environment
@@ -55372,7 +53391,7 @@ type Environment struct {
 	// PublicDescription The status page description of the environment
 	PublicDescription *string `json:"public_description,omitempty"`
 
-	// PublicName The public name of the environment shown on status pages instead of its name
+	// PublicName The public name of the environment shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 	PublicName *string `json:"public_name,omitempty"`
 
 	// SlackAliases Slack Aliases associated with this environment
@@ -55603,10 +53622,10 @@ type EscalationPath struct {
 	NotificationTypeRules *[]struct {
 		// Conditions Conditions combined per match_mode, at least one per rule. A deferral_window condition matches when the alert falls inside its time blocks.
 		Conditions []struct {
-			// FieldableId The ID of an existing alert field in the escalation policy's organization
+			// FieldableId The ID of the alert field
 			FieldableId *string `json:"fieldable_id,omitempty"`
 
-			// FieldableType The field type. Only AlertField is supported.
+			// FieldableType The type of the fieldable (e.g., AlertField)
 			FieldableType *string `json:"fieldable_type,omitempty"`
 
 			// JsonPath JSON path to extract value from payload
@@ -55691,10 +53710,10 @@ type EscalationPath struct {
 
 	// Rules Escalation path rules
 	Rules *[]*struct {
-		// FieldableId The ID of an existing alert field in the escalation policy's organization
+		// FieldableId The ID of the alert field
 		FieldableId *string `json:"fieldable_id,omitempty"`
 
-		// FieldableType The field type. Only AlertField is supported.
+		// FieldableType The type of the fieldable (e.g., AlertField)
 		FieldableType *string `json:"fieldable_type,omitempty"`
 
 		// JsonPath JSON path to extract value from payload
@@ -56917,15 +54936,6 @@ type Incident struct {
 	// ClosedBy The user who closed the incident
 	ClosedBy *map[string]interface{} `json:"closed_by,omitempty"`
 
-	// CodaDocId Coda doc ID
-	CodaDocId *string `json:"coda_doc_id,omitempty"`
-
-	// CodaDocUrl Coda doc URL
-	CodaDocUrl *string `json:"coda_doc_url,omitempty"`
-
-	// CodaPageId Coda page ID
-	CodaPageId *string `json:"coda_page_id,omitempty"`
-
 	// ConfluencePageId Confluence page ID
 	ConfluencePageId *string `json:"confluence_page_id,omitempty"`
 
@@ -57102,12 +55112,6 @@ type Incident struct {
 
 	// MutedServiceIds The Service IDs to mute alerts for during maintenance. Alerts for these services will still be triggered and attached to the incident, but won't page responders.
 	MutedServiceIds *[]string `json:"muted_service_ids,omitempty"`
-
-	// NotionPageId Notion page ID
-	NotionPageId *string `json:"notion_page_id,omitempty"`
-
-	// NotionPageUrl Notion page URL
-	NotionPageUrl *string `json:"notion_page_url,omitempty"`
 
 	// OpsgenieAlertId Opsgenie alert ID
 	OpsgenieAlertId *string `json:"opsgenie_alert_id,omitempty"`
@@ -57339,15 +55343,6 @@ type IncidentActionItem struct {
 
 	// Kind The kind of the action item
 	Kind *IncidentActionItemKind `json:"kind,omitempty"`
-
-	// LinearIssueId The Linear issue ID.
-	LinearIssueId *string `json:"linear_issue_id,omitempty"`
-
-	// LinearIssueKey The Linear issue key.
-	LinearIssueKey *string `json:"linear_issue_key,omitempty"`
-
-	// LinearIssueUrl The Linear issue URL, like https://linear.app/your-workspace/issue/KEY-123.
-	LinearIssueUrl *string `json:"linear_issue_url,omitempty"`
 
 	// Priority The priority of the action item
 	Priority *IncidentActionItemPriority `json:"priority,omitempty"`
@@ -57743,22 +55738,7 @@ type IncidentPermissionSetBoolean struct {
 	IncidentPermissionSetId *string                          `json:"incident_permission_set_id,omitempty"`
 	Kind                    IncidentPermissionSetBooleanKind `json:"kind"`
 	Private                 *bool                            `json:"private,omitempty"`
-
-	// SeverityParams Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
-	SeverityParams *struct {
-		// AppliesToUnassigned Whether permissions are enabled for incident without severity
-		AppliesToUnassigned *bool `json:"applies_to_unassigned,omitempty"`
-
-		// CreateEnabled Whether permissions are enabled when creating incident
-		CreateEnabled *bool `json:"create_enabled,omitempty"`
-
-		// FullyEnabled Whether permissions are enabled for any severity incident
-		FullyEnabled *bool `json:"fully_enabled,omitempty"`
-
-		// SeverityIds Severity ids that determine if an incident is permitted based on matching severity
-		SeverityIds *[]string `json:"severity_ids,omitempty"`
-	} `json:"severity_params,omitempty"`
-	UpdatedAt string `json:"updated_at"`
+	UpdatedAt               string                           `json:"updated_at"`
 }
 
 // IncidentPermissionSetBooleanKind defines model for IncidentPermissionSetBoolean.Kind.
@@ -57821,22 +55801,7 @@ type IncidentPermissionSetResource struct {
 	Private                 *bool                             `json:"private,omitempty"`
 	ResourceId              *string                           `json:"resource_id,omitempty"`
 	ResourceType            *string                           `json:"resource_type,omitempty"`
-
-	// SeverityParams Severity scoping for this permission. Null unless severity-based incident permissions are enabled for the team.
-	SeverityParams *struct {
-		// AppliesToUnassigned Whether permissions are enabled for incident without severity
-		AppliesToUnassigned *bool `json:"applies_to_unassigned,omitempty"`
-
-		// CreateEnabled Whether permissions are enabled when creating incident
-		CreateEnabled *bool `json:"create_enabled,omitempty"`
-
-		// FullyEnabled Whether permissions are enabled for any severity incident
-		FullyEnabled *bool `json:"fully_enabled,omitempty"`
-
-		// SeverityIds Severity ids that determine if an incident is permitted based on matching severity
-		SeverityIds *[]string `json:"severity_ids,omitempty"`
-	} `json:"severity_params,omitempty"`
-	UpdatedAt string `json:"updated_at"`
+	UpdatedAt               string                            `json:"updated_at"`
 }
 
 // IncidentPermissionSetResourceKind defines model for IncidentPermissionSetResource.Kind.
@@ -57891,15 +55856,6 @@ type IncidentPermissionSetResponseDataType string
 
 // IncidentPostMortem defines model for incident_post_mortem.
 type IncidentPostMortem struct {
-	// CodaDocId ID of the Coda doc the retrospective was exported to
-	CodaDocId *string `json:"coda_doc_id,omitempty"`
-
-	// CodaDocUrl URL of the Coda doc the retrospective was exported to
-	CodaDocUrl *string `json:"coda_doc_url,omitempty"`
-
-	// CodaPageId ID of the Coda page the retrospective was exported to
-	CodaPageId *string `json:"coda_page_id,omitempty"`
-
 	// Content The content of the incident retrospective (Only if internal)
 	Content *string `json:"content,omitempty"`
 
@@ -57908,12 +55864,6 @@ type IncidentPostMortem struct {
 
 	// MitigatedAt Date of mitigation
 	MitigatedAt *string `json:"mitigated_at,omitempty"`
-
-	// NotionPageId ID of the Notion page the retrospective was exported to
-	NotionPageId *string `json:"notion_page_id,omitempty"`
-
-	// NotionPageUrl URL of the Notion page the retrospective was exported to
-	NotionPageUrl *string `json:"notion_page_url,omitempty"`
 
 	// ResolvedAt Date of resolution
 	ResolvedAt *string `json:"resolved_at,omitempty"`
@@ -57969,58 +55919,6 @@ type IncidentPostMortemShowTimelineOrder string
 
 // IncidentPostMortemStatus The status of the incident retrospective
 type IncidentPostMortemStatus string
-
-// IncidentPostMortemComment defines model for incident_post_mortem_comment.
-type IncidentPostMortemComment struct {
-	// AuthorEmail Email of the comment author
-	AuthorEmail *string `json:"author_email,omitempty"`
-
-	// AuthorName Display name of the comment author
-	AuthorName *string `json:"author_name,omitempty"`
-
-	// Content The comment text. Mentions appear as @[Name](user:id) tokens
-	Content string `json:"content"`
-
-	// CreatedAt Date of creation
-	CreatedAt string `json:"created_at"`
-
-	// ParentId ID of the comment that opened the thread. Null for that first comment
-	ParentId *string `json:"parent_id"`
-
-	// QuotedText The retrospective text the thread is anchored to
-	QuotedText *string `json:"quoted_text,omitempty"`
-
-	// Resolved Whether the thread is resolved
-	Resolved bool `json:"resolved"`
-
-	// ResolvedAt When the thread was resolved
-	ResolvedAt *string `json:"resolved_at,omitempty"`
-
-	// ThreadId ID of the comment thread
-	ThreadId string `json:"thread_id"`
-
-	// UpdatedAt Date of last update
-	UpdatedAt string `json:"updated_at"`
-
-	// UserId ID of the comment author, when they are a member of the team
-	UserId *int `json:"user_id,omitempty"`
-}
-
-// IncidentPostMortemCommentList defines model for incident_post_mortem_comment_list.
-type IncidentPostMortemCommentList struct {
-	Data []struct {
-		Attributes IncidentPostMortemComment `json:"attributes"`
-
-		// Id Unique ID of the comment
-		Id   string                                `json:"id"`
-		Type IncidentPostMortemCommentListDataType `json:"type"`
-	} `json:"data"`
-	Links Links `json:"links"`
-	Meta  Meta  `json:"meta"`
-}
-
-// IncidentPostMortemCommentListDataType defines model for IncidentPostMortemCommentList.Data.Type.
-type IncidentPostMortemCommentListDataType string
 
 // IncidentPostMortemList defines model for incident_post_mortem_list.
 type IncidentPostMortemList struct {
@@ -58191,9 +56089,6 @@ type IncidentRoleTask struct {
 	Description    *string `json:"description,omitempty"`
 	IncidentRoleId *string `json:"incident_role_id,omitempty"`
 
-	// Position Position of the incident task
-	Position *int `json:"position,omitempty"`
-
 	// Priority The priority of the incident task
 	Priority *IncidentRoleTaskPriority `json:"priority,omitempty"`
 
@@ -58357,45 +56252,42 @@ type IncidentSubStatusResponseDataType string
 
 // IncidentTriggerParams defines model for incident_trigger_params.
 type IncidentTriggerParams struct {
-	IncidentCondition                            *IncidentTriggerParamsIncidentCondition                            `json:"incident_condition,omitempty"`
-	IncidentConditionAcknowledgedAt              *IncidentTriggerParamsIncidentConditionAcknowledgedAt              `json:"incident_condition_acknowledged_at,omitempty"`
-	IncidentConditionCause                       *IncidentTriggerParamsIncidentConditionCause                       `json:"incident_condition_cause,omitempty"`
-	IncidentConditionDetectedAt                  *IncidentTriggerParamsIncidentConditionDetectedAt                  `json:"incident_condition_detected_at,omitempty"`
-	IncidentConditionEnvironment                 *IncidentTriggerParamsIncidentConditionEnvironment                 `json:"incident_condition_environment,omitempty"`
-	IncidentConditionFunctionality               *IncidentTriggerParamsIncidentConditionFunctionality               `json:"incident_condition_functionality,omitempty"`
-	IncidentConditionGroup                       *IncidentTriggerParamsIncidentConditionGroup                       `json:"incident_condition_group,omitempty"`
-	IncidentConditionIncidentRoles               *IncidentTriggerParamsIncidentConditionIncidentRoles               `json:"incident_condition_incident_roles,omitempty"`
-	IncidentConditionIncidentType                *IncidentTriggerParamsIncidentConditionIncidentType                `json:"incident_condition_incident_type,omitempty"`
-	IncidentConditionKind                        *IncidentTriggerParamsIncidentConditionKind                        `json:"incident_condition_kind,omitempty"`
-	IncidentConditionLabel                       *IncidentTriggerParamsIncidentConditionLabel                       `json:"incident_condition_label,omitempty"`
-	IncidentConditionLabelUseRegexp              *bool                                                              `json:"incident_condition_label_use_regexp,omitempty"`
-	IncidentConditionMitigatedAt                 *IncidentTriggerParamsIncidentConditionMitigatedAt                 `json:"incident_condition_mitigated_at,omitempty"`
-	IncidentConditionResolvedAt                  *IncidentTriggerParamsIncidentConditionResolvedAt                  `json:"incident_condition_resolved_at,omitempty"`
-	IncidentConditionRetrospectiveProgressStatus *IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus `json:"incident_condition_retrospective_progress_status,omitempty"`
-	IncidentConditionScheduledFor                *IncidentTriggerParamsIncidentConditionScheduledFor                `json:"incident_condition_scheduled_for,omitempty"`
-	IncidentConditionScheduledUntil              *IncidentTriggerParamsIncidentConditionScheduledUntil              `json:"incident_condition_scheduled_until,omitempty"`
-	IncidentConditionService                     *IncidentTriggerParamsIncidentConditionService                     `json:"incident_condition_service,omitempty"`
-	IncidentConditionSeverity                    *IncidentTriggerParamsIncidentConditionSeverity                    `json:"incident_condition_severity,omitempty"`
-	IncidentConditionStartedAt                   *IncidentTriggerParamsIncidentConditionStartedAt                   `json:"incident_condition_started_at,omitempty"`
-	IncidentConditionStatus                      *IncidentTriggerParamsIncidentConditionStatus                      `json:"incident_condition_status,omitempty"`
-	IncidentConditionSubStatus                   *IncidentTriggerParamsIncidentConditionSubStatus                   `json:"incident_condition_sub_status,omitempty"`
-	IncidentConditionSummary                     *IncidentTriggerParamsIncidentConditionSummary                     `json:"incident_condition_summary,omitempty"`
-	IncidentConditionVisibility                  *IncidentTriggerParamsIncidentConditionVisibility                  `json:"incident_condition_visibility,omitempty"`
-	IncidentConditionalInactivity                *IncidentTriggerParamsIncidentConditionalInactivity                `json:"incident_conditional_inactivity,omitempty"`
+	IncidentCondition               *IncidentTriggerParamsIncidentCondition               `json:"incident_condition,omitempty"`
+	IncidentConditionAcknowledgedAt *IncidentTriggerParamsIncidentConditionAcknowledgedAt `json:"incident_condition_acknowledged_at,omitempty"`
+	IncidentConditionCause          *IncidentTriggerParamsIncidentConditionCause          `json:"incident_condition_cause,omitempty"`
+	IncidentConditionDetectedAt     *IncidentTriggerParamsIncidentConditionDetectedAt     `json:"incident_condition_detected_at,omitempty"`
+	IncidentConditionEnvironment    *IncidentTriggerParamsIncidentConditionEnvironment    `json:"incident_condition_environment,omitempty"`
+	IncidentConditionFunctionality  *IncidentTriggerParamsIncidentConditionFunctionality  `json:"incident_condition_functionality,omitempty"`
+	IncidentConditionGroup          *IncidentTriggerParamsIncidentConditionGroup          `json:"incident_condition_group,omitempty"`
+	IncidentConditionIncidentRoles  *IncidentTriggerParamsIncidentConditionIncidentRoles  `json:"incident_condition_incident_roles,omitempty"`
+	IncidentConditionIncidentType   *IncidentTriggerParamsIncidentConditionIncidentType   `json:"incident_condition_incident_type,omitempty"`
+	IncidentConditionKind           *IncidentTriggerParamsIncidentConditionKind           `json:"incident_condition_kind,omitempty"`
+	IncidentConditionLabel          *IncidentTriggerParamsIncidentConditionLabel          `json:"incident_condition_label,omitempty"`
+	IncidentConditionLabelUseRegexp *bool                                                 `json:"incident_condition_label_use_regexp,omitempty"`
+	IncidentConditionMitigatedAt    *IncidentTriggerParamsIncidentConditionMitigatedAt    `json:"incident_condition_mitigated_at,omitempty"`
+	IncidentConditionResolvedAt     *IncidentTriggerParamsIncidentConditionResolvedAt     `json:"incident_condition_resolved_at,omitempty"`
+	IncidentConditionScheduledFor   *IncidentTriggerParamsIncidentConditionScheduledFor   `json:"incident_condition_scheduled_for,omitempty"`
+	IncidentConditionScheduledUntil *IncidentTriggerParamsIncidentConditionScheduledUntil `json:"incident_condition_scheduled_until,omitempty"`
+	IncidentConditionService        *IncidentTriggerParamsIncidentConditionService        `json:"incident_condition_service,omitempty"`
+	IncidentConditionSeverity       *IncidentTriggerParamsIncidentConditionSeverity       `json:"incident_condition_severity,omitempty"`
+	IncidentConditionStartedAt      *IncidentTriggerParamsIncidentConditionStartedAt      `json:"incident_condition_started_at,omitempty"`
+	IncidentConditionStatus         *IncidentTriggerParamsIncidentConditionStatus         `json:"incident_condition_status,omitempty"`
+	IncidentConditionSubStatus      *IncidentTriggerParamsIncidentConditionSubStatus      `json:"incident_condition_sub_status,omitempty"`
+	IncidentConditionSummary        *IncidentTriggerParamsIncidentConditionSummary        `json:"incident_condition_summary,omitempty"`
+	IncidentConditionVisibility     *IncidentTriggerParamsIncidentConditionVisibility     `json:"incident_condition_visibility,omitempty"`
+	IncidentConditionalInactivity   *IncidentTriggerParamsIncidentConditionalInactivity   `json:"incident_conditional_inactivity,omitempty"`
 
 	// IncidentInactivityDuration ex. 10 min, 1h, 3 days, 2 weeks
 	IncidentInactivityDuration *string                               `json:"incident_inactivity_duration,omitempty"`
 	IncidentKinds              *[]IncidentTriggerParamsIncidentKinds `json:"incident_kinds,omitempty"`
 	IncidentLabels             *[]string                             `json:"incident_labels,omitempty"`
 
-	// IncidentPostMortemConditionCause Use incident_condition_cause instead
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-	IncidentPostMortemConditionCause      *IncidentTriggerParamsIncidentPostMortemConditionCause        `json:"incident_post_mortem_condition_cause,omitempty"`
-	IncidentRetrospectiveProgressStatuses *[]IncidentTriggerParamsIncidentRetrospectiveProgressStatuses `json:"incident_retrospective_progress_statuses,omitempty"`
-	IncidentStatuses                      *[]IncidentTriggerParamsIncidentStatuses                      `json:"incident_statuses,omitempty"`
-	IncidentVisibilities                  *[]bool                                                       `json:"incident_visibilities,omitempty"`
-	TriggerType                           IncidentTriggerParamsTriggerType                              `json:"trigger_type"`
-	Triggers                              *[]string                                                     `json:"triggers,omitempty"`
+	// IncidentPostMortemConditionCause [DEPRECATED] Use incident_condition_cause instead
+	IncidentPostMortemConditionCause *IncidentTriggerParamsIncidentPostMortemConditionCause `json:"incident_post_mortem_condition_cause,omitempty"`
+	IncidentStatuses                 *[]IncidentTriggerParamsIncidentStatuses               `json:"incident_statuses,omitempty"`
+	IncidentVisibilities             *[]bool                                                `json:"incident_visibilities,omitempty"`
+	TriggerType                      IncidentTriggerParamsTriggerType                       `json:"trigger_type"`
+	Triggers                         *[]string                                              `json:"triggers,omitempty"`
 }
 
 // IncidentTriggerParamsIncidentCondition defines model for IncidentTriggerParams.IncidentCondition.
@@ -58437,9 +56329,6 @@ type IncidentTriggerParamsIncidentConditionMitigatedAt string
 // IncidentTriggerParamsIncidentConditionResolvedAt defines model for IncidentTriggerParams.IncidentConditionResolvedAt.
 type IncidentTriggerParamsIncidentConditionResolvedAt string
 
-// IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus defines model for IncidentTriggerParams.IncidentConditionRetrospectiveProgressStatus.
-type IncidentTriggerParamsIncidentConditionRetrospectiveProgressStatus string
-
 // IncidentTriggerParamsIncidentConditionScheduledFor defines model for IncidentTriggerParams.IncidentConditionScheduledFor.
 type IncidentTriggerParamsIncidentConditionScheduledFor string
 
@@ -58473,11 +56362,8 @@ type IncidentTriggerParamsIncidentConditionalInactivity string
 // IncidentTriggerParamsIncidentKinds defines model for IncidentTriggerParams.IncidentKinds.
 type IncidentTriggerParamsIncidentKinds string
 
-// IncidentTriggerParamsIncidentPostMortemConditionCause Use incident_condition_cause instead
+// IncidentTriggerParamsIncidentPostMortemConditionCause [DEPRECATED] Use incident_condition_cause instead
 type IncidentTriggerParamsIncidentPostMortemConditionCause string
-
-// IncidentTriggerParamsIncidentRetrospectiveProgressStatuses defines model for IncidentTriggerParams.IncidentRetrospectiveProgressStatuses.
-type IncidentTriggerParamsIncidentRetrospectiveProgressStatuses string
 
 // IncidentTriggerParamsIncidentStatuses defines model for IncidentTriggerParams.IncidentStatuses.
 type IncidentTriggerParamsIncidentStatuses string
@@ -58517,7 +56403,7 @@ type IncidentType struct {
 	// PublicDescription The status page description of the incident type
 	PublicDescription *string `json:"public_description,omitempty"`
 
-	// PublicName The public name of the incident type shown on status pages instead of its name
+	// PublicName The public name of the incident type shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 	PublicName *string `json:"public_name,omitempty"`
 
 	// SlackAliases Slack Aliases associated with this incident type
@@ -58586,20 +56472,54 @@ type IncidentsChartResponse struct {
 type Investigation struct {
 	Data struct {
 		Attributes struct {
-			AlertId    *openapi_types.UUID `json:"alert_id,omitempty"`
-			CreatedAt  time.Time           `json:"created_at"`
-			FinishedAt *time.Time          `json:"finished_at,omitempty"`
+			AlertId     *openapi_types.UUID `json:"alert_id,omitempty"`
+			CausalChain *[]struct {
+				At       *time.Time                                    `json:"at,omitempty"`
+				Edge     *string                                       `json:"edge,omitempty"`
+				Evidence *string                                       `json:"evidence,omitempty"`
+				Status   *InvestigationDataAttributesCausalChainStatus `json:"status,omitempty"`
+			} `json:"causal_chain,omitempty"`
+			Confidence *int      `json:"confidence,omitempty"`
+			CreatedAt  time.Time `json:"created_at"`
+			Evidence   *[]struct {
+				Detail *string                                    `json:"detail,omitempty"`
+				Source *string                                    `json:"source,omitempty"`
+				Title  *string                                    `json:"title,omitempty"`
+				Url    *string                                    `json:"url,omitempty"`
+				Weight *InvestigationDataAttributesEvidenceWeight `json:"weight,omitempty"`
+			} `json:"evidence,omitempty"`
+			FinishedAt *time.Time `json:"finished_at,omitempty"`
+			Hypotheses *[]struct {
+				Category   *string                                       `json:"category,omitempty"`
+				Claim      *string                                       `json:"claim,omitempty"`
+				Confidence *int                                          `json:"confidence,omitempty"`
+				Id         *openapi_types.UUID                           `json:"id,omitempty"`
+				Summary    *string                                       `json:"summary,omitempty"`
+				Verdict    *InvestigationDataAttributesHypothesesVerdict `json:"verdict,omitempty"`
+			} `json:"hypotheses,omitempty"`
 			IncidentId *openapi_types.UUID `json:"incident_id,omitempty"`
 
-			// Outcome How the investigation ended, or null while it runs. `root_cause_identified`: the evidence confirmed a root cause. `best_effort`: a probable cause, not confirmed. `lead_found`: a possible cause worth checking, with low confidence. `inconclusive`: no cause was confirmed. `blocked`: missing access or data stopped the investigation. `could_not_investigate`: the investigation ended before it gathered usable evidence.
-			Outcome   *InvestigationDataAttributesOutcome `json:"outcome,omitempty"`
-			RootCause *string                             `json:"root_cause,omitempty"`
-			StartedAt *time.Time                          `json:"started_at,omitempty"`
-			Status    InvestigationDataAttributesStatus   `json:"status"`
-			Summary   *string                             `json:"summary,omitempty"`
+			// OpenQuestions What the investigation could not verify.
+			OpenQuestions *[]struct {
+				Key      string `json:"key"`
+				Question string `json:"question"`
+			} `json:"open_questions,omitempty"`
+			Outcome *InvestigationDataAttributesOutcome `json:"outcome,omitempty"`
 
-			// TriggerSource auto when Rootly started the investigation on its own, manual when a person asked for it.
-			TriggerSource *InvestigationDataAttributesTriggerSource `json:"trigger_source,omitempty"`
+			// ReviewStatus Set when the final review failed and the verdict rests on an earlier review round.
+			ReviewStatus *struct {
+				FinalReviewFailed   *string                                                  `json:"final_review_failed,omitempty"`
+				Kind                *InvestigationDataAttributesReviewStatusKind             `json:"kind,omitempty"`
+				Message             *string                                                  `json:"message,omitempty"`
+				RetainedDecision    *InvestigationDataAttributesReviewStatusRetainedDecision `json:"retained_decision,omitempty"`
+				RetainedKind        *string                                                  `json:"retained_kind,omitempty"`
+				RetainedReviewRound *int                                                     `json:"retained_review_round,omitempty"`
+			} `json:"review_status,omitempty"`
+			RootCause     *string                           `json:"root_cause,omitempty"`
+			StartedAt     *time.Time                        `json:"started_at,omitempty"`
+			Status        InvestigationDataAttributesStatus `json:"status"`
+			Summary       *string                           `json:"summary,omitempty"`
+			TriggerSource *string                           `json:"trigger_source,omitempty"`
 
 			// Url The investigation tab on the alert or incident page.
 			Url string `json:"url"`
@@ -58609,14 +56529,26 @@ type Investigation struct {
 	} `json:"data"`
 }
 
-// InvestigationDataAttributesOutcome How the investigation ended, or null while it runs. `root_cause_identified`: the evidence confirmed a root cause. `best_effort`: a probable cause, not confirmed. `lead_found`: a possible cause worth checking, with low confidence. `inconclusive`: no cause was confirmed. `blocked`: missing access or data stopped the investigation. `could_not_investigate`: the investigation ended before it gathered usable evidence.
+// InvestigationDataAttributesCausalChainStatus defines model for Investigation.Data.Attributes.CausalChain.Status.
+type InvestigationDataAttributesCausalChainStatus string
+
+// InvestigationDataAttributesEvidenceWeight defines model for Investigation.Data.Attributes.Evidence.Weight.
+type InvestigationDataAttributesEvidenceWeight string
+
+// InvestigationDataAttributesHypothesesVerdict defines model for Investigation.Data.Attributes.Hypotheses.Verdict.
+type InvestigationDataAttributesHypothesesVerdict string
+
+// InvestigationDataAttributesOutcome defines model for Investigation.Data.Attributes.Outcome.
 type InvestigationDataAttributesOutcome string
+
+// InvestigationDataAttributesReviewStatusKind defines model for Investigation.Data.Attributes.ReviewStatus.Kind.
+type InvestigationDataAttributesReviewStatusKind string
+
+// InvestigationDataAttributesReviewStatusRetainedDecision defines model for Investigation.Data.Attributes.ReviewStatus.RetainedDecision.
+type InvestigationDataAttributesReviewStatusRetainedDecision string
 
 // InvestigationDataAttributesStatus defines model for Investigation.Data.Attributes.Status.
 type InvestigationDataAttributesStatus string
-
-// InvestigationDataAttributesTriggerSource auto when Rootly started the investigation on its own, manual when a person asked for it.
-type InvestigationDataAttributesTriggerSource string
 
 // InvestigationDataType defines model for Investigation.Data.Type.
 type InvestigationDataType string
@@ -58625,18 +56557,54 @@ type InvestigationDataType string
 type InvestigationList struct {
 	Data []struct {
 		Attributes struct {
-			AlertId    *openapi_types.UUID `json:"alert_id,omitempty"`
-			CreatedAt  time.Time           `json:"created_at"`
-			FinishedAt *time.Time          `json:"finished_at,omitempty"`
+			AlertId     *openapi_types.UUID `json:"alert_id,omitempty"`
+			CausalChain *[]struct {
+				At       *time.Time                                        `json:"at,omitempty"`
+				Edge     *string                                           `json:"edge,omitempty"`
+				Evidence *string                                           `json:"evidence,omitempty"`
+				Status   *InvestigationListDataAttributesCausalChainStatus `json:"status,omitempty"`
+			} `json:"causal_chain,omitempty"`
+			Confidence *int      `json:"confidence,omitempty"`
+			CreatedAt  time.Time `json:"created_at"`
+			Evidence   *[]struct {
+				Detail *string                                        `json:"detail,omitempty"`
+				Source *string                                        `json:"source,omitempty"`
+				Title  *string                                        `json:"title,omitempty"`
+				Url    *string                                        `json:"url,omitempty"`
+				Weight *InvestigationListDataAttributesEvidenceWeight `json:"weight,omitempty"`
+			} `json:"evidence,omitempty"`
+			FinishedAt *time.Time `json:"finished_at,omitempty"`
+			Hypotheses *[]struct {
+				Category   *string                                           `json:"category,omitempty"`
+				Claim      *string                                           `json:"claim,omitempty"`
+				Confidence *int                                              `json:"confidence,omitempty"`
+				Id         *openapi_types.UUID                               `json:"id,omitempty"`
+				Summary    *string                                           `json:"summary,omitempty"`
+				Verdict    *InvestigationListDataAttributesHypothesesVerdict `json:"verdict,omitempty"`
+			} `json:"hypotheses,omitempty"`
 			IncidentId *openapi_types.UUID `json:"incident_id,omitempty"`
 
-			// Outcome How the investigation ended, or null while it runs. `root_cause_identified`: the evidence confirmed a root cause. `best_effort`: a probable cause, not confirmed. `lead_found`: a possible cause worth checking, with low confidence. `inconclusive`: no cause was confirmed. `blocked`: missing access or data stopped the investigation. `could_not_investigate`: the investigation ended before it gathered usable evidence.
-			Outcome   *InvestigationListDataAttributesOutcome `json:"outcome,omitempty"`
-			StartedAt *time.Time                              `json:"started_at,omitempty"`
-			Status    InvestigationListDataAttributesStatus   `json:"status"`
+			// OpenQuestions What the investigation could not verify.
+			OpenQuestions *[]struct {
+				Key      string `json:"key"`
+				Question string `json:"question"`
+			} `json:"open_questions,omitempty"`
+			Outcome *InvestigationListDataAttributesOutcome `json:"outcome,omitempty"`
 
-			// TriggerSource auto when Rootly started the investigation on its own, manual when a person asked for it.
-			TriggerSource *InvestigationListDataAttributesTriggerSource `json:"trigger_source,omitempty"`
+			// ReviewStatus Set when the final review failed and the verdict rests on an earlier review round.
+			ReviewStatus *struct {
+				FinalReviewFailed   *string                                                      `json:"final_review_failed,omitempty"`
+				Kind                *InvestigationListDataAttributesReviewStatusKind             `json:"kind,omitempty"`
+				Message             *string                                                      `json:"message,omitempty"`
+				RetainedDecision    *InvestigationListDataAttributesReviewStatusRetainedDecision `json:"retained_decision,omitempty"`
+				RetainedKind        *string                                                      `json:"retained_kind,omitempty"`
+				RetainedReviewRound *int                                                         `json:"retained_review_round,omitempty"`
+			} `json:"review_status,omitempty"`
+			RootCause     *string                               `json:"root_cause,omitempty"`
+			StartedAt     *time.Time                            `json:"started_at,omitempty"`
+			Status        InvestigationListDataAttributesStatus `json:"status"`
+			Summary       *string                               `json:"summary,omitempty"`
+			TriggerSource *string                               `json:"trigger_source,omitempty"`
 
 			// Url The investigation tab on the alert or incident page.
 			Url string `json:"url"`
@@ -58647,179 +56615,85 @@ type InvestigationList struct {
 	Meta Meta `json:"meta"`
 }
 
-// InvestigationListDataAttributesOutcome How the investigation ended, or null while it runs. `root_cause_identified`: the evidence confirmed a root cause. `best_effort`: a probable cause, not confirmed. `lead_found`: a possible cause worth checking, with low confidence. `inconclusive`: no cause was confirmed. `blocked`: missing access or data stopped the investigation. `could_not_investigate`: the investigation ended before it gathered usable evidence.
+// InvestigationListDataAttributesCausalChainStatus defines model for InvestigationList.Data.Attributes.CausalChain.Status.
+type InvestigationListDataAttributesCausalChainStatus string
+
+// InvestigationListDataAttributesEvidenceWeight defines model for InvestigationList.Data.Attributes.Evidence.Weight.
+type InvestigationListDataAttributesEvidenceWeight string
+
+// InvestigationListDataAttributesHypothesesVerdict defines model for InvestigationList.Data.Attributes.Hypotheses.Verdict.
+type InvestigationListDataAttributesHypothesesVerdict string
+
+// InvestigationListDataAttributesOutcome defines model for InvestigationList.Data.Attributes.Outcome.
 type InvestigationListDataAttributesOutcome string
+
+// InvestigationListDataAttributesReviewStatusKind defines model for InvestigationList.Data.Attributes.ReviewStatus.Kind.
+type InvestigationListDataAttributesReviewStatusKind string
+
+// InvestigationListDataAttributesReviewStatusRetainedDecision defines model for InvestigationList.Data.Attributes.ReviewStatus.RetainedDecision.
+type InvestigationListDataAttributesReviewStatusRetainedDecision string
 
 // InvestigationListDataAttributesStatus defines model for InvestigationList.Data.Attributes.Status.
 type InvestigationListDataAttributesStatus string
 
-// InvestigationListDataAttributesTriggerSource auto when Rootly started the investigation on its own, manual when a person asked for it.
-type InvestigationListDataAttributesTriggerSource string
-
 // InvestigationListDataType defines model for InvestigationList.Data.Type.
 type InvestigationListDataType string
 
-// InvestigationRule defines model for investigation_rule.
-type InvestigationRule struct {
+// InvestigationProgress defines model for investigation_progress.
+type InvestigationProgress struct {
 	Data struct {
 		Attributes struct {
-			// Conditions All conditions must match. Omitting conditions on update preserves them unless resource_type changes, in which case conditions are required. Send [] to clear them.
-			Conditions *[]struct {
-				// Field Alert: summary, description, urgency, source, status, group_status, payload, or alert_field:<UUID>. Incident: severity, services, groups, incident_types.
-				Field string `json:"field"`
+			// Done True once the investigation has finished; stop polling.
+			Done    bool `json:"done"`
+			Entries []struct {
+				At           time.Time                                      `json:"at"`
+				Cursor       string                                         `json:"cursor"`
+				DurationMs   *int                                           `json:"duration_ms,omitempty"`
+				ErrorLabel   *string                                        `json:"error_label,omitempty"`
+				ErrorType    *string                                        `json:"error_type,omitempty"`
+				Kind         InvestigationProgressDataAttributesEntriesKind `json:"kind"`
+				Outcome      *string                                        `json:"outcome,omitempty"`
+				Phase        *string                                        `json:"phase,omitempty"`
+				PhaseLabel   *string                                        `json:"phase_label,omitempty"`
+				RowsReturned *int                                           `json:"rows_returned,omitempty"`
+				Sentence     *string                                        `json:"sentence,omitempty"`
+				Title        *string                                        `json:"title,omitempty"`
+				Tool         *string                                        `json:"tool,omitempty"`
+			} `json:"entries"`
 
-				// Key JSON path when field is payload.
-				Key *string `json:"key,omitempty"`
+			// HasMore More entries are ready; call again with after=next_cursor without waiting.
+			HasMore bool `json:"has_more"`
 
-				// Operator The condition's property_field_condition_type.
-				Operator InvestigationRuleDataAttributesConditionsOperator `json:"operator"`
-				Values   []string                                          `json:"values"`
-			} `json:"conditions,omitempty"`
-			CooldownSeconds *int                                         `json:"cooldown_seconds,omitempty"`
-			Instruction     *string                                      `json:"instruction,omitempty"`
-			Name            *string                                      `json:"name,omitempty"`
-			Position        *int                                         `json:"position,omitempty"`
-			ResourceType    *InvestigationRuleDataAttributesResourceType `json:"resource_type,omitempty"`
-			Status          *InvestigationRuleDataAttributesStatus       `json:"status,omitempty"`
-		} `json:"attributes"`
-		Id   openapi_types.UUID        `json:"id"`
-		Type InvestigationRuleDataType `json:"type"`
-	} `json:"data"`
-}
-
-// InvestigationRuleDataAttributesConditionsOperator The condition's property_field_condition_type.
-type InvestigationRuleDataAttributesConditionsOperator string
-
-// InvestigationRuleDataAttributesResourceType defines model for InvestigationRule.Data.Attributes.ResourceType.
-type InvestigationRuleDataAttributesResourceType string
-
-// InvestigationRuleDataAttributesStatus defines model for InvestigationRule.Data.Attributes.Status.
-type InvestigationRuleDataAttributesStatus string
-
-// InvestigationRuleDataType defines model for InvestigationRule.Data.Type.
-type InvestigationRuleDataType string
-
-// InvestigationRuleCreate defines model for investigation_rule_create.
-type InvestigationRuleCreate struct {
-	Data struct {
-		Attributes struct {
-			// Conditions All conditions must match. Omitting conditions on update preserves them unless resource_type changes, in which case conditions are required. Send [] to clear them.
-			Conditions *[]struct {
-				// Field Alert: summary, description, urgency, source, status, group_status, payload, or alert_field:<UUID>. Incident: severity, services, groups, incident_types.
-				Field string `json:"field"`
-
-				// Key JSON path when field is payload.
-				Key *string `json:"key,omitempty"`
-
-				// Operator The condition's property_field_condition_type.
-				Operator InvestigationRuleCreateDataAttributesConditionsOperator `json:"operator"`
-				Values   []string                                                `json:"values"`
-			} `json:"conditions,omitempty"`
-			CooldownSeconds *int                                              `json:"cooldown_seconds,omitempty"`
-			Instruction     *string                                           `json:"instruction,omitempty"`
-			Name            string                                            `json:"name"`
-			Position        *int                                              `json:"position,omitempty"`
-			ResourceType    InvestigationRuleCreateDataAttributesResourceType `json:"resource_type"`
-			Status          *InvestigationRuleCreateDataAttributesStatus      `json:"status,omitempty"`
-		} `json:"attributes"`
-		Type InvestigationRuleCreateDataType `json:"type"`
-	} `json:"data"`
-}
-
-// InvestigationRuleCreateDataAttributesConditionsOperator The condition's property_field_condition_type.
-type InvestigationRuleCreateDataAttributesConditionsOperator string
-
-// InvestigationRuleCreateDataAttributesResourceType defines model for InvestigationRuleCreate.Data.Attributes.ResourceType.
-type InvestigationRuleCreateDataAttributesResourceType string
-
-// InvestigationRuleCreateDataAttributesStatus defines model for InvestigationRuleCreate.Data.Attributes.Status.
-type InvestigationRuleCreateDataAttributesStatus string
-
-// InvestigationRuleCreateDataType defines model for InvestigationRuleCreate.Data.Type.
-type InvestigationRuleCreateDataType string
-
-// InvestigationRuleList defines model for investigation_rule_list.
-type InvestigationRuleList struct {
-	Data []struct {
-		Attributes struct {
-			// Conditions All conditions must match. Omitting conditions on update preserves them unless resource_type changes, in which case conditions are required. Send [] to clear them.
-			Conditions *[]struct {
-				// Field Alert: summary, description, urgency, source, status, group_status, payload, or alert_field:<UUID>. Incident: severity, services, groups, incident_types.
-				Field string `json:"field"`
-
-				// Key JSON path when field is payload.
-				Key *string `json:"key,omitempty"`
-
-				// Operator The condition's property_field_condition_type.
-				Operator InvestigationRuleListDataAttributesConditionsOperator `json:"operator"`
-				Values   []string                                              `json:"values"`
-			} `json:"conditions,omitempty"`
-			CooldownSeconds *int                                             `json:"cooldown_seconds,omitempty"`
-			Instruction     *string                                          `json:"instruction,omitempty"`
-			Name            *string                                          `json:"name,omitempty"`
-			Position        *int                                             `json:"position,omitempty"`
-			ResourceType    *InvestigationRuleListDataAttributesResourceType `json:"resource_type,omitempty"`
-			Status          *InvestigationRuleListDataAttributesStatus       `json:"status,omitempty"`
+			// NextCursor Pass as `after` on the next call.
+			NextCursor    *string `json:"next_cursor"`
+			OpenQuestions []struct {
+				Key      string `json:"key"`
+				Question string `json:"question"`
+			} `json:"open_questions"`
+			Outcome *string `json:"outcome,omitempty"`
+			Phases  []struct {
+				FinishedAt *time.Time         `json:"finished_at,omitempty"`
+				Id         openapi_types.UUID `json:"id"`
+				Label      string             `json:"label"`
+				Phase      string             `json:"phase"`
+				StartedAt  *time.Time         `json:"started_at,omitempty"`
+				Status     string             `json:"status"`
+			} `json:"phases"`
+			Status InvestigationProgressDataAttributesStatus `json:"status"`
 		} `json:"attributes"`
 		Id   openapi_types.UUID            `json:"id"`
-		Type InvestigationRuleListDataType `json:"type"`
-	} `json:"data"`
-	Meta Meta `json:"meta"`
-}
-
-// InvestigationRuleListDataAttributesConditionsOperator The condition's property_field_condition_type.
-type InvestigationRuleListDataAttributesConditionsOperator string
-
-// InvestigationRuleListDataAttributesResourceType defines model for InvestigationRuleList.Data.Attributes.ResourceType.
-type InvestigationRuleListDataAttributesResourceType string
-
-// InvestigationRuleListDataAttributesStatus defines model for InvestigationRuleList.Data.Attributes.Status.
-type InvestigationRuleListDataAttributesStatus string
-
-// InvestigationRuleListDataType defines model for InvestigationRuleList.Data.Type.
-type InvestigationRuleListDataType string
-
-// InvestigationRuleUpdate defines model for investigation_rule_update.
-type InvestigationRuleUpdate struct {
-	Data struct {
-		Attributes struct {
-			// Conditions All conditions must match. Omitting conditions on update preserves them unless resource_type changes, in which case conditions are required. Send [] to clear them.
-			Conditions *[]struct {
-				// Field Alert: summary, description, urgency, source, status, group_status, payload, or alert_field:<UUID>. Incident: severity, services, groups, incident_types.
-				Field string `json:"field"`
-
-				// Key JSON path when field is payload.
-				Key *string `json:"key,omitempty"`
-
-				// Operator The condition's property_field_condition_type.
-				Operator InvestigationRuleUpdateDataAttributesConditionsOperator `json:"operator"`
-				Values   []string                                                `json:"values"`
-			} `json:"conditions,omitempty"`
-			CooldownSeconds *int                                               `json:"cooldown_seconds,omitempty"`
-			Instruction     *string                                            `json:"instruction,omitempty"`
-			Name            *string                                            `json:"name,omitempty"`
-			Position        *int                                               `json:"position,omitempty"`
-			ResourceType    *InvestigationRuleUpdateDataAttributesResourceType `json:"resource_type,omitempty"`
-			Status          *InvestigationRuleUpdateDataAttributesStatus       `json:"status,omitempty"`
-		} `json:"attributes"`
-
-		// Id Must match the path id.
-		Id   *openapi_types.UUID             `json:"id,omitempty"`
-		Type InvestigationRuleUpdateDataType `json:"type"`
+		Type InvestigationProgressDataType `json:"type"`
 	} `json:"data"`
 }
 
-// InvestigationRuleUpdateDataAttributesConditionsOperator The condition's property_field_condition_type.
-type InvestigationRuleUpdateDataAttributesConditionsOperator string
+// InvestigationProgressDataAttributesEntriesKind defines model for InvestigationProgress.Data.Attributes.Entries.Kind.
+type InvestigationProgressDataAttributesEntriesKind string
 
-// InvestigationRuleUpdateDataAttributesResourceType defines model for InvestigationRuleUpdate.Data.Attributes.ResourceType.
-type InvestigationRuleUpdateDataAttributesResourceType string
+// InvestigationProgressDataAttributesStatus defines model for InvestigationProgress.Data.Attributes.Status.
+type InvestigationProgressDataAttributesStatus string
 
-// InvestigationRuleUpdateDataAttributesStatus defines model for InvestigationRuleUpdate.Data.Attributes.Status.
-type InvestigationRuleUpdateDataAttributesStatus string
-
-// InvestigationRuleUpdateDataType defines model for InvestigationRuleUpdate.Data.Type.
-type InvestigationRuleUpdateDataType string
+// InvestigationProgressDataType defines model for InvestigationProgress.Data.Type.
+type InvestigationProgressDataType string
 
 // InviteToGoogleChatSpaceTaskParams defines model for invite_to_google_chat_space_task_params.
 type InviteToGoogleChatSpaceTaskParams struct {
@@ -59148,9 +57022,6 @@ type LiveCallRouter struct {
 		Type LiveCallRouterEscalationPolicyTriggerParamsType `json:"type"`
 	} `json:"escalation_policy_trigger_params,omitempty"`
 
-	// EscalationTiming Whether the live call router uses its own escalation level delay (lcr_override) or follows the escalation policy's timing (escalation_policy)
-	EscalationTiming *LiveCallRouterEscalationTiming `json:"escalation_timing,omitempty"`
-
 	// InformationalNotificationMessage Optional message included in the SMS/push notification. Supports variables such as {{ alert.url }}, {{ alert.data.* }}, and {{ alert.alert_urgency.name }}.
 	InformationalNotificationMessage *string `json:"informational_notification_message,omitempty"`
 
@@ -59212,9 +57083,6 @@ type LiveCallRouterCountryCode string
 // LiveCallRouterEscalationPolicyTriggerParamsType The type of the notification target. Please contact support if you encounter issues using `Functionality` as a target type.
 type LiveCallRouterEscalationPolicyTriggerParamsType string
 
-// LiveCallRouterEscalationTiming Whether the live call router uses its own escalation level delay (lcr_override) or follows the escalation policy's timing (escalation_policy)
-type LiveCallRouterEscalationTiming string
-
 // LiveCallRouterKind The kind of the live_call_router
 type LiveCallRouterKind string
 
@@ -59273,9 +57141,6 @@ type MeetingRecording struct {
 	// EndedAt When the recording ended
 	EndedAt *time.Time `json:"ended_at,omitempty"`
 
-	// MeetingCallId ID of the call on the incident that this recording belongs to. Null for the incident bridge.
-	MeetingCallId *openapi_types.UUID `json:"meeting_call_id,omitempty"`
-
 	// MeetingUrl Original meeting URL
 	MeetingUrl *string `json:"meeting_url,omitempty"`
 
@@ -59297,7 +57162,7 @@ type MeetingRecording struct {
 	// Status Current recording lifecycle status
 	Status MeetingRecordingStatus `json:"status"`
 
-	// Title Human-readable label for the recording session. For a recording on an additional call, the call name when the session has no label of its own.
+	// Title Human-readable label for the recording session
 	Title *string `json:"title,omitempty"`
 
 	// TranscriptDeletedAt When the retention policy deleted the transcript, summary and video. Platform, times and duration are kept. Null if not deleted.
@@ -59411,9 +57276,6 @@ type NewAiAutomation struct {
 			// CreatedByUserId Ignored on write.
 			CreatedByUserId *int `json:"created_by_user_id,omitempty"`
 
-			// DestinationIncidentRoleId Incident role to DM when destination_slack_target is direct_message_role. Accepts the role ID, slug or name. Required for direct_message_role and cleared for every other target.
-			DestinationIncidentRoleId *string `json:"destination_incident_role_id,omitempty"`
-
 			// DestinationKind slack_channel requires destination_slack_channel_id. incident_timeline is only valid for event automations triggered by incident events. Defaults to none when omitted, or slack_channel when destination_slack_channel_id is provided.
 			DestinationKind *NewAiAutomationDataAttributesDestinationKind `json:"destination_kind,omitempty"`
 
@@ -59423,7 +57285,7 @@ type NewAiAutomation struct {
 			// DestinationSlackChannelName Ignored on write.
 			DestinationSlackChannelName *string `json:"destination_slack_channel_name,omitempty"`
 
-			// DestinationSlackTarget Slack output destination. trigger_thread and direct_message_asker require a Slack trigger; incident_channel, incident_thread and direct_message_role require an incident or alert trigger. direct_message_asker DMs the Slack user whose message, reaction or mention started the run. direct_message_role DMs the first person assigned destination_incident_role_id on the incident; when no one holds it, output posts in a thread in the incident's Slack channel. When matching trigger context is unavailable, or the automation owner may not post in the resolved channel, output falls back to destination_slack_channel_id. Ignored and stored as channel unless destination_kind is slack_channel.
+			// DestinationSlackTarget Slack output destination. trigger_thread requires a Slack trigger; incident_channel requires an incident or alert trigger. When matching trigger context is unavailable, or the automation owner may not post in the resolved channel, output falls back to destination_slack_channel_id. Ignored and stored as channel unless destination_kind is slack_channel.
 			DestinationSlackTarget *NewAiAutomationDataAttributesDestinationSlackTarget `json:"destination_slack_target,omitempty"`
 
 			// DisabledReason Ignored on write.
@@ -59451,7 +57313,7 @@ type NewAiAutomation struct {
 			// NextRunAt Ignored on write.
 			NextRunAt *time.Time `json:"next_run_at,omitempty"`
 
-			// OwnerUserId User who is told when a run fails or the automation pauses. Must be a member who can manage automations. Defaults to the creator. null is ignored on write.
+			// OwnerUserId Ignored on write.
 			OwnerUserId *int   `json:"owner_user_id,omitempty"`
 			Prompt      string `json:"prompt"`
 
@@ -59487,7 +57349,7 @@ type NewAiAutomation struct {
 
 			// Triggers Replaces the automation's triggers. The automation runs when any trigger matches; all conditions on a trigger must match. Rows with an id update that trigger in place, including a source change; an id that isn't one of this automation's triggers is rejected. Omit id to add a trigger. Defaults to one schedule trigger, daily at 09:00 UTC.
 			Triggers *[]struct {
-				// Conditions Fields and operators per source are listed by GET /v1/ai/automations/trigger_options. Alert and webhook payload conditions use field "payload" with a JSONPath key; webhook keys allow only plain paths such as $.alert.severity or $.tags[0].
+				// Conditions Fields and operators per source are listed by GET /v1/ai_automation_trigger_options. Alert and webhook payload conditions use field "payload" with a JSONPath key; webhook keys allow only plain paths such as $.alert.severity or $.tags[0].
 				Conditions *[]struct {
 					Field string `json:"field"`
 
@@ -59508,9 +57370,6 @@ type NewAiAutomation struct {
 
 				// NextRunAt Read-only; accepted and ignored so GET documents can be sent back.
 				NextRunAt *time.Time `json:"next_run_at,omitempty"`
-
-				// RepeatIntervalMinutes Incident triggers only, except incident.resolved and incident.cancelled. After a run, runs again every this many minutes while the incident is active and the trigger's conditions still match. Omit or send null to run once per event.
-				RepeatIntervalMinutes *int `json:"repeat_interval_minutes,omitempty"`
 
 				// ScheduleFrequency Preset alternative to schedule_rrule.
 				ScheduleFrequency *NewAiAutomationDataAttributesTriggersScheduleFrequency `json:"schedule_frequency,omitempty"`
@@ -59562,7 +57421,7 @@ type NewAiAutomation_Data_Attributes_Conditions_Any_All_Value struct {
 // NewAiAutomationDataAttributesDestinationKind slack_channel requires destination_slack_channel_id. incident_timeline is only valid for event automations triggered by incident events. Defaults to none when omitted, or slack_channel when destination_slack_channel_id is provided.
 type NewAiAutomationDataAttributesDestinationKind string
 
-// NewAiAutomationDataAttributesDestinationSlackTarget Slack output destination. trigger_thread and direct_message_asker require a Slack trigger; incident_channel, incident_thread and direct_message_role require an incident or alert trigger. direct_message_asker DMs the Slack user whose message, reaction or mention started the run. direct_message_role DMs the first person assigned destination_incident_role_id on the incident; when no one holds it, output posts in a thread in the incident's Slack channel. When matching trigger context is unavailable, or the automation owner may not post in the resolved channel, output falls back to destination_slack_channel_id. Ignored and stored as channel unless destination_kind is slack_channel.
+// NewAiAutomationDataAttributesDestinationSlackTarget Slack output destination. trigger_thread requires a Slack trigger; incident_channel requires an incident or alert trigger. When matching trigger context is unavailable, or the automation owner may not post in the resolved channel, output falls back to destination_slack_channel_id. Ignored and stored as channel unless destination_kind is slack_channel.
 type NewAiAutomationDataAttributesDestinationSlackTarget string
 
 // NewAiAutomationDataAttributesEventName Read-only; send triggers to change how the automation is triggered. Accepted on update only when unchanged from GET.
@@ -59730,15 +57589,15 @@ type NewAlert struct {
 			// NotificationTargetId Only available for organizations with Rootly On-Call enabled. The _identifier_ of the notification target object.
 			NotificationTargetId *string `json:"notification_target_id,omitempty"`
 
-			// NotificationTargetType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.
+			// NotificationTargetType Only available for organizations with Rootly On-Call enabled. Can be one of Group, Service, EscalationPolicy, Functionality, User. Please contact support if you encounter issues using `Functionality` as a notification target type.
 			NotificationTargetType *NewAlertDataAttributesNotificationTargetType `json:"notification_target_type,omitempty"`
 
-			// NotificationTargets Only available for organizations with Rootly On-Call enabled. Page multiple destinations (any combination of Group, Service, EscalationPolicy, Functionality, or User) in a single request. Applies to alert creation only. When provided, this takes precedence over the singular `notification_target_type` / `notification_target_id` fields.
+			// NotificationTargets Only available for organizations with Rootly On-Call enabled. Page multiple destinations (any combination of Group, Service, EscalationPolicy, Functionality, or User) in a single request. `Functionality` targets require the `enable_paging_functionalities` feature; a request that includes one while it is disabled is rejected. Applies to alert creation only. When provided, this takes precedence over the singular `notification_target_type` / `notification_target_id` fields.
 			NotificationTargets *[]struct {
 				// Id The identifier of the notification target object.
 				Id string `json:"id"`
 
-				// Type Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.
+				// Type The type of the notification target. Can be one of Group, Service, EscalationPolicy, Functionality, User.
 				Type NewAlertDataAttributesNotificationTargetsType `json:"type"`
 			} `json:"notification_targets,omitempty"`
 
@@ -59779,10 +57638,10 @@ type NewAlert_Data_Attributes_Labels_Value struct {
 // NewAlertDataAttributesNoise Whether the alert is marked as noise
 type NewAlertDataAttributesNoise string
 
-// NewAlertDataAttributesNotificationTargetType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.
+// NewAlertDataAttributesNotificationTargetType Only available for organizations with Rootly On-Call enabled. Can be one of Group, Service, EscalationPolicy, Functionality, User. Please contact support if you encounter issues using `Functionality` as a notification target type.
 type NewAlertDataAttributesNotificationTargetType string
 
-// NewAlertDataAttributesNotificationTargetsType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces.
+// NewAlertDataAttributesNotificationTargetsType The type of the notification target. Can be one of Group, Service, EscalationPolicy, Functionality, User.
 type NewAlertDataAttributesNotificationTargetsType string
 
 // NewAlertDataAttributesStatus Only available for organizations with Rootly On-Call enabled. Can be one of open, triggered.
@@ -59889,9 +57748,6 @@ type NewAlertGroup struct {
 			// OwnerGroupIds Teams that own this alert group. Admins of an owning team can manage it, and an owned alert group can only target destinations that belong to its owning teams. Only available when owning teams for alert groups are enabled for the organization.
 			OwnerGroupIds *[]openapi_types.UUID `json:"owner_group_ids,omitempty"`
 
-			// Position Where this rule sits in the evaluation order, starting at 1. Rules are checked from the lowest position up. Setting it moves the rule and renumbers the others. A different position is only accepted once alert grouping rule ordering is enabled for the organization; sending the rule's current position is always accepted. Null is treated like leaving the field out.
-			Position *int `json:"position,omitempty"`
-
 			// Slug Deprecated. `slug` is derived from `name`; any submitted value is ignored. This property will be removed from the request schema in a future version.
 			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 			Slug    *string `json:"slug,omitempty"`
@@ -59948,10 +57804,7 @@ type NewAlertRoute struct {
 			OwningTeamIds *[]openapi_types.UUID `json:"owning_team_ids,omitempty"`
 			Rules         *[]struct {
 				// AiSreProvider AI SRE provider for matching alerts. Null disables it. A value listed in x-retained-enum that is already saved on the rule may be sent back unchanged
-				AiSreProvider *NewAlertRouteDataAttributesRulesAiSreProvider `json:"ai_sre_provider,omitempty"`
-
-				// AlertsSourceIds Alert sources this rule applies to. Each must be one of the route's alert sources, and an empty list applies the rule to all of them. Can't be set on the fallback rule. Only available when dynamic alert routing is enabled for the organization
-				AlertsSourceIds *[]openapi_types.UUID `json:"alerts_source_ids,omitempty"`
+				AiSreProvider   *NewAlertRouteDataAttributesRulesAiSreProvider `json:"ai_sre_provider,omitempty"`
 				ConditionGroups []struct {
 					Conditions []struct {
 						// AlertUrgencyIds The Alert Urgency IDs to check in the condition
@@ -59983,30 +57836,15 @@ type NewAlertRoute struct {
 					// CatalogType Dynamic destinations only. The catalog the matched entity belongs to
 					CatalogType *NewAlertRouteDataAttributesRulesDestinationsCatalogType `json:"catalog_type,omitempty"`
 
-					// FallbackTargetId Dynamic destinations only. The ID of the fallback target
-					FallbackTargetId *openapi_types.UUID `json:"fallback_target_id,omitempty"`
-
-					// FallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
-					FallbackTargetType *NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType `json:"fallback_target_type,omitempty"`
-
-					// MatchKeys Dynamic destinations only. How alert values are matched to catalog entity properties. An alert routes to the entities that match every key. Each key uses a different property. A second key is only available when dynamic alert routing is enabled for the organization
+					// MatchKeys Dynamic destinations only. How an alert value is matched to a catalog entity property. Exactly one match key is supported
 					MatchKeys *[]struct {
-						// Normalizers How the alert value is cleaned up before it is compared with the catalog property. Only available when dynamic alert routing is enabled for the organization; otherwise the booleans are ignored and a prefix or suffix is rejected
+						// Normalizers Value normalizers. Not supported yet: send the booleans as false and the strings as null or empty, or leave normalizers out
 						Normalizers *struct {
-							// ExtractPattern Not supported. Leave it null or empty
-							ExtractPattern *string `json:"extract_pattern,omitempty"`
-
-							// IgnoreCase Compare the alert value and the catalog value without regard to case
-							IgnoreCase *bool `json:"ignore_case,omitempty"`
-
-							// IgnoreWhitespace Compare the alert value and the catalog value with all whitespace removed
-							IgnoreWhitespace *bool `json:"ignore_whitespace,omitempty"`
-
-							// StripPrefix Removed once from the start of the alert value. Up to 100 characters
-							StripPrefix *string `json:"strip_prefix,omitempty"`
-
-							// StripSuffix Removed once from the end of the alert value. Up to 100 characters
-							StripSuffix *string `json:"strip_suffix,omitempty"`
+							ExtractPattern   *string `json:"extract_pattern,omitempty"`
+							IgnoreCase       *bool   `json:"ignore_case,omitempty"`
+							IgnoreWhitespace *bool   `json:"ignore_whitespace,omitempty"`
+							StripPrefix      *string `json:"strip_prefix,omitempty"`
+							StripSuffix      *string `json:"strip_suffix,omitempty"`
 						} `json:"normalizers,omitempty"`
 
 						// PropertyRef The catalog property to match: `builtin:<name>` (for example `builtin:external_id`) or the ID of a text catalog field
@@ -60030,7 +57868,7 @@ type NewAlertRoute struct {
 				// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 				Enabled *bool `json:"enabled,omitempty"`
 
-				// FallbackRule Whether this is the fallback rule. The fallback rule is evaluated after every other rule, has no condition groups or alert sources, and supports the same destinations as other rules, including `dynamic`
+				// FallbackRule Whether this is a fallback rule
 				FallbackRule *bool `json:"fallback_rule,omitempty"`
 
 				// Name The name of the alert routing rule
@@ -60061,9 +57899,6 @@ type NewAlertRouteDataAttributesRulesConditionGroupsConditionsPropertyFieldType 
 
 // NewAlertRouteDataAttributesRulesDestinationsCatalogType Dynamic destinations only. The catalog the matched entity belongs to
 type NewAlertRouteDataAttributesRulesDestinationsCatalogType string
-
-// NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
-type NewAlertRouteDataAttributesRulesDestinationsFallbackTargetType string
 
 // NewAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind Where the alert value comes from
 type NewAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind string
@@ -60237,9 +58072,6 @@ type NewAlertsSource struct {
 
 			// Enabled Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.
 			Enabled *bool `json:"enabled,omitempty"`
-
-			// MonitorIdentifierPath JSON Path to a value in the request body that identifies the monitor or rule that fired, and stays the same every time it fires. Unlike the deduplication key, it is not used to deduplicate or resolve alerts. Currently read for generic webhook sources only.
-			MonitorIdentifierPath *string `json:"monitor_identifier_path,omitempty"`
 
 			// Name The name of the alert source
 			Name string `json:"name"`
@@ -60555,7 +58387,7 @@ type NewCatalogEntity struct {
 			// PublicDescription The status page description of the catalog entity
 			PublicDescription *string `json:"public_description,omitempty"`
 
-			// PublicName The public name of the catalog entity shown on status pages instead of its name
+			// PublicName The public name of the catalog entity shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 			PublicName *string `json:"public_name,omitempty"`
 
 			// Slug Deprecated. `slug` is derived from `name`; any submitted value is ignored. This property will be removed from the request schema in a future version.
@@ -60595,9 +58427,6 @@ type NewCatalogField struct {
 		Attributes struct {
 			// CatalogType The type of catalog the field belongs to.
 			CatalogType *NewCatalogFieldDataAttributesCatalogType `json:"catalog_type,omitempty"`
-
-			// Description Helper text shown under the property when filling in a catalog entry.
-			Description *string `json:"description,omitempty"`
 
 			// ExternalId An external identifier for this catalog field. Must be unique within the scope.
 			ExternalId *string                           `json:"external_id,omitempty"`
@@ -60639,9 +58468,6 @@ type NewCatalogProperty struct {
 		Attributes struct {
 			// CatalogType The type of catalog the property belongs to.
 			CatalogType *NewCatalogPropertyDataAttributesCatalogType `json:"catalog_type,omitempty"`
-
-			// Description Helper text shown under the property when filling in a catalog entry.
-			Description *string `json:"description,omitempty"`
 
 			// ExternalId An external identifier for this catalog property. Must be unique within the scope.
 			ExternalId *string                              `json:"external_id,omitempty"`
@@ -60702,7 +58528,7 @@ type NewCause struct {
 			// PublicDescription The status page description of the cause
 			PublicDescription *string `json:"public_description,omitempty"`
 
-			// PublicName The public name of the cause shown on status pages instead of its name
+			// PublicName The public name of the cause shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 			PublicName *string `json:"public_name,omitempty"`
 
 			// Slug Deprecated. `slug` is derived from `name`; any submitted value is ignored. This property will be removed from the request schema in a future version.
@@ -60839,9 +58665,6 @@ type NewCommunicationsTemplate struct {
 
 				// EmailSubject Email subject for the stage
 				EmailSubject *string `json:"email_subject,omitempty"`
-
-				// SlackBlocks Slack Block Kit JSON for the stage, with Liquid support. slack_content is sent as the notification text.
-				SlackBlocks *string `json:"slack_blocks,omitempty"`
 
 				// SlackContent Slack content for the stage
 				SlackContent *string `json:"slack_content,omitempty"`
@@ -61052,7 +58875,7 @@ type NewEnvironment struct {
 			// PublicDescription The status page description of the environment
 			PublicDescription *string `json:"public_description,omitempty"`
 
-			// PublicName The public name of the environment shown on status pages instead of its name
+			// PublicName The public name of the environment shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 			PublicName *string `json:"public_name,omitempty"`
 
 			// SlackAliases Slack Aliases associated with this environment
@@ -61121,7 +58944,7 @@ type NewEscalationLevel struct {
 			PagingStrategyConfigurationStrategy         *NewEscalationLevelDataAttributesPagingStrategyConfigurationStrategy         `json:"paging_strategy_configuration_strategy,omitempty"`
 
 			// Position Position of the escalation policy level
-			Position *int `json:"position,omitempty"`
+			Position int `json:"position"`
 		} `json:"attributes"`
 		Type NewEscalationLevelDataType `json:"type"`
 	} `json:"data"`
@@ -61183,10 +59006,10 @@ type NewEscalationPath struct {
 			NotificationTypeRules *[]struct {
 				// Conditions Conditions combined per match_mode, at least one per rule. A deferral_window condition matches when the alert falls inside its time blocks.
 				Conditions []struct {
-					// FieldableId The ID of an existing alert field in the escalation policy's organization
+					// FieldableId The ID of the alert field
 					FieldableId *string `json:"fieldable_id,omitempty"`
 
-					// FieldableType The field type. Only AlertField is supported.
+					// FieldableType The type of the fieldable (e.g., AlertField)
 					FieldableType *string `json:"fieldable_type,omitempty"`
 
 					// JsonPath JSON path to extract value from payload
@@ -61271,10 +59094,10 @@ type NewEscalationPath struct {
 
 			// Rules Escalation path conditions
 			Rules *[]struct {
-				// FieldableId The ID of an existing alert field in the escalation policy's organization
+				// FieldableId The ID of the alert field
 				FieldableId *string `json:"fieldable_id,omitempty"`
 
-				// FieldableType The field type. Only AlertField is supported.
+				// FieldableType The type of the fieldable (e.g., AlertField)
 				FieldableType *string `json:"fieldable_type,omitempty"`
 
 				// JsonPath JSON path to extract value from payload
@@ -61490,7 +59313,7 @@ type NewFormField struct {
 			// ValueKind The value kind of the form field
 			ValueKind *NewFormFieldDataAttributesValueKind `json:"value_kind,omitempty"`
 
-			// ValueKindCatalogId The ID of the catalog used when value_kind is `catalog_entity`. Required when value_kind is `catalog_entity`.
+			// ValueKindCatalogId The ID of the catalog used when value_kind is `catalog_entity`
 			ValueKindCatalogId *string `json:"value_kind_catalog_id,omitempty"`
 		} `json:"attributes"`
 		Type NewFormFieldDataType `json:"type"`
@@ -62079,9 +59902,6 @@ type NewIncidentActionItem struct {
 			// Kind The kind of the action item
 			Kind *NewIncidentActionItemDataAttributesKind `json:"kind,omitempty"`
 
-			// LinearIssueUrl The Linear issue URL, like https://linear.app/your-workspace/issue/KEY-123.
-			LinearIssueUrl *string `json:"linear_issue_url,omitempty"`
-
 			// Priority The priority of the action item
 			Priority *NewIncidentActionItemDataAttributesPriority `json:"priority,omitempty"`
 
@@ -62385,9 +60205,6 @@ type NewIncidentRoleTask struct {
 			Description    *string `json:"description,omitempty"`
 			IncidentRoleId *string `json:"incident_role_id,omitempty"`
 
-			// Position Position of the incident task
-			Position *int `json:"position,omitempty"`
-
 			// Priority The priority of the incident task
 			Priority *NewIncidentRoleTaskDataAttributesPriority `json:"priority,omitempty"`
 
@@ -62411,7 +60228,7 @@ type NewIncidentStatusPageEvent struct {
 			// Event The summary of the incident event
 			Event string `json:"event"`
 
-			// NotifySubscribers Notify all status pages subscribers. Omitted or null is treated as false.
+			// NotifySubscribers Notify all status pages subscribers
 			NotifySubscribers *bool `json:"notify_subscribers,omitempty"`
 
 			// ShouldTweet For Statuspage.io integrated pages auto publishes a tweet for your update
@@ -62423,7 +60240,7 @@ type NewIncidentStatusPageEvent struct {
 			// Status The status of the incident event. Defaults to investigating, which is only valid for incidents; scheduled maintenances must set a maintenance status (e.g. scheduled, in_progress, completed) or the request is rejected with a 422.
 			Status *NewIncidentStatusPageEventDataAttributesStatus `json:"status,omitempty"`
 
-			// StatusPageComponents Affected status page components and their statuses. Ignored for terminal event statuses (resolved, completed), which clear component impact. A status is required per component except for scheduled maintenance incidents.
+			// StatusPageComponents Affected status page components and their statuses. This field is in Early Access and is not generally available; contact Rootly Support to request access. Ignored for terminal event statuses (resolved, completed), which clear component impact. A status is required per component except for scheduled maintenance incidents.
 			StatusPageComponents *[]struct {
 				// Status The status to record for the component
 				Status *NewIncidentStatusPageEventDataAttributesStatusPageComponentsStatus `json:"status,omitempty"`
@@ -62496,7 +60313,7 @@ type NewIncidentType struct {
 			// PublicDescription The status page description of the incident type
 			PublicDescription *string `json:"public_description,omitempty"`
 
-			// PublicName The public name of the incident type shown on status pages instead of its name
+			// PublicName The public name of the incident type shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 			PublicName *string `json:"public_name,omitempty"`
 
 			// SlackAliases Slack Aliases associated with this incident type
@@ -62578,9 +60395,6 @@ type NewLiveCallRouter struct {
 				Type NewLiveCallRouterDataAttributesEscalationPolicyTriggerParamsType `json:"type"`
 			} `json:"escalation_policy_trigger_params,omitempty"`
 
-			// EscalationTiming Whether the live call router uses its own escalation level delay (lcr_override) or follows the escalation policy's timing (escalation_policy). Ignored unless escalation policy timing is enabled for the team
-			EscalationTiming *NewLiveCallRouterDataAttributesEscalationTiming `json:"escalation_timing,omitempty"`
-
 			// InformationalNotificationMessage Optional message included in the SMS/push notification. Supports variables such as {{ alert.url }}, {{ alert.data.* }}, and {{ alert.alert_urgency.name }}.
 			InformationalNotificationMessage *string `json:"informational_notification_message,omitempty"`
 
@@ -62642,9 +60456,6 @@ type NewLiveCallRouterDataAttributesCountryCode string
 // NewLiveCallRouterDataAttributesEscalationPolicyTriggerParamsType The type of the notification target. Please contact support if you encounter issues using `functionality` as a target type.
 type NewLiveCallRouterDataAttributesEscalationPolicyTriggerParamsType string
 
-// NewLiveCallRouterDataAttributesEscalationTiming Whether the live call router uses its own escalation level delay (lcr_override) or follows the escalation policy's timing (escalation_policy). Ignored unless escalation policy timing is enabled for the team
-type NewLiveCallRouterDataAttributesEscalationTiming string
-
 // NewLiveCallRouterDataAttributesKind The kind of the live_call_router
 type NewLiveCallRouterDataAttributesKind string
 
@@ -62690,8 +60501,6 @@ type NewOnCallPayReportDataType string
 type NewOnCallRole struct {
 	Data struct {
 		Attributes struct {
-			AiConnectorsPermissions       *[]NewOnCallRoleDataAttributesAiConnectorsPermissions       `json:"ai_connectors_permissions,omitempty"`
-			AiInvestigationsPermissions   *[]NewOnCallRoleDataAttributesAiInvestigationsPermissions   `json:"ai_investigations_permissions,omitempty"`
 			AlertFieldsPermissions        *[]NewOnCallRoleDataAttributesAlertFieldsPermissions        `json:"alert_fields_permissions,omitempty"`
 			AlertGroupsPermissions        *[]NewOnCallRoleDataAttributesAlertGroupsPermissions        `json:"alert_groups_permissions,omitempty"`
 			AlertRoutingRulesPermissions  *[]NewOnCallRoleDataAttributesAlertRoutingRulesPermissions  `json:"alert_routing_rules_permissions,omitempty"`
@@ -62715,7 +60524,6 @@ type NewOnCallRole struct {
 			Name                             string                                                         `json:"name"`
 			OnCallReadinessReportPermissions *[]NewOnCallRoleDataAttributesOnCallReadinessReportPermissions `json:"on_call_readiness_report_permissions,omitempty"`
 			OnCallRolesPermissions           *[]NewOnCallRoleDataAttributesOnCallRolesPermissions           `json:"on_call_roles_permissions,omitempty"`
-			PayCalculatorPermissions         *[]NewOnCallRoleDataAttributesPayCalculatorPermissions         `json:"pay_calculator_permissions,omitempty"`
 			ScheduleOverridePermissions      *[]NewOnCallRoleDataAttributesScheduleOverridePermissions      `json:"schedule_override_permissions,omitempty"`
 			SchedulesPermissions             *[]NewOnCallRoleDataAttributesSchedulesPermissions             `json:"schedules_permissions,omitempty"`
 			ServicesPermissions              *[]NewOnCallRoleDataAttributesServicesPermissions              `json:"services_permissions,omitempty"`
@@ -62733,12 +60541,6 @@ type NewOnCallRole struct {
 		Type NewOnCallRoleDataType `json:"type"`
 	} `json:"data"`
 }
-
-// NewOnCallRoleDataAttributesAiConnectorsPermissions defines model for NewOnCallRole.Data.Attributes.AiConnectorsPermissions.
-type NewOnCallRoleDataAttributesAiConnectorsPermissions string
-
-// NewOnCallRoleDataAttributesAiInvestigationsPermissions defines model for NewOnCallRole.Data.Attributes.AiInvestigationsPermissions.
-type NewOnCallRoleDataAttributesAiInvestigationsPermissions string
 
 // NewOnCallRoleDataAttributesAlertFieldsPermissions defines model for NewOnCallRole.Data.Attributes.AlertFieldsPermissions.
 type NewOnCallRoleDataAttributesAlertFieldsPermissions string
@@ -62799,9 +60601,6 @@ type NewOnCallRoleDataAttributesOnCallReadinessReportPermissions string
 
 // NewOnCallRoleDataAttributesOnCallRolesPermissions defines model for NewOnCallRole.Data.Attributes.OnCallRolesPermissions.
 type NewOnCallRoleDataAttributesOnCallRolesPermissions string
-
-// NewOnCallRoleDataAttributesPayCalculatorPermissions defines model for NewOnCallRole.Data.Attributes.PayCalculatorPermissions.
-type NewOnCallRoleDataAttributesPayCalculatorPermissions string
 
 // NewOnCallRoleDataAttributesScheduleOverridePermissions defines model for NewOnCallRole.Data.Attributes.ScheduleOverridePermissions.
 type NewOnCallRoleDataAttributesScheduleOverridePermissions string
@@ -63112,16 +60911,11 @@ type NewRetrospectiveStepDataType string
 type NewRole struct {
 	Data struct {
 		Attributes struct {
-			// AiAutomationsPermissions AI Automations permissions. Manage includes run.
-			AiAutomationsPermissions    *[]NewRoleDataAttributesAiAutomationsPermissions    `json:"ai_automations_permissions,omitempty"`
-			AiConnectorsPermissions     *[]NewRoleDataAttributesAiConnectorsPermissions     `json:"ai_connectors_permissions,omitempty"`
-			AiInvestigationsPermissions *[]NewRoleDataAttributesAiInvestigationsPermissions `json:"ai_investigations_permissions,omitempty"`
-			AiSkillsPermissions         *[]NewRoleDataAttributesAiSkillsPermissions         `json:"ai_skills_permissions,omitempty"`
-			AlertsPermissions           *[]NewRoleDataAttributesAlertsPermissions           `json:"alerts_permissions,omitempty"`
-			ApiKeysPermissions          *[]NewRoleDataAttributesApiKeysPermissions          `json:"api_keys_permissions,omitempty"`
-			AuditsPermissions           *[]NewRoleDataAttributesAuditsPermissions           `json:"audits_permissions,omitempty"`
-
-			// BillingPermissions Only honored for callers with an Owner membership or an organization API key holding the Owner role. Values from other callers are ignored.
+			AiAutomationsPermissions         *[]NewRoleDataAttributesAiAutomationsPermissions         `json:"ai_automations_permissions,omitempty"`
+			AiSkillsPermissions              *[]NewRoleDataAttributesAiSkillsPermissions              `json:"ai_skills_permissions,omitempty"`
+			AlertsPermissions                *[]NewRoleDataAttributesAlertsPermissions                `json:"alerts_permissions,omitempty"`
+			ApiKeysPermissions               *[]NewRoleDataAttributesApiKeysPermissions               `json:"api_keys_permissions,omitempty"`
+			AuditsPermissions                *[]NewRoleDataAttributesAuditsPermissions                `json:"audits_permissions,omitempty"`
 			BillingPermissions               *[]NewRoleDataAttributesBillingPermissions               `json:"billing_permissions,omitempty"`
 			CatalogsPermissions              *[]NewRoleDataAttributesCatalogsPermissions              `json:"catalogs_permissions,omitempty"`
 			CommunicationPermissions         *[]NewRoleDataAttributesCommunicationPermissions         `json:"communication_permissions,omitempty"`
@@ -63173,12 +60967,6 @@ type NewRole struct {
 
 // NewRoleDataAttributesAiAutomationsPermissions defines model for NewRole.Data.Attributes.AiAutomationsPermissions.
 type NewRoleDataAttributesAiAutomationsPermissions string
-
-// NewRoleDataAttributesAiConnectorsPermissions defines model for NewRole.Data.Attributes.AiConnectorsPermissions.
-type NewRoleDataAttributesAiConnectorsPermissions string
-
-// NewRoleDataAttributesAiInvestigationsPermissions defines model for NewRole.Data.Attributes.AiInvestigationsPermissions.
-type NewRoleDataAttributesAiInvestigationsPermissions string
 
 // NewRoleDataAttributesAiSkillsPermissions defines model for NewRole.Data.Attributes.AiSkillsPermissions.
 type NewRoleDataAttributesAiSkillsPermissions string
@@ -63882,23 +61670,8 @@ type NewSlaDataType string
 type NewStatusPage struct {
 	Data struct {
 		Attributes struct {
-			// AllowEmailSubscribers Allow users to receive notifications via email
-			AllowEmailSubscribers *bool `json:"allow_email_subscribers,omitempty"`
-
-			// AllowIncidentSubscriptions Allow visitors to subscribe to updates for a single incident or scheduled maintenance
-			AllowIncidentSubscriptions *bool `json:"allow_incident_subscriptions,omitempty"`
-
-			// AllowPageSubscriptions Allow visitors to subscribe to all status page updates
-			AllowPageSubscriptions *bool `json:"allow_page_subscriptions,omitempty"`
-
-			// AllowRssAtomFeeds Allow users to access incident feeds via RSS/Atom
-			AllowRssAtomFeeds *bool `json:"allow_rss_atom_feeds,omitempty"`
-
 			// AllowSearchEngineIndex Allow search engines to include your public status page in search results
 			AllowSearchEngineIndex *bool `json:"allow_search_engine_index,omitempty"`
-
-			// AllowSmsSubscribers Allow users to receive notifications via SMS
-			AllowSmsSubscribers *bool `json:"allow_sms_subscribers,omitempty"`
 
 			// AuthenticationEnabled Enable authentication (deprecated - use authentication_method instead)
 			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -63950,40 +61723,16 @@ type NewStatusPage struct {
 			// PublicationStatus Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down.
 			PublicationStatus *NewStatusPageDataAttributesPublicationStatus `json:"publication_status,omitempty"`
 
-			// ResolvedIncidentBannerHours Hours a resolved incident stays on the status page banner. 0 turns it off
-			ResolvedIncidentBannerHours *int `json:"resolved_incident_banner_hours,omitempty"`
-
-			// SamlAccessRules Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
-			SamlAccessRules *[]struct {
-				// Claim SAML attribute name. Required for is_any_of.
-				Claim *string `json:"claim,omitempty"`
-
-				// Operator is_any_of matches attribute values; email_domain_is_any_of matches the domain of the email NameID, not email attributes
-				Operator NewStatusPageDataAttributesSamlAccessRulesOperator `json:"operator"`
-
-				// Values Accepted values
-				Values []string `json:"values"`
-			} `json:"saml_access_rules,omitempty"`
-
-			// SamlAccessRulesMatch Whether all rules or any rule must match
-			SamlAccessRulesMatch *NewStatusPageDataAttributesSamlAccessRulesMatch `json:"saml_access_rules_match,omitempty"`
-
-			// SamlConfigurationId ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
-			SamlConfigurationId *string `json:"saml_configuration_id,omitempty"`
-
 			// SamlIdpCert SAML IdP certificate
 			SamlIdpCert *string `json:"saml_idp_cert,omitempty"`
 
-			// SamlIdpEntityId SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
-			SamlIdpEntityId *string `json:"saml_idp_entity_id,omitempty"`
-
-			// SamlIdpSloServiceUrl SAML IdP SLO service URL. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+			// SamlIdpSloServiceUrl SAML IdP SLO service URL
 			SamlIdpSloServiceUrl *string `json:"saml_idp_slo_service_url,omitempty"`
 
-			// SamlIdpSsoServiceUrl SAML IdP SSO service URL. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+			// SamlIdpSsoServiceUrl SAML IdP SSO service URL
 			SamlIdpSsoServiceUrl *string `json:"saml_idp_sso_service_url,omitempty"`
 
-			// SamlNameIdentifierFormat SAML name identifier format. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+			// SamlNameIdentifierFormat SAML name identifier format
 			SamlNameIdentifierFormat *NewStatusPageDataAttributesSamlNameIdentifierFormat `json:"saml_name_identifier_format,omitempty"`
 
 			// SectionOrder Order of sections on the status page
@@ -63997,9 +61746,6 @@ type NewStatusPage struct {
 
 			// ShowUptimeLastDays Show uptime over x days
 			ShowUptimeLastDays *NewStatusPageDataAttributesShowUptimeLastDays `json:"show_uptime_last_days,omitempty"`
-
-			// ShowUptimePercentage Show the uptime percentage next to each component's uptime graph. Has no effect when show_uptime is false
-			ShowUptimePercentage *bool `json:"show_uptime_percentage,omitempty"`
 
 			// Slug The URL slug of the status page. Generated from `title` when omitted or null. Must be unique within the team.
 			Slug *string `json:"slug,omitempty"`
@@ -64035,13 +61781,7 @@ type NewStatusPageDataAttributesIncidentHistoryWindow string
 // NewStatusPageDataAttributesPublicationStatus Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down.
 type NewStatusPageDataAttributesPublicationStatus string
 
-// NewStatusPageDataAttributesSamlAccessRulesOperator is_any_of matches attribute values; email_domain_is_any_of matches the domain of the email NameID, not email attributes
-type NewStatusPageDataAttributesSamlAccessRulesOperator string
-
-// NewStatusPageDataAttributesSamlAccessRulesMatch Whether all rules or any rule must match
-type NewStatusPageDataAttributesSamlAccessRulesMatch string
-
-// NewStatusPageDataAttributesSamlNameIdentifierFormat SAML name identifier format. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+// NewStatusPageDataAttributesSamlNameIdentifierFormat SAML name identifier format
 type NewStatusPageDataAttributesSamlNameIdentifierFormat string
 
 // NewStatusPageDataAttributesSectionOrder defines model for NewStatusPage.Data.Attributes.SectionOrder.
@@ -64128,38 +61868,6 @@ type NewStatusPageComponentGroup struct {
 // NewStatusPageComponentGroupDataType defines model for NewStatusPageComponentGroup.Data.Type.
 type NewStatusPageComponentGroupDataType string
 
-// NewStatusPageSamlConfiguration defines model for new_status_page_saml_configuration.
-type NewStatusPageSamlConfiguration struct {
-	Data struct {
-		Attributes struct {
-			// IdpCert SAML IdP X.509 certificate in PEM format. Returned as [REDACTED].
-			IdpCert string `json:"idp_cert"`
-
-			// IdpEntityId SAML IdP entity ID (issuer)
-			IdpEntityId string `json:"idp_entity_id"`
-
-			// IdpSloServiceUrl SAML IdP SLO service URL
-			IdpSloServiceUrl *string `json:"idp_slo_service_url,omitempty"`
-
-			// IdpSsoServiceUrl SAML IdP SSO service URL
-			IdpSsoServiceUrl string `json:"idp_sso_service_url"`
-
-			// Name The name of the SAML configuration
-			Name string `json:"name"`
-
-			// NameIdentifierFormat SAML name identifier format
-			NameIdentifierFormat *NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormat `json:"name_identifier_format,omitempty"`
-		} `json:"attributes"`
-		Type NewStatusPageSamlConfigurationDataType `json:"type"`
-	} `json:"data"`
-}
-
-// NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormat SAML name identifier format
-type NewStatusPageSamlConfigurationDataAttributesNameIdentifierFormat string
-
-// NewStatusPageSamlConfigurationDataType defines model for NewStatusPageSamlConfiguration.Data.Type.
-type NewStatusPageSamlConfigurationDataType string
-
 // NewStatusPageTeam defines model for new_status_page_team.
 type NewStatusPageTeam struct {
 	Data struct {
@@ -64225,8 +61933,7 @@ type NewTeam struct {
 			// AlertUrgencyId The alert urgency id of the team
 			AlertUrgencyId *string `json:"alert_urgency_id,omitempty"`
 
-			// AlertsEmailEnabled Deprecated. Team alert emails are no longer supported; use an email alert source instead.
-			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+			// AlertsEmailEnabled Enable alerts through email
 			AlertsEmailEnabled *bool `json:"alerts_email_enabled,omitempty"`
 
 			// AutoAddMembersScope Visibility-scoped auto-add behavior. Only present when the `enable_scoped_incident_channel_auto_add` feature flag is on for the organization. When set, it overrides `auto_add_members_when_attached`.
@@ -64298,7 +62005,7 @@ type NewTeam struct {
 			// PublicDescription The status page description of the team
 			PublicDescription *string `json:"public_description,omitempty"`
 
-			// PublicName The public name of the team shown on status pages instead of its name
+			// PublicName The public name of the team shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 			PublicName *string `json:"public_name,omitempty"`
 
 			// ScheduleOverridePolicy Who can create and update overrides for schedules owned by this team: `everyone` in the organization, only team `members`, or only team `admins`. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Requests that set it while that feature is disabled are rejected.
@@ -64328,15 +62035,12 @@ type NewTeam struct {
 				Id string `json:"id"`
 
 				// Name Slack channel name
-				Name *string `json:"name,omitempty"`
+				Name string `json:"name"`
 			} `json:"slack_channels,omitempty"`
 
 			// Slug Deprecated. `slug` is derived from `name`; any submitted value is ignored. This property will be removed from the request schema in a future version.
 			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 			Slug *string `json:"slug,omitempty"`
-
-			// SyncMembersWithSlackAliases Mirror team membership changes to the Slack user groups listed in `slack_aliases`. Only takes effect when the Slack user group sync feature is enabled for the organization.
-			SyncMembersWithSlackAliases *bool `json:"sync_members_with_slack_aliases,omitempty"`
 
 			// UserIds The user ids of the members of this team.
 			UserIds *[]int `json:"user_ids,omitempty"`
@@ -64481,7 +62185,7 @@ type NewWorkflow struct {
 			// CommandFeedbackEnabled This will notify you back when the workflow is starting
 			CommandFeedbackEnabled *bool `json:"command_feedback_enabled,omitempty"`
 
-			// ContinuouslyRepeat When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters. Each repeat check where the conditions aren't met still counts toward repeat_condition_number_of_repeats and the workflow run limit.
+			// ContinuouslyRepeat When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters.
 			ContinuouslyRepeat *bool `json:"continuously_repeat,omitempty"`
 
 			// Description The description of the workflow
@@ -64523,14 +62227,12 @@ type NewWorkflow struct {
 			// RepeatConditionDurationSinceFirstRun The workflow will stop repeating if its runtime since it's first workflow run exceeds the duration set in this field
 			RepeatConditionDurationSinceFirstRun *string `json:"repeat_condition_duration_since_first_run,omitempty"`
 
-			// RepeatConditionNumberOfRepeats The workflow will stop repeating if the number of repeats exceeds the value set in this field. The first run counts, and so does a run canceled because its conditions weren't met. When continuously_repeat is true, each repeat check where the conditions aren't met also counts, even though no run is created.
+			// RepeatConditionNumberOfRepeats The workflow will stop repeating if the number of repeats exceeds the value set in this field
 			RepeatConditionNumberOfRepeats *int `json:"repeat_condition_number_of_repeats,omitempty"`
 
 			// RepeatEveryDuration Repeat workflow every duration
-			RepeatEveryDuration *string `json:"repeat_every_duration,omitempty"`
-
-			// RepeatOn Weekdays the workflow repeats on. When repeat_every_duration is set and this is empty, the workflow never repeats.
-			RepeatOn *[]NewWorkflowDataAttributesRepeatOn `json:"repeat_on,omitempty"`
+			RepeatEveryDuration *string                              `json:"repeat_every_duration,omitempty"`
+			RepeatOn            *[]NewWorkflowDataAttributesRepeatOn `json:"repeat_on,omitempty"`
 
 			// RunOncePerResource When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows.
 			RunOncePerResource *bool     `json:"run_once_per_resource,omitempty"`
@@ -64955,8 +62657,6 @@ type OnCallPayReportResponseDataType string
 
 // OnCallRole defines model for on_call_role.
 type OnCallRole struct {
-	AiConnectorsPermissions       *[]OnCallRoleAiConnectorsPermissions       `json:"ai_connectors_permissions,omitempty"`
-	AiInvestigationsPermissions   *[]OnCallRoleAiInvestigationsPermissions   `json:"ai_investigations_permissions,omitempty"`
 	AlertFieldsPermissions        *[]OnCallRoleAlertFieldsPermissions        `json:"alert_fields_permissions,omitempty"`
 	AlertGroupsPermissions        *[]OnCallRoleAlertGroupsPermissions        `json:"alert_groups_permissions,omitempty"`
 	AlertRoutingRulesPermissions  *[]OnCallRoleAlertRoutingRulesPermissions  `json:"alert_routing_rules_permissions,omitempty"`
@@ -64981,7 +62681,6 @@ type OnCallRole struct {
 	Name                             string                                        `json:"name"`
 	OnCallReadinessReportPermissions *[]OnCallRoleOnCallReadinessReportPermissions `json:"on_call_readiness_report_permissions,omitempty"`
 	OnCallRolesPermissions           *[]OnCallRoleOnCallRolesPermissions           `json:"on_call_roles_permissions,omitempty"`
-	PayCalculatorPermissions         *[]OnCallRolePayCalculatorPermissions         `json:"pay_calculator_permissions,omitempty"`
 	ScheduleOverridePermissions      *[]OnCallRoleScheduleOverridePermissions      `json:"schedule_override_permissions,omitempty"`
 	SchedulesPermissions             *[]OnCallRoleSchedulesPermissions             `json:"schedules_permissions,omitempty"`
 	ServicesPermissions              *[]OnCallRoleServicesPermissions              `json:"services_permissions,omitempty"`
@@ -64995,12 +62694,6 @@ type OnCallRole struct {
 	WebhooksPermissions  *[]OnCallRoleWebhooksPermissions  `json:"webhooks_permissions,omitempty"`
 	WorkflowsPermissions *[]OnCallRoleWorkflowsPermissions `json:"workflows_permissions,omitempty"`
 }
-
-// OnCallRoleAiConnectorsPermissions defines model for OnCallRole.AiConnectorsPermissions.
-type OnCallRoleAiConnectorsPermissions string
-
-// OnCallRoleAiInvestigationsPermissions defines model for OnCallRole.AiInvestigationsPermissions.
-type OnCallRoleAiInvestigationsPermissions string
 
 // OnCallRoleAlertFieldsPermissions defines model for OnCallRole.AlertFieldsPermissions.
 type OnCallRoleAlertFieldsPermissions string
@@ -65061,9 +62754,6 @@ type OnCallRoleOnCallReadinessReportPermissions string
 
 // OnCallRoleOnCallRolesPermissions defines model for OnCallRole.OnCallRolesPermissions.
 type OnCallRoleOnCallRolesPermissions string
-
-// OnCallRolePayCalculatorPermissions defines model for OnCallRole.PayCalculatorPermissions.
-type OnCallRolePayCalculatorPermissions string
 
 // OnCallRoleScheduleOverridePermissions defines model for OnCallRole.ScheduleOverridePermissions.
 type OnCallRoleScheduleOverridePermissions string
@@ -65459,40 +63149,28 @@ type PageRootlyOnCallRespondersTaskParams struct {
 	CreateNewAlert *bool `json:"create_new_alert,omitempty"`
 
 	// Description Alert description
-	Description *string `json:"description,omitempty"`
-
-	// EscalationNote Note sent to responders with the page. Supports Liquid. Defaults to the alert description when blank
-	EscalationNote *string `json:"escalation_note,omitempty"`
-
-	// EscalationPolicyTarget Escalation policy to page. Set only one target per task. `id` is an escalation policy ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label.
+	Description            *string `json:"description,omitempty"`
+	EscalationNote         *string `json:"escalation_note,omitempty"`
 	EscalationPolicyTarget *struct {
 		Id   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"escalation_policy_target,omitempty"`
-
-	// FunctionalityTarget Functionality to page. Set only one target per task. `id` is a functionality ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label. To page all functionalities attached to the incident, use id `{{ incident.raw_functionalities | map: "id" | join: "," }}` and name `All Attached Functionalities`. To page only functionalities newly attached in this workflow run, use id `{{ workflow_run.newly_added_functionalities | map: "id" | join: "," }}` and name `Newly Attached Functionalities`.
 	FunctionalityTarget *struct {
 		Id   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"functionality_target,omitempty"`
-
-	// GroupTarget Team to page. Set only one target per task. `id` is a team ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label. To page all teams attached to the incident, use id `{{ incident.raw_groups | map: "id" | join: "," }}` and name `All Attached Teams`. To page only teams newly attached in this workflow run, use id `{{ workflow_run.newly_added_groups | map: "id" | join: "," }}` and name `Newly Attached Teams`.
 	GroupTarget *struct {
 		Id   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"group_target,omitempty"`
-
-	// ServiceTarget Service to page. Set only one target per task. `id` is a service ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label. To page all services attached to the incident, use id `{{ incident.raw_services | map: "id" |  join: "," }}` and name `All Attached Services`. To page only services newly attached in this workflow run, use id `{{ workflow_run.newly_added_services | map: "id" | join: "," }}` and name `Newly Attached Services`.
 	ServiceTarget *struct {
 		Id   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"service_target,omitempty"`
 
 	// Summary Alert title
-	Summary  string                                        `json:"summary"`
-	TaskType *PageRootlyOnCallRespondersTaskParamsTaskType `json:"task_type,omitempty"`
-
-	// UserTarget User to page. Set only one target per task. `id` is a user ID, a comma-separated list of IDs, or a Liquid template that renders to one. `name` is a display label.
+	Summary    string                                        `json:"summary"`
+	TaskType   *PageRootlyOnCallRespondersTaskParamsTaskType `json:"task_type,omitempty"`
 	UserTarget *struct {
 		Id   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
@@ -65555,10 +63233,7 @@ type PatchAlertRoute struct {
 				UnderscoreDestroy *bool `json:"_destroy,omitempty"`
 
 				// AiSreProvider AI SRE provider for matching alerts. Null disables it. A value listed in x-retained-enum that is already saved on the rule may be sent back unchanged
-				AiSreProvider *PatchAlertRouteDataAttributesRulesAiSreProvider `json:"ai_sre_provider,omitempty"`
-
-				// AlertsSourceIds Alert sources this rule applies to. Each must be one of the route's alert sources, and an empty list applies the rule to all of them. Can't be set on the fallback rule. Only available when dynamic alert routing is enabled for the organization
-				AlertsSourceIds *[]openapi_types.UUID `json:"alerts_source_ids,omitempty"`
+				AiSreProvider   *PatchAlertRouteDataAttributesRulesAiSreProvider `json:"ai_sre_provider,omitempty"`
 				ConditionGroups *[]struct {
 					// UnderscoreDestroy Set to true to delete this condition group
 					UnderscoreDestroy *bool `json:"_destroy,omitempty"`
@@ -65604,33 +63279,18 @@ type PatchAlertRoute struct {
 					// CatalogType Dynamic destinations only. The catalog the matched entity belongs to
 					CatalogType *PatchAlertRouteDataAttributesRulesDestinationsCatalogType `json:"catalog_type,omitempty"`
 
-					// FallbackTargetId Dynamic destinations only. The ID of the fallback target
-					FallbackTargetId *openapi_types.UUID `json:"fallback_target_id,omitempty"`
-
-					// FallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
-					FallbackTargetType *PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType `json:"fallback_target_type,omitempty"`
-
 					// Id The ID of the destination. Required for updating or deleting existing destinations.
 					Id *openapi_types.UUID `json:"id,omitempty"`
 
-					// MatchKeys Dynamic destinations only. How alert values are matched to catalog entity properties. An alert routes to the entities that match every key. Each key uses a different property. A second key is only available when dynamic alert routing is enabled for the organization
+					// MatchKeys Dynamic destinations only. How an alert value is matched to a catalog entity property. Exactly one match key is supported
 					MatchKeys *[]struct {
-						// Normalizers How the alert value is cleaned up before it is compared with the catalog property. Only available when dynamic alert routing is enabled for the organization; otherwise the booleans are ignored and a prefix or suffix is rejected
+						// Normalizers Value normalizers. Not supported yet: send the booleans as false and the strings as null or empty, or leave normalizers out
 						Normalizers *struct {
-							// ExtractPattern Not supported. Leave it null or empty
-							ExtractPattern *string `json:"extract_pattern,omitempty"`
-
-							// IgnoreCase Compare the alert value and the catalog value without regard to case
-							IgnoreCase *bool `json:"ignore_case,omitempty"`
-
-							// IgnoreWhitespace Compare the alert value and the catalog value with all whitespace removed
-							IgnoreWhitespace *bool `json:"ignore_whitespace,omitempty"`
-
-							// StripPrefix Removed once from the start of the alert value. Up to 100 characters
-							StripPrefix *string `json:"strip_prefix,omitempty"`
-
-							// StripSuffix Removed once from the end of the alert value. Up to 100 characters
-							StripSuffix *string `json:"strip_suffix,omitempty"`
+							ExtractPattern   *string `json:"extract_pattern,omitempty"`
+							IgnoreCase       *bool   `json:"ignore_case,omitempty"`
+							IgnoreWhitespace *bool   `json:"ignore_whitespace,omitempty"`
+							StripPrefix      *string `json:"strip_prefix,omitempty"`
+							StripSuffix      *string `json:"strip_suffix,omitempty"`
 						} `json:"normalizers,omitempty"`
 
 						// PropertyRef The catalog property to match: `builtin:<name>` (for example `builtin:external_id`) or the ID of a text catalog field
@@ -65654,7 +63314,7 @@ type PatchAlertRoute struct {
 				// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 				Enabled *bool `json:"enabled,omitempty"`
 
-				// FallbackRule Whether this is the fallback rule. The fallback rule is evaluated after every other rule, has no condition groups or alert sources, and supports the same destinations as other rules, including `dynamic`
+				// FallbackRule Whether this is a fallback rule
 				FallbackRule *bool `json:"fallback_rule,omitempty"`
 
 				// Id The ID of the alert routing rule. Required for updating or deleting existing rules.
@@ -65691,9 +63351,6 @@ type PatchAlertRouteDataAttributesRulesConditionGroupsConditionsPropertyFieldTyp
 
 // PatchAlertRouteDataAttributesRulesDestinationsCatalogType Dynamic destinations only. The catalog the matched entity belongs to
 type PatchAlertRouteDataAttributesRulesDestinationsCatalogType string
-
-// PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
-type PatchAlertRouteDataAttributesRulesDestinationsFallbackTargetType string
 
 // PatchAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind Where the alert value comes from
 type PatchAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind string
@@ -66113,7 +63770,7 @@ type PublishIncidentTaskParams struct {
 	NotifySubscribers *bool  `json:"notify_subscribers,omitempty"`
 	PublicTitle       string `json:"public_title"`
 
-	// SelectedComponentKeys Composite "SourceType:<id>" keys of the status page components affected by the publish.
+	// SelectedComponentKeys Composite "SourceType:<id>" keys of the status page components affected by the publish. This field is in Early Access and is not generally available; contact Rootly Support to request access.
 	SelectedComponentKeys *[]string `json:"selected_component_keys,omitempty"`
 
 	// SelectedComponentStatuses Impact status to publish for each selected component key. Keys must match selected_component_keys entries.
@@ -66124,14 +63781,14 @@ type PublishIncidentTaskParams struct {
 	Status       PublishIncidentTaskParamsStatus `json:"status"`
 	StatusPageId string                          `json:"status_page_id"`
 
-	// StatusPageIds Publishes the update to every listed status page. When set, it takes precedence over status_page_id and the first entry becomes status_page_id.
+	// StatusPageIds Publishes the update to every listed status page. This field is in limited Early Access; contact Rootly Support to request access. When set, it takes precedence over status_page_id and the first entry becomes status_page_id.
 	StatusPageIds      *[]string `json:"status_page_ids,omitempty"`
 	StatusPageTemplate *struct {
 		Id   *string `json:"id,omitempty"`
 		Name *string `json:"name,omitempty"`
 	} `json:"status_page_template,omitempty"`
 
-	// SyncIncidentComponents When true, every run also publishes the incident's tagged services and functionalities that are components on the target page. Defaults to true when selected_component_keys is empty.
+	// SyncIncidentComponents When true, every run also publishes the incident's tagged services and functionalities that are components on the target page. Defaults to true when selected_component_keys is empty. This field is in Early Access and is not generally available; contact Rootly Support to request access.
 	SyncIncidentComponents *bool `json:"sync_incident_components,omitempty"`
 
 	// SyncedComponentStatus Default impact status for components synced from the incident. The default only applies to newly synced components and to ones with no earlier status on the incident's updates on a page. A synced component with an earlier status keeps its most recent status there. Defaults to degraded_performance. A component also listed in selected_component_keys keeps its selected_component_statuses entry.
@@ -66465,24 +64122,6 @@ type RetrospectiveConfiguration struct {
 	// Kind The kind of the configuration.
 	Kind *RetrospectiveConfigurationKind `json:"kind,omitempty"`
 
-	// Rules The rules of the retrospective configuration, in order. An incident matches a rule when it meets every condition set on that rule, and matches the configuration when it matches any rule. Each rule must set at least one condition. Sending rules replaces every rule of the configuration, cannot be combined with severity_ids, incident_type_ids or group_ids, and is only accepted when multi-condition retrospective rules are enabled for the organization. Rules identical to the current ones (same rule order; the order of values inside a condition does not matter) count as not sent, so a response body can be sent back unchanged. A condition whose records were all deleted lists their ids and matches nothing; a new or changed rule can only reference records that exist. When a configuration has no rules yet but has severity_ids, incident_type_ids or group_ids, sending an empty rules array without those fields clears them. Sending rules as null leaves the rules, and any of severity_ids, incident_type_ids and group_ids that is not sent, unchanged
-	Rules *[]struct {
-		// GroupIds The Team IDs the incident must match
-		GroupIds *[]string `json:"group_ids,omitempty"`
-
-		// IncidentKinds The incident kinds the incident must match. `scheduled` is a maintenance window
-		IncidentKinds *[]RetrospectiveConfigurationRulesIncidentKinds `json:"incident_kinds,omitempty"`
-
-		// IncidentTypeIds The Incident Type IDs the incident must match
-		IncidentTypeIds *[]string `json:"incident_type_ids,omitempty"`
-
-		// SeverityIds The Severity IDs the incident must match
-		SeverityIds *[]string `json:"severity_ids,omitempty"`
-
-		// Statuses The statuses the incident must be in
-		Statuses *[]RetrospectiveConfigurationRulesStatuses `json:"statuses,omitempty"`
-	} `json:"rules,omitempty"`
-
 	// SeverityIds The Severity IDs to attach to the retrospective configuration
 	SeverityIds *[]string `json:"severity_ids,omitempty"`
 
@@ -66492,12 +64131,6 @@ type RetrospectiveConfiguration struct {
 
 // RetrospectiveConfigurationKind The kind of the configuration.
 type RetrospectiveConfigurationKind string
-
-// RetrospectiveConfigurationRulesIncidentKinds defines model for RetrospectiveConfiguration.Rules.IncidentKinds.
-type RetrospectiveConfigurationRulesIncidentKinds string
-
-// RetrospectiveConfigurationRulesStatuses defines model for RetrospectiveConfiguration.Rules.Statuses.
-type RetrospectiveConfigurationRulesStatuses string
 
 // RetrospectiveConfigurationList defines model for retrospective_configuration_list.
 type RetrospectiveConfigurationList struct {
@@ -66732,10 +64365,7 @@ type RetrospectiveStepResponseDataType string
 
 // Role defines model for role.
 type Role struct {
-	// AiAutomationsPermissions AI Automations permissions. Manage includes run.
 	AiAutomationsPermissions         *[]RoleAiAutomationsPermissions         `json:"ai_automations_permissions,omitempty"`
-	AiConnectorsPermissions          *[]RoleAiConnectorsPermissions          `json:"ai_connectors_permissions,omitempty"`
-	AiInvestigationsPermissions      *[]RoleAiInvestigationsPermissions      `json:"ai_investigations_permissions,omitempty"`
 	AiSkillsPermissions              *[]RoleAiSkillsPermissions              `json:"ai_skills_permissions,omitempty"`
 	AlertsPermissions                *[]RoleAlertsPermissions                `json:"alerts_permissions,omitempty"`
 	ApiKeysPermissions               *[]RoleApiKeysPermissions               `json:"api_keys_permissions,omitempty"`
@@ -66795,12 +64425,6 @@ type Role struct {
 
 // RoleAiAutomationsPermissions defines model for Role.AiAutomationsPermissions.
 type RoleAiAutomationsPermissions string
-
-// RoleAiConnectorsPermissions defines model for Role.AiConnectorsPermissions.
-type RoleAiConnectorsPermissions string
-
-// RoleAiInvestigationsPermissions defines model for Role.AiInvestigationsPermissions.
-type RoleAiInvestigationsPermissions string
 
 // RoleAiSkillsPermissions defines model for Role.AiSkillsPermissions.
 type RoleAiSkillsPermissions string
@@ -66960,7 +64584,7 @@ type RotateApiKey struct {
 			// ExpiresAt The new expiration date after rotation (ISO 8601)
 			ExpiresAt *time.Time `json:"expires_at,omitempty"`
 
-			// GracePeriodMinutes How many minutes to keep the old token valid. Set to 0 to invalidate the old token immediately. Defaults to 30.
+			// GracePeriodMinutes How many minutes to keep the old token valid. Only applies when the grace period feature is enabled for your organization. Defaults to 30.
 			GracePeriodMinutes *int `json:"grace_period_minutes,omitempty"`
 		} `json:"attributes"`
 		Type RotateApiKeyDataType `json:"type"`
@@ -67010,25 +64634,6 @@ type RunCommandHerokuTaskParamsSize string
 
 // RunCommandHerokuTaskParamsTaskType defines model for RunCommandHerokuTaskParams.TaskType.
 type RunCommandHerokuTaskParamsTaskType string
-
-// RunEdgeConnectorActionTaskParams defines model for run_edge_connector_action_task_params.
-type RunEdgeConnectorActionTaskParams struct {
-	// EdgeConnectorActionId ID of a callable Edge Connector action
-	EdgeConnectorActionId string `json:"edge_connector_action_id"`
-
-	// Name Name of the workflow task
-	Name *string `json:"name,omitempty"`
-
-	// Parameters Each value must be a string or Liquid expression. Values support Liquid.
-	Parameters *map[string]string                        `json:"parameters,omitempty"`
-	TaskType   *RunEdgeConnectorActionTaskParamsTaskType `json:"task_type,omitempty"`
-
-	// WaitForCompletion Wait for the action to finish
-	WaitForCompletion *bool `json:"wait_for_completion,omitempty"`
-}
-
-// RunEdgeConnectorActionTaskParamsTaskType defines model for RunEdgeConnectorActionTaskParams.TaskType.
-type RunEdgeConnectorActionTaskParamsTaskType string
 
 // Schedule defines model for schedule.
 type Schedule struct {
@@ -67346,55 +64951,6 @@ type ScheduleRotationUserResponse struct {
 // ScheduleRotationUserResponseDataType defines model for ScheduleRotationUserResponse.Data.Type.
 type ScheduleRotationUserResponseDataType string
 
-// ScimUser defines model for scim_user.
-type ScimUser struct {
-	// CreatedAt Date of creation
-	CreatedAt string `json:"created_at"`
-
-	// Email The email of the user
-	Email string `json:"email"`
-
-	// FirstName First name of the user
-	FirstName *string `json:"first_name,omitempty"`
-
-	// FullName The full name of the user
-	FullName *string `json:"full_name,omitempty"`
-
-	// FullNameWithTeam The full name with team of the user
-	FullNameWithTeam *string `json:"full_name_with_team,omitempty"`
-
-	// LastName Last name of the user
-	LastName *string `json:"last_name,omitempty"`
-
-	// ScimExternalId The externalId this organization's identity provider sent for the user over SCIM, or the linked organization's for synced users, or null.
-	ScimExternalId *string `json:"scim_external_id,omitempty"`
-
-	// ScimManaged Whether the user's membership in this organization is provisioned by its SCIM integration, or synced in by a linked organization's SCIM integration.
-	ScimManaged *bool `json:"scim_managed,omitempty"`
-
-	// TimeZone Configured time zone
-	TimeZone *string `json:"time_zone,omitempty"`
-
-	// UpdatedAt Date of last update
-	UpdatedAt string `json:"updated_at"`
-}
-
-// ScimUserResponse defines model for scim_user_response.
-type ScimUserResponse struct {
-	Data struct {
-		Attributes ScimUser `json:"attributes"`
-
-		// Id Unique ID of the user
-		Id            string                   `json:"id"`
-		Relationships *UserRelationships       `json:"relationships,omitempty"`
-		Type          ScimUserResponseDataType `json:"type"`
-	} `json:"data"`
-	Included *[]JsonapiIncludedResource `json:"included,omitempty"`
-}
-
-// ScimUserResponseDataType defines model for ScimUserResponse.Data.Type.
-type ScimUserResponseDataType string
-
 // Secret defines model for secret.
 type Secret struct {
 	// CreatedAt Date of creation
@@ -67481,7 +65037,7 @@ type SendEmailTaskParams struct {
 	Body *string   `json:"body"`
 	Cc   *[]string `json:"cc,omitempty"`
 
-	// CustomLogoUrl Non-HTTP(S), localhost, private or internal URLs return 422. Redirects, non-image/SVG/empty responses, files over 5 MB and timeouts allow saving but leave no logo attached.
+	// CustomLogoUrl URL to your custom email logo
 	CustomLogoUrl *string `json:"custom_logo_url,omitempty"`
 
 	// From The from email address. Need to use SMTP integration if different than rootly.com
@@ -68486,16 +66042,6 @@ type SnoozeAlert struct {
 // SnoozeAlertDataType defines model for SnoozeAlert.Data.Type.
 type SnoozeAlertDataType string
 
-// StartAiSreInvestigationTaskParams defines model for start_ai_sre_investigation_task_params.
-type StartAiSreInvestigationTaskParams struct {
-	// Name Name of the workflow task
-	Name     *string                                    `json:"name,omitempty"`
-	TaskType *StartAiSreInvestigationTaskParamsTaskType `json:"task_type,omitempty"`
-}
-
-// StartAiSreInvestigationTaskParamsTaskType defines model for StartAiSreInvestigationTaskParams.TaskType.
-type StartAiSreInvestigationTaskParamsTaskType string
-
 // StartSessionRequest defines model for start_session_request.
 type StartSessionRequest struct {
 	// Platform Meeting platform
@@ -68552,23 +66098,8 @@ type StatusListDataType string
 
 // StatusPage defines model for status_page.
 type StatusPage struct {
-	// AllowEmailSubscribers Allow users to receive notifications via email
-	AllowEmailSubscribers *bool `json:"allow_email_subscribers,omitempty"`
-
-	// AllowIncidentSubscriptions Allow visitors to subscribe to updates for a single incident or scheduled maintenance
-	AllowIncidentSubscriptions *bool `json:"allow_incident_subscriptions,omitempty"`
-
-	// AllowPageSubscriptions Allow visitors to subscribe to all status page updates
-	AllowPageSubscriptions *bool `json:"allow_page_subscriptions,omitempty"`
-
-	// AllowRssAtomFeeds Allow users to access incident feeds via RSS/Atom
-	AllowRssAtomFeeds *bool `json:"allow_rss_atom_feeds,omitempty"`
-
 	// AllowSearchEngineIndex Allow search engines to include your public status page in search results
 	AllowSearchEngineIndex *bool `json:"allow_search_engine_index,omitempty"`
-
-	// AllowSmsSubscribers Allow users to receive notifications via SMS
-	AllowSmsSubscribers *bool `json:"allow_sms_subscribers,omitempty"`
 
 	// AuthenticationEnabled Enable authentication (deprecated - use authentication_method instead)
 	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -68626,43 +66157,19 @@ type StatusPage struct {
 	// PublicationStatus Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down.
 	PublicationStatus *StatusPagePublicationStatus `json:"publication_status,omitempty"`
 
-	// ResolvedIncidentBannerHours Hours a resolved incident stays on the status page banner. 0 turns it off
-	ResolvedIncidentBannerHours *int `json:"resolved_incident_banner_hours,omitempty"`
-
-	// SamlAccessRules Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
-	SamlAccessRules *[]struct {
-		// Claim SAML attribute name. Required for is_any_of.
-		Claim *string `json:"claim,omitempty"`
-
-		// Operator is_any_of matches attribute values; email_domain_is_any_of matches the domain of the email NameID, not email attributes
-		Operator StatusPageSamlAccessRulesOperator `json:"operator"`
-
-		// Values Accepted values
-		Values []string `json:"values"`
-	} `json:"saml_access_rules,omitempty"`
-
-	// SamlAccessRulesMatch Whether all rules or any rule must match
-	SamlAccessRulesMatch *StatusPageSamlAccessRulesMatch `json:"saml_access_rules_match,omitempty"`
-
-	// SamlConfigurationId ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
-	SamlConfigurationId *string `json:"saml_configuration_id,omitempty"`
-
 	// SamlIdpCert SAML IdP certificate
 	SamlIdpCert *string `json:"saml_idp_cert,omitempty"`
 
 	// SamlIdpCertFingerprint SAML IdP certificate fingerprint
 	SamlIdpCertFingerprint *string `json:"saml_idp_cert_fingerprint,omitempty"`
 
-	// SamlIdpEntityId SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
-	SamlIdpEntityId *string `json:"saml_idp_entity_id,omitempty"`
-
-	// SamlIdpSloServiceUrl SAML IdP SLO service URL. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+	// SamlIdpSloServiceUrl SAML IdP SLO service URL
 	SamlIdpSloServiceUrl *string `json:"saml_idp_slo_service_url,omitempty"`
 
-	// SamlIdpSsoServiceUrl SAML IdP SSO service URL. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+	// SamlIdpSsoServiceUrl SAML IdP SSO service URL
 	SamlIdpSsoServiceUrl *string `json:"saml_idp_sso_service_url,omitempty"`
 
-	// SamlNameIdentifierFormat SAML name identifier format. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+	// SamlNameIdentifierFormat SAML name identifier format
 	SamlNameIdentifierFormat *StatusPageSamlNameIdentifierFormat `json:"saml_name_identifier_format,omitempty"`
 
 	// SectionOrder Order of sections on the status page
@@ -68676,9 +66183,6 @@ type StatusPage struct {
 
 	// ShowUptimeLastDays Show uptime over x days
 	ShowUptimeLastDays *StatusPageShowUptimeLastDays `json:"show_uptime_last_days,omitempty"`
-
-	// ShowUptimePercentage Show the uptime percentage next to each component's uptime graph. Has no effect when show_uptime is false
-	ShowUptimePercentage *bool `json:"show_uptime_percentage,omitempty"`
 
 	// Slug The URL slug of the status page
 	Slug *string `json:"slug,omitempty"`
@@ -68714,13 +66218,7 @@ type StatusPageIncidentHistoryWindow string
 // StatusPagePublicationStatus Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down.
 type StatusPagePublicationStatus string
 
-// StatusPageSamlAccessRulesOperator is_any_of matches attribute values; email_domain_is_any_of matches the domain of the email NameID, not email attributes
-type StatusPageSamlAccessRulesOperator string
-
-// StatusPageSamlAccessRulesMatch Whether all rules or any rule must match
-type StatusPageSamlAccessRulesMatch string
-
-// StatusPageSamlNameIdentifierFormat SAML name identifier format. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+// StatusPageSamlNameIdentifierFormat SAML name identifier format
 type StatusPageSamlNameIdentifierFormat string
 
 // StatusPageSectionOrder defines model for StatusPage.SectionOrder.
@@ -68940,83 +66438,6 @@ type StatusPageResponse struct {
 // StatusPageResponseDataType defines model for StatusPageResponse.Data.Type.
 type StatusPageResponseDataType string
 
-// StatusPageSamlConfiguration defines model for status_page_saml_configuration.
-type StatusPageSamlConfiguration struct {
-	// AcsUrl Assertion consumer service URL to configure in the IdP
-	AcsUrl *string `json:"acs_url,omitempty"`
-
-	// CreatedAt Date of creation
-	CreatedAt string `json:"created_at"`
-
-	// IdpCert SAML IdP X.509 certificate in PEM format. Returned as [REDACTED].
-	IdpCert *string `json:"idp_cert,omitempty"`
-
-	// IdpCertFingerprint SHA1 fingerprint of the IdP certificate
-	IdpCertFingerprint *string `json:"idp_cert_fingerprint,omitempty"`
-
-	// IdpEntityId SAML IdP entity ID (issuer)
-	IdpEntityId string `json:"idp_entity_id"`
-
-	// IdpSloServiceUrl SAML IdP SLO service URL
-	IdpSloServiceUrl *string `json:"idp_slo_service_url,omitempty"`
-
-	// IdpSsoServiceUrl SAML IdP SSO service URL
-	IdpSsoServiceUrl string `json:"idp_sso_service_url"`
-
-	// MetadataUrl Service provider metadata URL
-	MetadataUrl *string `json:"metadata_url,omitempty"`
-
-	// Name The name of the SAML configuration
-	Name string `json:"name"`
-
-	// NameIdentifierFormat SAML name identifier format
-	NameIdentifierFormat *StatusPageSamlConfigurationNameIdentifierFormat `json:"name_identifier_format,omitempty"`
-
-	// SpEntityId Service provider entity ID to configure in the IdP
-	SpEntityId *string `json:"sp_entity_id,omitempty"`
-
-	// StatusPagesCount Number of status pages using this SAML configuration
-	StatusPagesCount *int `json:"status_pages_count,omitempty"`
-
-	// UpdatedAt Date of last update
-	UpdatedAt string `json:"updated_at"`
-}
-
-// StatusPageSamlConfigurationNameIdentifierFormat SAML name identifier format
-type StatusPageSamlConfigurationNameIdentifierFormat string
-
-// StatusPageSamlConfigurationList defines model for status_page_saml_configuration_list.
-type StatusPageSamlConfigurationList struct {
-	Data []struct {
-		Attributes StatusPageSamlConfiguration `json:"attributes"`
-
-		// Id Unique ID of the SAML configuration
-		Id   string                                  `json:"id"`
-		Type StatusPageSamlConfigurationListDataType `json:"type"`
-	} `json:"data"`
-	Included *[]JsonapiIncludedResource `json:"included,omitempty"`
-	Links    Links                      `json:"links"`
-	Meta     Meta                       `json:"meta"`
-}
-
-// StatusPageSamlConfigurationListDataType defines model for StatusPageSamlConfigurationList.Data.Type.
-type StatusPageSamlConfigurationListDataType string
-
-// StatusPageSamlConfigurationResponse defines model for status_page_saml_configuration_response.
-type StatusPageSamlConfigurationResponse struct {
-	Data struct {
-		Attributes StatusPageSamlConfiguration `json:"attributes"`
-
-		// Id Unique ID of the SAML configuration
-		Id   string                                      `json:"id"`
-		Type StatusPageSamlConfigurationResponseDataType `json:"type"`
-	} `json:"data"`
-	Included *[]JsonapiIncludedResource `json:"included,omitempty"`
-}
-
-// StatusPageSamlConfigurationResponseDataType defines model for StatusPageSamlConfigurationResponse.Data.Type.
-type StatusPageSamlConfigurationResponseDataType string
-
 // StatusPageTeam defines model for status_page_team.
 type StatusPageTeam struct {
 	// CreatedAt Date of creation
@@ -69223,12 +66644,10 @@ type Team struct {
 	// AlertUrgencyId The alert urgency id of the team
 	AlertUrgencyId *string `json:"alert_urgency_id,omitempty"`
 
-	// AlertsEmailAddress Deprecated. Email generated to send alerts to. Team alert emails are no longer supported; use an email alert source instead.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	// AlertsEmailAddress Email generated to send alerts to
 	AlertsEmailAddress *string `json:"alerts_email_address,omitempty"`
 
-	// AlertsEmailEnabled Deprecated. Team alert emails are no longer supported; use an email alert source instead.
-	// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+	// AlertsEmailEnabled Enable alerts through email
 	AlertsEmailEnabled *bool `json:"alerts_email_enabled,omitempty"`
 
 	// AutoAddMembersScope Visibility-scoped auto-add behavior. Only present when the `enable_scoped_incident_channel_auto_add` feature flag is on for the organization. When set, it overrides `auto_add_members_when_attached`.
@@ -69303,7 +66722,7 @@ type Team struct {
 	// PublicDescription The status page description of the team
 	PublicDescription *string `json:"public_description,omitempty"`
 
-	// PublicName The public name of the team shown on status pages instead of its name
+	// PublicName The public name of the team shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 	PublicName *string `json:"public_name,omitempty"`
 
 	// ScheduleOverridePolicy Who can create and update overrides for schedules owned by this team: `everyone` in the organization, only team `members`, or only team `admins`. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Requests that set it while that feature is disabled are rejected.
@@ -69333,9 +66752,6 @@ type Team struct {
 		Name string `json:"name"`
 	} `json:"slack_channels,omitempty"`
 	Slug *string `json:"slug,omitempty"`
-
-	// SyncMembersWithSlackAliases Mirror team membership changes to the Slack user groups listed in `slack_aliases`. Only takes effect when the Slack user group sync feature is enabled for the organization.
-	SyncMembersWithSlackAliases *bool `json:"sync_members_with_slack_aliases,omitempty"`
 
 	// UpdatedAt Date of last update
 	UpdatedAt string `json:"updated_at"`
@@ -69518,9 +66934,6 @@ type UpdateAiAutomation struct {
 			// CreatedByUserId Ignored on write.
 			CreatedByUserId *int `json:"created_by_user_id,omitempty"`
 
-			// DestinationIncidentRoleId Incident role to DM when destination_slack_target is direct_message_role. Accepts the role ID, slug or name. Required for direct_message_role and cleared for every other target.
-			DestinationIncidentRoleId *string `json:"destination_incident_role_id,omitempty"`
-
 			// DestinationKind slack_channel requires destination_slack_channel_id. incident_timeline is only valid for event automations triggered by incident events.
 			DestinationKind *UpdateAiAutomationDataAttributesDestinationKind `json:"destination_kind,omitempty"`
 
@@ -69530,7 +66943,7 @@ type UpdateAiAutomation struct {
 			// DestinationSlackChannelName Ignored on write.
 			DestinationSlackChannelName *string `json:"destination_slack_channel_name,omitempty"`
 
-			// DestinationSlackTarget Slack output destination. trigger_thread and direct_message_asker require a Slack trigger; incident_channel, incident_thread and direct_message_role require an incident or alert trigger. direct_message_asker DMs the Slack user whose message, reaction or mention started the run. direct_message_role DMs the first person assigned destination_incident_role_id on the incident; when no one holds it, output posts in a thread in the incident's Slack channel. When matching trigger context is unavailable, or the automation owner may not post in the resolved channel, output falls back to destination_slack_channel_id. Ignored and stored as channel unless destination_kind is slack_channel.
+			// DestinationSlackTarget Slack output destination. trigger_thread requires a Slack trigger; incident_channel requires an incident or alert trigger. When matching trigger context is unavailable, or the automation owner may not post in the resolved channel, output falls back to destination_slack_channel_id. Ignored and stored as channel unless destination_kind is slack_channel.
 			DestinationSlackTarget *UpdateAiAutomationDataAttributesDestinationSlackTarget `json:"destination_slack_target,omitempty"`
 
 			// DisabledReason Ignored on write.
@@ -69556,7 +66969,7 @@ type UpdateAiAutomation struct {
 			// NextRunAt Ignored on write.
 			NextRunAt *time.Time `json:"next_run_at,omitempty"`
 
-			// OwnerUserId User who is told when a run fails or the automation pauses. Must be a member who can manage automations. Defaults to the creator. null is ignored on write.
+			// OwnerUserId Ignored on write.
 			OwnerUserId *int    `json:"owner_user_id,omitempty"`
 			Prompt      *string `json:"prompt,omitempty"`
 
@@ -69592,7 +67005,7 @@ type UpdateAiAutomation struct {
 
 			// Triggers Replaces the automation's triggers. The automation runs when any trigger matches; all conditions on a trigger must match. Rows with an id update that trigger in place, including a source change; an id that isn't one of this automation's triggers is rejected. Omit id to add a trigger.
 			Triggers *[]struct {
-				// Conditions Fields and operators per source are listed by GET /v1/ai/automations/trigger_options. Alert and webhook payload conditions use field "payload" with a JSONPath key; webhook keys allow only plain paths such as $.alert.severity or $.tags[0].
+				// Conditions Fields and operators per source are listed by GET /v1/ai_automation_trigger_options. Alert and webhook payload conditions use field "payload" with a JSONPath key; webhook keys allow only plain paths such as $.alert.severity or $.tags[0].
 				Conditions *[]struct {
 					Field string `json:"field"`
 
@@ -69613,9 +67026,6 @@ type UpdateAiAutomation struct {
 
 				// NextRunAt Read-only; accepted and ignored so GET documents can be sent back.
 				NextRunAt *time.Time `json:"next_run_at,omitempty"`
-
-				// RepeatIntervalMinutes Incident triggers only, except incident.resolved and incident.cancelled. After a run, runs again every this many minutes while the incident is active and the trigger's conditions still match. Omit or send null to run once per event.
-				RepeatIntervalMinutes *int `json:"repeat_interval_minutes,omitempty"`
 
 				// ScheduleFrequency Preset alternative to schedule_rrule.
 				ScheduleFrequency *UpdateAiAutomationDataAttributesTriggersScheduleFrequency `json:"schedule_frequency,omitempty"`
@@ -69670,7 +67080,7 @@ type UpdateAiAutomation_Data_Attributes_Conditions_Any_All_Value struct {
 // UpdateAiAutomationDataAttributesDestinationKind slack_channel requires destination_slack_channel_id. incident_timeline is only valid for event automations triggered by incident events.
 type UpdateAiAutomationDataAttributesDestinationKind string
 
-// UpdateAiAutomationDataAttributesDestinationSlackTarget Slack output destination. trigger_thread and direct_message_asker require a Slack trigger; incident_channel, incident_thread and direct_message_role require an incident or alert trigger. direct_message_asker DMs the Slack user whose message, reaction or mention started the run. direct_message_role DMs the first person assigned destination_incident_role_id on the incident; when no one holds it, output posts in a thread in the incident's Slack channel. When matching trigger context is unavailable, or the automation owner may not post in the resolved channel, output falls back to destination_slack_channel_id. Ignored and stored as channel unless destination_kind is slack_channel.
+// UpdateAiAutomationDataAttributesDestinationSlackTarget Slack output destination. trigger_thread requires a Slack trigger; incident_channel requires an incident or alert trigger. When matching trigger context is unavailable, or the automation owner may not post in the resolved channel, output falls back to destination_slack_channel_id. Ignored and stored as channel unless destination_kind is slack_channel.
 type UpdateAiAutomationDataAttributesDestinationSlackTarget string
 
 // UpdateAiAutomationDataAttributesEventName Read-only; send triggers to change how the automation is triggered. Accepted on update only when unchanged from GET.
@@ -69834,10 +67244,10 @@ type UpdateAlert struct {
 			// ExternalUrl External Url
 			ExternalUrl *string `json:"external_url,omitempty"`
 
-			// FunctionalityIds The Functionality IDs to attach directly to the alert. Existing associations derived from routing or callbacks remain derived when echoed; v1 cannot promote them to direct attachments.
+			// FunctionalityIds The Functionality IDs to attach to the alert
 			FunctionalityIds *[]string `json:"functionality_ids,omitempty"`
 
-			// GroupIds The Group IDs to attach directly to the alert. Existing associations derived from routing, ownership, or callbacks remain derived when echoed; v1 cannot promote them to direct attachments.
+			// GroupIds The Group IDs to attach to the alert
 			GroupIds *[]string `json:"group_ids,omitempty"`
 			Labels   *[]*struct {
 				// Key Key of the tag
@@ -69850,13 +67260,7 @@ type UpdateAlert struct {
 			// Noise Whether the alert is marked as noise
 			Noise *UpdateAlertDataAttributesNoise `json:"noise,omitempty"`
 
-			// NotificationTargetId Only available for organizations with Rootly On-Call enabled. On update, this may be sent alone to reuse the persisted target type, or set to `null` to clear both singular notification target fields.
-			NotificationTargetId *string `json:"notification_target_id,omitempty"`
-
-			// NotificationTargetType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces. On update, provide this with `notification_target_id` to replace the singular target.
-			NotificationTargetType *UpdateAlertDataAttributesNotificationTargetType `json:"notification_target_type,omitempty"`
-
-			// ServiceIds The Service IDs to attach directly to the alert. Existing associations derived from routing or callbacks remain derived when echoed; v1 cannot promote them to direct attachments.
+			// ServiceIds The Service IDs to attach to the alert
 			ServiceIds *[]string `json:"service_ids,omitempty"`
 
 			// Source Deprecated. Accepted for backwards compatibility; new clients should omit. Defaults to `api`.
@@ -69865,9 +67269,6 @@ type UpdateAlert struct {
 
 			// StartedAt Alert start datetime
 			StartedAt *time.Time `json:"started_at,omitempty"`
-
-			// Status The alert status. Setting an acknowledged, resolved, or deferred alert to `triggered` retriggers paging and requires page permission.
-			Status *UpdateAlertDataAttributesStatus `json:"status,omitempty"`
 
 			// Summary The summary of the alert
 			Summary *string `json:"summary,omitempty"`
@@ -69896,12 +67297,6 @@ type UpdateAlert_Data_Attributes_Labels_Value struct {
 // UpdateAlertDataAttributesNoise Whether the alert is marked as noise
 type UpdateAlertDataAttributesNoise string
 
-// UpdateAlertDataAttributesNotificationTargetType Only available for organizations with Rootly On-Call enabled. Supported targets are users, groups (including the legacy Team alias), escalation policies, services, functionalities, Slack channels, Microsoft Teams channels, and Google Chat spaces. On update, provide this with `notification_target_id` to replace the singular target.
-type UpdateAlertDataAttributesNotificationTargetType string
-
-// UpdateAlertDataAttributesStatus The alert status. Setting an acknowledged, resolved, or deferred alert to `triggered` retriggers paging and requires page permission.
-type UpdateAlertDataAttributesStatus string
-
 // UpdateAlertDataType defines model for UpdateAlert.Data.Type.
 type UpdateAlertDataType string
 
@@ -69922,7 +67317,7 @@ type UpdateAlertConfiguration struct {
 				TimeoutMinutes *UpdateAlertConfigurationDataAttributesAlertAcknowledgmentTimeoutMinutes `json:"timeout_minutes,omitempty"`
 			} `json:"alert_acknowledgment,omitempty"`
 
-			// DefaultUserNotificationSettings Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Only available to organizations with organization-wide default notification settings enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.
+			// DefaultUserNotificationSettings Channel defaults for new users, per urgency level. Omitted levels keep the built-in defaults; existing users are never changed. Present and accepted only while org-default-notification-settings is on for the team.
 			DefaultUserNotificationSettings *struct {
 				// AudibleContactTypes Channels enabled on a newly created user's audible notification rule. At least one channel is required.
 				AudibleContactTypes *[]UpdateAlertConfigurationDataAttributesDefaultUserNotificationSettingsAudibleContactTypes `json:"audible_contact_types,omitempty"`
@@ -69930,14 +67325,14 @@ type UpdateAlertConfiguration struct {
 				// QuietContactTypes Channels enabled on a newly created user's quiet notification rule. At least one channel is required.
 				QuietContactTypes *[]UpdateAlertConfigurationDataAttributesDefaultUserNotificationSettingsQuietContactTypes `json:"quiet_contact_types,omitempty"`
 
-				// RequireCriticalAlertOrCallOnFirstAudibleLevel Whether users must keep Critical Alerts or Phone Call enabled on level 1 of their audible notification rules. Defaults to true when omitted; updates that omit this key keep the stored value. Only organization owners and admins who can update the alert configuration can change it, and only for organizations with the critical alert or call requirement enabled. Contact support if you need it enabled.
+				// RequireCriticalAlertOrCallOnFirstAudibleLevel Whether users must keep Critical Alerts or Phone Call enabled on level 1 of their audible notification rules. Defaults to true when omitted; updates that omit this key keep the stored value. Only organization owners and admins who can update the alert configuration can change it, and only while the rollout flag is on.
 				RequireCriticalAlertOrCallOnFirstAudibleLevel *bool `json:"require_critical_alert_or_call_on_first_audible_level,omitempty"`
 			} `json:"default_user_notification_settings,omitempty"`
 
 			// ManualPagingFormSettings Stored entity types for the manual paging form, as configured; at least one is required. The form itself may hide a type the team cannot use yet, such as functionality.
 			ManualPagingFormSettings *[]UpdateAlertConfigurationDataAttributesManualPagingFormSettings `json:"manual_paging_form_settings,omitempty"`
 
-			// ManualPagingUrgencyIds Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Only available to organizations with the manual paging urgency allowlist enabled; for other organizations, requests that set this attribute are rejected with 403. Contact support if you need it enabled.
+			// ManualPagingUrgencyIds Alert urgency ids allowed when manually paging. Empty means all; deleted urgencies are left out. Present and accepted only while the manual-page-urgency-allowlist feature is on for the team.
 			ManualPagingUrgencyIds *[]openapi_types.UUID `json:"manual_paging_urgency_ids,omitempty"`
 		} `json:"attributes"`
 
@@ -70062,14 +67457,9 @@ type UpdateAlertGroup struct {
 			// OwnerGroupIds Teams that own this alert group. Admins of an owning team can manage it, and an owned alert group can only target destinations that belong to its owning teams. Only available when owning teams for alert groups are enabled for the organization.
 			OwnerGroupIds *[]openapi_types.UUID `json:"owner_group_ids,omitempty"`
 
-			// Position Where this rule sits in the evaluation order, starting at 1. Rules are checked from the lowest position up. Setting it moves the rule and renumbers the others. A different position is only accepted once alert grouping rule ordering is enabled for the organization; sending the rule's current position is always accepted. Null is treated like leaving the field out.
-			Position *int `json:"position,omitempty"`
-
 			// Slug Deprecated. `slug` is derived from `name`; any submitted value is ignored. This property will be removed from the request schema in a future version.
 			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
-			Slug *string `json:"slug,omitempty"`
-
-			// Targets Destinations to add to the alert group. A destination it already has isn't added again, and its other destinations stay.
+			Slug    *string `json:"slug,omitempty"`
 			Targets *[]struct {
 				// TargetId id for the Group, Service, EscalationPolicy or Functionality
 				TargetId openapi_types.UUID `json:"target_id"`
@@ -70112,20 +67502,6 @@ type UpdateAlertGroupDataAttributesTargetsTargetType string
 // UpdateAlertGroupDataType defines model for UpdateAlertGroup.Data.Type.
 type UpdateAlertGroupDataType string
 
-// UpdateAlertGroupOrder Sets the evaluation order of the listed alert groups. The listed alert groups are put in the given order while moving as few alert groups as possible: listed alert groups already in that order stay where they are, and each other one moves to just after the alert group before it in the list (the first moves to just before the earliest one that stays). Alert groups that are not listed keep their place relative to the ones that stay. Only accepted once alert grouping rule ordering is enabled for the organization.
-type UpdateAlertGroupOrder struct {
-	Data struct {
-		Attributes struct {
-			// AlertGroupIds IDs of the alert groups to reorder, in the order they should be evaluated. Each ID can be listed once.
-			AlertGroupIds []openapi_types.UUID `json:"alert_group_ids"`
-		} `json:"attributes"`
-		Type UpdateAlertGroupOrderDataType `json:"type"`
-	} `json:"data"`
-}
-
-// UpdateAlertGroupOrderDataType defines model for UpdateAlertGroupOrder.Data.Type.
-type UpdateAlertGroupOrderDataType string
-
 // UpdateAlertRoute defines model for update_alert_route.
 type UpdateAlertRoute struct {
 	Data struct {
@@ -70140,10 +67516,7 @@ type UpdateAlertRoute struct {
 			OwningTeamIds *[]openapi_types.UUID `json:"owning_team_ids,omitempty"`
 			Rules         *[]struct {
 				// AiSreProvider AI SRE provider for matching alerts. Null disables it. A value listed in x-retained-enum that is already saved on the rule may be sent back unchanged
-				AiSreProvider *UpdateAlertRouteDataAttributesRulesAiSreProvider `json:"ai_sre_provider,omitempty"`
-
-				// AlertsSourceIds Alert sources this rule applies to. Each must be one of the route's alert sources, and an empty list applies the rule to all of them. Can't be set on the fallback rule. Only available when dynamic alert routing is enabled for the organization
-				AlertsSourceIds *[]openapi_types.UUID `json:"alerts_source_ids,omitempty"`
+				AiSreProvider   *UpdateAlertRouteDataAttributesRulesAiSreProvider `json:"ai_sre_provider,omitempty"`
 				ConditionGroups []struct {
 					Conditions []struct {
 						// AlertUrgencyIds The Alert Urgency IDs to check in the condition
@@ -70175,30 +67548,15 @@ type UpdateAlertRoute struct {
 					// CatalogType Dynamic destinations only. The catalog the matched entity belongs to
 					CatalogType *UpdateAlertRouteDataAttributesRulesDestinationsCatalogType `json:"catalog_type,omitempty"`
 
-					// FallbackTargetId Dynamic destinations only. The ID of the fallback target
-					FallbackTargetId *openapi_types.UUID `json:"fallback_target_id,omitempty"`
-
-					// FallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
-					FallbackTargetType *UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType `json:"fallback_target_type,omitempty"`
-
-					// MatchKeys Dynamic destinations only. How alert values are matched to catalog entity properties. An alert routes to the entities that match every key. Each key uses a different property. A second key is only available when dynamic alert routing is enabled for the organization
+					// MatchKeys Dynamic destinations only. How an alert value is matched to a catalog entity property. Exactly one match key is supported
 					MatchKeys *[]struct {
-						// Normalizers How the alert value is cleaned up before it is compared with the catalog property. Only available when dynamic alert routing is enabled for the organization; otherwise the booleans are ignored and a prefix or suffix is rejected
+						// Normalizers Value normalizers. Not supported yet: send the booleans as false and the strings as null or empty, or leave normalizers out
 						Normalizers *struct {
-							// ExtractPattern Not supported. Leave it null or empty
-							ExtractPattern *string `json:"extract_pattern,omitempty"`
-
-							// IgnoreCase Compare the alert value and the catalog value without regard to case
-							IgnoreCase *bool `json:"ignore_case,omitempty"`
-
-							// IgnoreWhitespace Compare the alert value and the catalog value with all whitespace removed
-							IgnoreWhitespace *bool `json:"ignore_whitespace,omitempty"`
-
-							// StripPrefix Removed once from the start of the alert value. Up to 100 characters
-							StripPrefix *string `json:"strip_prefix,omitempty"`
-
-							// StripSuffix Removed once from the end of the alert value. Up to 100 characters
-							StripSuffix *string `json:"strip_suffix,omitempty"`
+							ExtractPattern   *string `json:"extract_pattern,omitempty"`
+							IgnoreCase       *bool   `json:"ignore_case,omitempty"`
+							IgnoreWhitespace *bool   `json:"ignore_whitespace,omitempty"`
+							StripPrefix      *string `json:"strip_prefix,omitempty"`
+							StripSuffix      *string `json:"strip_suffix,omitempty"`
 						} `json:"normalizers,omitempty"`
 
 						// PropertyRef The catalog property to match: `builtin:<name>` (for example `builtin:external_id`) or the ID of a text catalog field
@@ -70222,7 +67580,7 @@ type UpdateAlertRoute struct {
 				// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 				Enabled *bool `json:"enabled,omitempty"`
 
-				// FallbackRule Whether this is the fallback rule. The fallback rule is evaluated after every other rule, has no condition groups or alert sources, and supports the same destinations as other rules, including `dynamic`
+				// FallbackRule Whether this is a fallback rule
 				FallbackRule *bool `json:"fallback_rule,omitempty"`
 
 				// Name The name of the alert routing rule
@@ -70256,9 +67614,6 @@ type UpdateAlertRouteDataAttributesRulesConditionGroupsConditionsPropertyFieldTy
 
 // UpdateAlertRouteDataAttributesRulesDestinationsCatalogType Dynamic destinations only. The catalog the matched entity belongs to
 type UpdateAlertRouteDataAttributesRulesDestinationsCatalogType string
-
-// UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType Dynamic destinations only. Paged instead of this destination when the alert matches no catalog entity or the lookup fails. Not used when the matched entity has no escalation policy. Only available when dynamic alert routing is enabled for the organization
-type UpdateAlertRouteDataAttributesRulesDestinationsFallbackTargetType string
 
 // UpdateAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind Where the alert value comes from
 type UpdateAlertRouteDataAttributesRulesDestinationsMatchKeysSourceKind string
@@ -70444,9 +67799,6 @@ type UpdateAlertsSource struct {
 
 			// Enabled Whether the alert source is enabled. Disabled sources do not create alerts from incoming events.
 			Enabled *bool `json:"enabled,omitempty"`
-
-			// MonitorIdentifierPath JSON Path to a value in the request body that identifies the monitor or rule that fired, and stays the same every time it fires. Unlike the deduplication key, it is not used to deduplicate or resolve alerts. Currently read for generic webhook sources only.
-			MonitorIdentifierPath *string `json:"monitor_identifier_path,omitempty"`
 
 			// Name The name of the alert source
 			Name *string `json:"name,omitempty"`
@@ -70776,7 +68128,7 @@ type UpdateCatalogEntity struct {
 			// PublicDescription The status page description of the catalog entity
 			PublicDescription *string `json:"public_description,omitempty"`
 
-			// PublicName The public name of the catalog entity shown on status pages instead of its name
+			// PublicName The public name of the catalog entity shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 			PublicName *string `json:"public_name,omitempty"`
 
 			// Slug Deprecated. `slug` is derived from `name`; any submitted value is ignored. This property will be removed from the request schema in a future version.
@@ -70819,9 +68171,6 @@ type UpdateCatalogField struct {
 		Attributes struct {
 			// CatalogType The type of catalog the field belongs to.
 			CatalogType *UpdateCatalogFieldDataAttributesCatalogType `json:"catalog_type,omitempty"`
-
-			// Description Helper text shown under the property when filling in a catalog entry.
-			Description *string `json:"description,omitempty"`
 
 			// ExternalId An external identifier for this catalog field. Must be unique within the scope.
 			ExternalId *string                               `json:"external_id,omitempty"`
@@ -70882,7 +68231,7 @@ type UpdateCause struct {
 			// PublicDescription The status page description of the cause
 			PublicDescription *string `json:"public_description,omitempty"`
 
-			// PublicName The public name of the cause shown on status pages instead of its name
+			// PublicName The public name of the cause shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 			PublicName *string `json:"public_name,omitempty"`
 
 			// Slug Deprecated. `slug` is derived from `name`; any submitted value is ignored. This property will be removed from the request schema in a future version.
@@ -71096,9 +68445,6 @@ type UpdateCommunicationsTemplate struct {
 				// Id ID of the communication template stage
 				Id *string `json:"id,omitempty"`
 
-				// SlackBlocks Slack Block Kit JSON for the stage, with Liquid support. slack_content is sent as the notification text.
-				SlackBlocks *string `json:"slack_blocks,omitempty"`
-
 				// SlackContent Slack content for the stage
 				SlackContent *string `json:"slack_content,omitempty"`
 
@@ -71164,13 +68510,10 @@ type UpdateConfluencePageTaskParams struct {
 	Content *string `json:"content,omitempty"`
 
 	// FileId The Confluence page ID
-	FileId                      string `json:"file_id"`
-	IncludeCauses               *bool  `json:"include_causes,omitempty"`
-	IncludeFollowUps            *bool  `json:"include_follow_ups,omitempty"`
-	IncludeOverview             *bool  `json:"include_overview,omitempty"`
-	IncludeRetrospectiveHeading *bool  `json:"include_retrospective_heading,omitempty"`
-	IncludeSummary              *bool  `json:"include_summary,omitempty"`
-	IncludeTimeline             *bool  `json:"include_timeline,omitempty"`
+	FileId           string `json:"file_id"`
+	IncludeFollowUps *bool  `json:"include_follow_ups,omitempty"`
+	IncludeOverview  *bool  `json:"include_overview,omitempty"`
+	IncludeTimeline  *bool  `json:"include_timeline,omitempty"`
 
 	// Integration Specify integration id if you have more than one Confluence instance
 	Integration *struct {
@@ -71413,7 +68756,7 @@ type UpdateEnvironment struct {
 			// PublicDescription The status page description of the environment
 			PublicDescription *string `json:"public_description,omitempty"`
 
-			// PublicName The public name of the environment shown on status pages instead of its name
+			// PublicName The public name of the environment shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 			PublicName *string `json:"public_name,omitempty"`
 
 			// SlackAliases Slack Aliases associated with this environment
@@ -71550,10 +68893,10 @@ type UpdateEscalationPath struct {
 			NotificationTypeRules *[]struct {
 				// Conditions Conditions combined per match_mode, at least one per rule. A deferral_window condition matches when the alert falls inside its time blocks.
 				Conditions []struct {
-					// FieldableId The ID of an existing alert field in the escalation policy's organization
+					// FieldableId The ID of the alert field
 					FieldableId *string `json:"fieldable_id,omitempty"`
 
-					// FieldableType The field type. Only AlertField is supported.
+					// FieldableType The type of the fieldable (e.g., AlertField)
 					FieldableType *string `json:"fieldable_type,omitempty"`
 
 					// JsonPath JSON path to extract value from payload
@@ -71638,10 +68981,10 @@ type UpdateEscalationPath struct {
 
 			// Rules Escalation path conditions. Replaces existing conditions; send an empty array to remove all of them, or omit the field to keep them unchanged. A non-default path must keep at least one condition or time restriction, otherwise the update returns 422. field, deferral_window and service conditions not enabled for the team are dropped; if every submitted condition is dropped, existing conditions are kept. Not updatable on the default path.
 			Rules *[]*struct {
-				// FieldableId The ID of an existing alert field in the escalation policy's organization
+				// FieldableId The ID of the alert field
 				FieldableId *string `json:"fieldable_id,omitempty"`
 
-				// FieldableType The field type. Only AlertField is supported.
+				// FieldableType The type of the fieldable (e.g., AlertField)
 				FieldableType *string `json:"fieldable_type,omitempty"`
 
 				// JsonPath JSON path to extract value from payload
@@ -71863,7 +69206,7 @@ type UpdateFormField struct {
 			// ValueKind The value kind of the form field
 			ValueKind *UpdateFormFieldDataAttributesValueKind `json:"value_kind,omitempty"`
 
-			// ValueKindCatalogId The ID of the catalog used when value_kind is `catalog_entity`. Required when value_kind is `catalog_entity`.
+			// ValueKindCatalogId The ID of the catalog used when value_kind is `catalog_entity`
 			ValueKindCatalogId *string `json:"value_kind_catalog_id,omitempty"`
 		} `json:"attributes"`
 
@@ -72348,13 +69691,10 @@ type UpdateGoogleDocsPageTaskParams struct {
 	DocumentMode *UpdateGoogleDocsPageTaskParamsDocumentMode `json:"document_mode,omitempty"`
 
 	// FileId The Google Doc file ID
-	FileId                      string `json:"file_id"`
-	IncludeCauses               *bool  `json:"include_causes,omitempty"`
-	IncludeFollowUps            *bool  `json:"include_follow_ups,omitempty"`
-	IncludeOverview             *bool  `json:"include_overview,omitempty"`
-	IncludeRetrospectiveHeading *bool  `json:"include_retrospective_heading,omitempty"`
-	IncludeSummary              *bool  `json:"include_summary,omitempty"`
-	IncludeTimeline             *bool  `json:"include_timeline,omitempty"`
+	FileId           string `json:"file_id"`
+	IncludeFollowUps *bool  `json:"include_follow_ups,omitempty"`
+	IncludeOverview  *bool  `json:"include_overview,omitempty"`
+	IncludeTimeline  *bool  `json:"include_timeline,omitempty"`
 
 	// PostMortemTemplateId Retrospective template to use when updating page, if desired
 	PostMortemTemplateId *string                                 `json:"post_mortem_template_id,omitempty"`
@@ -72641,9 +69981,6 @@ type UpdateIncidentActionItem struct {
 
 			// Kind The kind of the action item
 			Kind *UpdateIncidentActionItemDataAttributesKind `json:"kind,omitempty"`
-
-			// LinearIssueUrl The Linear issue URL, like https://linear.app/your-workspace/issue/KEY-123.
-			LinearIssueUrl *string `json:"linear_issue_url,omitempty"`
 
 			// Priority The priority of the action item
 			Priority *UpdateIncidentActionItemDataAttributesPriority `json:"priority,omitempty"`
@@ -73081,9 +70418,6 @@ type UpdateIncidentRoleTask struct {
 			// Description The description of the incident task
 			Description *string `json:"description,omitempty"`
 
-			// Position Position of the incident task
-			Position *int `json:"position,omitempty"`
-
 			// Priority The priority of the incident task
 			Priority *UpdateIncidentRoleTaskDataAttributesPriority `json:"priority,omitempty"`
 
@@ -73110,13 +70444,13 @@ type UpdateIncidentStatusPageEvent struct {
 			// Event The summary of the incident event
 			Event *string `json:"event,omitempty"`
 
-			// NotifySubscribers Notify all status pages subscribers. Omitted or null leaves the current value unchanged.
+			// NotifySubscribers Notify all status pages subscribers
 			NotifySubscribers *bool `json:"notify_subscribers,omitempty"`
 
 			// ShouldTweet For Statuspage.io integrated pages auto publishes a tweet for your update
 			ShouldTweet *bool `json:"should_tweet,omitempty"`
 
-			// StartedAt When the event started. Omitted or null leaves the current value unchanged.
+			// StartedAt When the event started.
 			StartedAt *time.Time `json:"started_at,omitempty"`
 
 			// Status The status of the incident event
@@ -73248,7 +70582,7 @@ type UpdateIncidentType struct {
 			// PublicDescription The status page description of the incident type
 			PublicDescription *string `json:"public_description,omitempty"`
 
-			// PublicName The public name of the incident type shown on status pages instead of its name
+			// PublicName The public name of the incident type shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 			PublicName *string `json:"public_name,omitempty"`
 
 			// SlackAliases Slack Aliases associated with this incident type
@@ -73442,9 +70776,6 @@ type UpdateLiveCallRouter struct {
 				Type UpdateLiveCallRouterDataAttributesEscalationPolicyTriggerParamsType `json:"type"`
 			} `json:"escalation_policy_trigger_params,omitempty"`
 
-			// EscalationTiming Whether the live call router uses its own escalation level delay (lcr_override) or follows the escalation policy's timing (escalation_policy). Ignored unless escalation policy timing is enabled for the team
-			EscalationTiming *UpdateLiveCallRouterDataAttributesEscalationTiming `json:"escalation_timing,omitempty"`
-
 			// InformationalNotificationMessage Optional message included in the SMS/push notification. Supports variables such as {{ alert.url }}, {{ alert.data.* }}, and {{ alert.alert_urgency.name }}.
 			InformationalNotificationMessage *string `json:"informational_notification_message,omitempty"`
 
@@ -73506,9 +70837,6 @@ type UpdateLiveCallRouterDataAttributesCountryCode string
 // UpdateLiveCallRouterDataAttributesEscalationPolicyTriggerParamsType The type of the notification target. Please contact support if you encounter issues using `Functionality` as a target type.
 type UpdateLiveCallRouterDataAttributesEscalationPolicyTriggerParamsType string
 
-// UpdateLiveCallRouterDataAttributesEscalationTiming Whether the live call router uses its own escalation level delay (lcr_override) or follows the escalation policy's timing (escalation_policy). Ignored unless escalation policy timing is enabled for the team
-type UpdateLiveCallRouterDataAttributesEscalationTiming string
-
 // UpdateLiveCallRouterDataAttributesKind The kind of the live_call_router
 type UpdateLiveCallRouterDataAttributesKind string
 
@@ -73563,7 +70891,6 @@ type UpdateNotionPageTaskParams struct {
 
 	// IncludeFollowUps Include follow-up items in the page. Defaults to true
 	IncludeFollowUps *bool `json:"include_follow_ups,omitempty"`
-	IncludeOverview  *bool `json:"include_overview,omitempty"`
 
 	// IncludeTimeline Include the incident timeline in the page. Defaults to true
 	IncludeTimeline *bool `json:"include_timeline,omitempty"`
@@ -73614,8 +70941,6 @@ type UpdateOnCallPayReportDataType string
 type UpdateOnCallRole struct {
 	Data struct {
 		Attributes struct {
-			AiConnectorsPermissions       *[]UpdateOnCallRoleDataAttributesAiConnectorsPermissions       `json:"ai_connectors_permissions,omitempty"`
-			AiInvestigationsPermissions   *[]UpdateOnCallRoleDataAttributesAiInvestigationsPermissions   `json:"ai_investigations_permissions,omitempty"`
 			AlertFieldsPermissions        *[]UpdateOnCallRoleDataAttributesAlertFieldsPermissions        `json:"alert_fields_permissions,omitempty"`
 			AlertGroupsPermissions        *[]UpdateOnCallRoleDataAttributesAlertGroupsPermissions        `json:"alert_groups_permissions,omitempty"`
 			AlertRoutingRulesPermissions  *[]UpdateOnCallRoleDataAttributesAlertRoutingRulesPermissions  `json:"alert_routing_rules_permissions,omitempty"`
@@ -73639,7 +70964,6 @@ type UpdateOnCallRole struct {
 			Name                             *string                                                           `json:"name,omitempty"`
 			OnCallReadinessReportPermissions *[]UpdateOnCallRoleDataAttributesOnCallReadinessReportPermissions `json:"on_call_readiness_report_permissions,omitempty"`
 			OnCallRolesPermissions           *[]UpdateOnCallRoleDataAttributesOnCallRolesPermissions           `json:"on_call_roles_permissions,omitempty"`
-			PayCalculatorPermissions         *[]UpdateOnCallRoleDataAttributesPayCalculatorPermissions         `json:"pay_calculator_permissions,omitempty"`
 			ScheduleOverridePermissions      *[]UpdateOnCallRoleDataAttributesScheduleOverridePermissions      `json:"schedule_override_permissions,omitempty"`
 			SchedulesPermissions             *[]UpdateOnCallRoleDataAttributesSchedulesPermissions             `json:"schedules_permissions,omitempty"`
 			ServicesPermissions              *[]UpdateOnCallRoleDataAttributesServicesPermissions              `json:"services_permissions,omitempty"`
@@ -73660,12 +70984,6 @@ type UpdateOnCallRole struct {
 		Type UpdateOnCallRoleDataType `json:"type"`
 	} `json:"data"`
 }
-
-// UpdateOnCallRoleDataAttributesAiConnectorsPermissions defines model for UpdateOnCallRole.Data.Attributes.AiConnectorsPermissions.
-type UpdateOnCallRoleDataAttributesAiConnectorsPermissions string
-
-// UpdateOnCallRoleDataAttributesAiInvestigationsPermissions defines model for UpdateOnCallRole.Data.Attributes.AiInvestigationsPermissions.
-type UpdateOnCallRoleDataAttributesAiInvestigationsPermissions string
 
 // UpdateOnCallRoleDataAttributesAlertFieldsPermissions defines model for UpdateOnCallRole.Data.Attributes.AlertFieldsPermissions.
 type UpdateOnCallRoleDataAttributesAlertFieldsPermissions string
@@ -73726,9 +71044,6 @@ type UpdateOnCallRoleDataAttributesOnCallReadinessReportPermissions string
 
 // UpdateOnCallRoleDataAttributesOnCallRolesPermissions defines model for UpdateOnCallRole.Data.Attributes.OnCallRolesPermissions.
 type UpdateOnCallRoleDataAttributesOnCallRolesPermissions string
-
-// UpdateOnCallRoleDataAttributesPayCalculatorPermissions defines model for UpdateOnCallRole.Data.Attributes.PayCalculatorPermissions.
-type UpdateOnCallRoleDataAttributesPayCalculatorPermissions string
 
 // UpdateOnCallRoleDataAttributesScheduleOverridePermissions defines model for UpdateOnCallRole.Data.Attributes.ScheduleOverridePermissions.
 type UpdateOnCallRoleDataAttributesScheduleOverridePermissions string
@@ -74106,24 +71421,6 @@ type UpdateRetrospectiveConfiguration struct {
 			// IncidentTypeIds The Incident Type IDs to attach to the retrospective configuration
 			IncidentTypeIds *[]string `json:"incident_type_ids,omitempty"`
 
-			// Rules The rules of the retrospective configuration, in order. An incident matches a rule when it meets every condition set on that rule, and matches the configuration when it matches any rule. Each rule must set at least one condition. Sending rules replaces every rule of the configuration, cannot be combined with severity_ids, incident_type_ids or group_ids, and is only accepted when multi-condition retrospective rules are enabled for the organization. Rules identical to the current ones (same rule order; the order of values inside a condition does not matter) count as not sent, so a response body can be sent back unchanged. A condition whose records were all deleted lists their ids and matches nothing; a new or changed rule can only reference records that exist. When a configuration has no rules yet but has severity_ids, incident_type_ids or group_ids, sending an empty rules array without those fields clears them. Sending rules as null leaves the rules, and any of severity_ids, incident_type_ids and group_ids that is not sent, unchanged
-			Rules *[]struct {
-				// GroupIds The Team IDs the incident must match
-				GroupIds *[]string `json:"group_ids,omitempty"`
-
-				// IncidentKinds The incident kinds the incident must match. `scheduled` is a maintenance window
-				IncidentKinds *[]UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds `json:"incident_kinds,omitempty"`
-
-				// IncidentTypeIds The Incident Type IDs the incident must match
-				IncidentTypeIds *[]string `json:"incident_type_ids,omitempty"`
-
-				// SeverityIds The Severity IDs the incident must match
-				SeverityIds *[]string `json:"severity_ids,omitempty"`
-
-				// Statuses The statuses the incident must be in
-				Statuses *[]UpdateRetrospectiveConfigurationDataAttributesRulesStatuses `json:"statuses,omitempty"`
-			} `json:"rules,omitempty"`
-
 			// SeverityIds The Severity IDs to attach to the retrospective configuration
 			SeverityIds *[]string `json:"severity_ids,omitempty"`
 		} `json:"attributes"`
@@ -74133,12 +71430,6 @@ type UpdateRetrospectiveConfiguration struct {
 		Type UpdateRetrospectiveConfigurationDataType `json:"type"`
 	} `json:"data"`
 }
-
-// UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds defines model for UpdateRetrospectiveConfiguration.Data.Attributes.Rules.IncidentKinds.
-type UpdateRetrospectiveConfigurationDataAttributesRulesIncidentKinds string
-
-// UpdateRetrospectiveConfigurationDataAttributesRulesStatuses defines model for UpdateRetrospectiveConfiguration.Data.Attributes.Rules.Statuses.
-type UpdateRetrospectiveConfigurationDataAttributesRulesStatuses string
 
 // UpdateRetrospectiveConfigurationDataType defines model for UpdateRetrospectiveConfiguration.Data.Type.
 type UpdateRetrospectiveConfigurationDataType string
@@ -74246,15 +71537,10 @@ type UpdateRetrospectiveStepDataType string
 type UpdateRole struct {
 	Data struct {
 		Attributes struct {
-			// AiAutomationsPermissions AI Automations permissions. Manage includes run.
-			AiAutomationsPermissions    *[]UpdateRoleDataAttributesAiAutomationsPermissions    `json:"ai_automations_permissions,omitempty"`
-			AiConnectorsPermissions     *[]UpdateRoleDataAttributesAiConnectorsPermissions     `json:"ai_connectors_permissions,omitempty"`
-			AiInvestigationsPermissions *[]UpdateRoleDataAttributesAiInvestigationsPermissions `json:"ai_investigations_permissions,omitempty"`
-			AiSkillsPermissions         *[]UpdateRoleDataAttributesAiSkillsPermissions         `json:"ai_skills_permissions,omitempty"`
-			ApiKeysPermissions          *[]UpdateRoleDataAttributesApiKeysPermissions          `json:"api_keys_permissions,omitempty"`
-			AuditsPermissions           *[]UpdateRoleDataAttributesAuditsPermissions           `json:"audits_permissions,omitempty"`
-
-			// BillingPermissions Only honored for callers with an Owner membership or an organization API key holding the Owner role. Values from other callers are ignored.
+			AiAutomationsPermissions         *[]UpdateRoleDataAttributesAiAutomationsPermissions         `json:"ai_automations_permissions,omitempty"`
+			AiSkillsPermissions              *[]UpdateRoleDataAttributesAiSkillsPermissions              `json:"ai_skills_permissions,omitempty"`
+			ApiKeysPermissions               *[]UpdateRoleDataAttributesApiKeysPermissions               `json:"api_keys_permissions,omitempty"`
+			AuditsPermissions                *[]UpdateRoleDataAttributesAuditsPermissions                `json:"audits_permissions,omitempty"`
 			BillingPermissions               *[]UpdateRoleDataAttributesBillingPermissions               `json:"billing_permissions,omitempty"`
 			CatalogsPermissions              *[]UpdateRoleDataAttributesCatalogsPermissions              `json:"catalogs_permissions,omitempty"`
 			CommunicationPermissions         *[]UpdateRoleDataAttributesCommunicationPermissions         `json:"communication_permissions,omitempty"`
@@ -74314,12 +71600,6 @@ type UpdateRole struct {
 
 // UpdateRoleDataAttributesAiAutomationsPermissions defines model for UpdateRole.Data.Attributes.AiAutomationsPermissions.
 type UpdateRoleDataAttributesAiAutomationsPermissions string
-
-// UpdateRoleDataAttributesAiConnectorsPermissions defines model for UpdateRole.Data.Attributes.AiConnectorsPermissions.
-type UpdateRoleDataAttributesAiConnectorsPermissions string
-
-// UpdateRoleDataAttributesAiInvestigationsPermissions defines model for UpdateRole.Data.Attributes.AiInvestigationsPermissions.
-type UpdateRoleDataAttributesAiInvestigationsPermissions string
 
 // UpdateRoleDataAttributesAiSkillsPermissions defines model for UpdateRole.Data.Attributes.AiSkillsPermissions.
 type UpdateRoleDataAttributesAiSkillsPermissions string
@@ -74869,7 +72149,7 @@ type UpdateSeverity struct {
 			// NotifyEmails Emails to attach to the severity
 			NotifyEmails *[]string `json:"notify_emails,omitempty"`
 
-			// Position Position of the severity. Omit it to keep the current position; a null value is rejected with a 422.
+			// Position Position of the severity
 			Position *int `json:"position,omitempty"`
 
 			// Severity The severity of the severity
@@ -75156,23 +72436,8 @@ type UpdateSlackChannelTopicTaskParamsTaskType string
 type UpdateStatusPage struct {
 	Data struct {
 		Attributes struct {
-			// AllowEmailSubscribers Allow users to receive notifications via email
-			AllowEmailSubscribers *bool `json:"allow_email_subscribers,omitempty"`
-
-			// AllowIncidentSubscriptions Allow visitors to subscribe to updates for a single incident or scheduled maintenance
-			AllowIncidentSubscriptions *bool `json:"allow_incident_subscriptions,omitempty"`
-
-			// AllowPageSubscriptions Allow visitors to subscribe to all status page updates
-			AllowPageSubscriptions *bool `json:"allow_page_subscriptions,omitempty"`
-
-			// AllowRssAtomFeeds Allow users to access incident feeds via RSS/Atom
-			AllowRssAtomFeeds *bool `json:"allow_rss_atom_feeds,omitempty"`
-
 			// AllowSearchEngineIndex Allow search engines to include your public status page in search results
 			AllowSearchEngineIndex *bool `json:"allow_search_engine_index,omitempty"`
-
-			// AllowSmsSubscribers Allow users to receive notifications via SMS
-			AllowSmsSubscribers *bool `json:"allow_sms_subscribers,omitempty"`
 
 			// AuthenticationEnabled Enable authentication (deprecated - use authentication_method instead)
 			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
@@ -75212,7 +72477,7 @@ type UpdateStatusPage struct {
 			// IncidentHistoryWindow How far back resolved incidents and completed maintenances are shown
 			IncidentHistoryWindow *UpdateStatusPageDataAttributesIncidentHistoryWindow `json:"incident_history_window,omitempty"`
 
-			// Public Whether the status page is public. The page type can only be set when the page is created. Omit it, send null, or send the current value. A different value returns 422.
+			// Public Make the status page accessible to the public
 			Public *bool `json:"public,omitempty"`
 
 			// PublicDescription The public description of the status page
@@ -75224,40 +72489,16 @@ type UpdateStatusPage struct {
 			// PublicationStatus Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down.
 			PublicationStatus *UpdateStatusPageDataAttributesPublicationStatus `json:"publication_status,omitempty"`
 
-			// ResolvedIncidentBannerHours Hours a resolved incident stays on the status page banner. 0 turns it off
-			ResolvedIncidentBannerHours *int `json:"resolved_incident_banner_hours,omitempty"`
-
-			// SamlAccessRules Rules that decide which signed-in SAML users can view the page. Values are compared case-sensitively.
-			SamlAccessRules *[]struct {
-				// Claim SAML attribute name. Required for is_any_of.
-				Claim *string `json:"claim,omitempty"`
-
-				// Operator is_any_of matches attribute values; email_domain_is_any_of matches the domain of the email NameID, not email attributes
-				Operator UpdateStatusPageDataAttributesSamlAccessRulesOperator `json:"operator"`
-
-				// Values Accepted values
-				Values []string `json:"values"`
-			} `json:"saml_access_rules,omitempty"`
-
-			// SamlAccessRulesMatch Whether all rules or any rule must match
-			SamlAccessRulesMatch *UpdateStatusPageDataAttributesSamlAccessRulesMatch `json:"saml_access_rules_match,omitempty"`
-
-			// SamlConfigurationId ID of the shared SAML configuration used by the page. Manage shared configurations with /v1/status-page-saml-configurations.
-			SamlConfigurationId *string `json:"saml_configuration_id,omitempty"`
-
 			// SamlIdpCert SAML IdP certificate
 			SamlIdpCert *string `json:"saml_idp_cert,omitempty"`
 
-			// SamlIdpEntityId SAML IdP entity ID (issuer). Blank accepts any issuer. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
-			SamlIdpEntityId *string `json:"saml_idp_entity_id,omitempty"`
-
-			// SamlIdpSloServiceUrl SAML IdP SLO service URL. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+			// SamlIdpSloServiceUrl SAML IdP SLO service URL
 			SamlIdpSloServiceUrl *string `json:"saml_idp_slo_service_url,omitempty"`
 
-			// SamlIdpSsoServiceUrl SAML IdP SSO service URL. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+			// SamlIdpSsoServiceUrl SAML IdP SSO service URL
 			SamlIdpSsoServiceUrl *string `json:"saml_idp_sso_service_url,omitempty"`
 
-			// SamlNameIdentifierFormat SAML name identifier format. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+			// SamlNameIdentifierFormat SAML name identifier format
 			SamlNameIdentifierFormat *UpdateStatusPageDataAttributesSamlNameIdentifierFormat `json:"saml_name_identifier_format,omitempty"`
 
 			// SectionOrder Order of sections on the status page
@@ -75271,9 +72512,6 @@ type UpdateStatusPage struct {
 
 			// ShowUptimeLastDays Show uptime over x days
 			ShowUptimeLastDays *UpdateStatusPageDataAttributesShowUptimeLastDays `json:"show_uptime_last_days,omitempty"`
-
-			// ShowUptimePercentage Show the uptime percentage next to each component's uptime graph. Has no effect when show_uptime is false. Omit it to keep the current value
-			ShowUptimePercentage *bool `json:"show_uptime_percentage,omitempty"`
 
 			// Slug The URL slug of the status page. Omit it or send null to keep the current slug. Must be unique within the team. Links that use one of the 20 most recent previous slugs redirect to the current one.
 			Slug *string `json:"slug,omitempty"`
@@ -75312,13 +72550,7 @@ type UpdateStatusPageDataAttributesIncidentHistoryWindow string
 // UpdateStatusPageDataAttributesPublicationStatus Publication status of the status page. Draft pages have never been published, active pages are live, and unpublished pages were taken down.
 type UpdateStatusPageDataAttributesPublicationStatus string
 
-// UpdateStatusPageDataAttributesSamlAccessRulesOperator is_any_of matches attribute values; email_domain_is_any_of matches the domain of the email NameID, not email attributes
-type UpdateStatusPageDataAttributesSamlAccessRulesOperator string
-
-// UpdateStatusPageDataAttributesSamlAccessRulesMatch Whether all rules or any rule must match
-type UpdateStatusPageDataAttributesSamlAccessRulesMatch string
-
-// UpdateStatusPageDataAttributesSamlNameIdentifierFormat SAML name identifier format. For pages on a shared SAML configuration, returns the configuration's value and rejects different values.
+// UpdateStatusPageDataAttributesSamlNameIdentifierFormat SAML name identifier format
 type UpdateStatusPageDataAttributesSamlNameIdentifierFormat string
 
 // UpdateStatusPageDataAttributesSectionOrder defines model for UpdateStatusPage.Data.Attributes.SectionOrder.
@@ -75402,41 +72634,6 @@ type UpdateStatusPageComponentGroup struct {
 // UpdateStatusPageComponentGroupDataType defines model for UpdateStatusPageComponentGroup.Data.Type.
 type UpdateStatusPageComponentGroupDataType string
 
-// UpdateStatusPageSamlConfiguration defines model for update_status_page_saml_configuration.
-type UpdateStatusPageSamlConfiguration struct {
-	Data struct {
-		Attributes struct {
-			// IdpCert SAML IdP X.509 certificate in PEM format. Returned as [REDACTED].
-			IdpCert *string `json:"idp_cert,omitempty"`
-
-			// IdpEntityId SAML IdP entity ID (issuer)
-			IdpEntityId *string `json:"idp_entity_id,omitempty"`
-
-			// IdpSloServiceUrl SAML IdP SLO service URL
-			IdpSloServiceUrl *string `json:"idp_slo_service_url,omitempty"`
-
-			// IdpSsoServiceUrl SAML IdP SSO service URL
-			IdpSsoServiceUrl *string `json:"idp_sso_service_url,omitempty"`
-
-			// Name The name of the SAML configuration
-			Name *string `json:"name,omitempty"`
-
-			// NameIdentifierFormat SAML name identifier format
-			NameIdentifierFormat *UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormat `json:"name_identifier_format,omitempty"`
-		} `json:"attributes"`
-
-		// Id Accepted for JSON:API client compatibility, but ignored. The resource to update is identified by the id in the path.
-		Id   *string                                   `json:"id,omitempty"`
-		Type UpdateStatusPageSamlConfigurationDataType `json:"type"`
-	} `json:"data"`
-}
-
-// UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormat SAML name identifier format
-type UpdateStatusPageSamlConfigurationDataAttributesNameIdentifierFormat string
-
-// UpdateStatusPageSamlConfigurationDataType defines model for UpdateStatusPageSamlConfiguration.Data.Type.
-type UpdateStatusPageSamlConfigurationDataType string
-
 // UpdateStatusPageTeam defines model for update_status_page_team.
 type UpdateStatusPageTeam struct {
 	Data struct {
@@ -75515,8 +72712,7 @@ type UpdateTeam struct {
 			// AlertUrgencyId The alert urgency id of the team
 			AlertUrgencyId *string `json:"alert_urgency_id,omitempty"`
 
-			// AlertsEmailEnabled Deprecated. Team alert emails are no longer supported; use an email alert source instead.
-			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
+			// AlertsEmailEnabled Enable alerts through email
 			AlertsEmailEnabled *bool `json:"alerts_email_enabled,omitempty"`
 
 			// AutoAddMembersScope Visibility-scoped auto-add behavior. Only present when the `enable_scoped_incident_channel_auto_add` feature flag is on for the organization. When set, it overrides `auto_add_members_when_attached`.
@@ -75585,7 +72781,7 @@ type UpdateTeam struct {
 			// PublicDescription The status page description of the team
 			PublicDescription *string `json:"public_description,omitempty"`
 
-			// PublicName The public name of the team shown on status pages instead of its name
+			// PublicName The public name of the team shown on status pages instead of its name. Only used and returned when `status-page-v3-phase-1` is enabled
 			PublicName *string `json:"public_name,omitempty"`
 
 			// ScheduleOverridePolicy Who can create and update overrides for schedules owned by this team: `everyone` in the organization, only team `members`, or only team `admins`. Users still need override permission from their on-call role. Only available when the team-level schedule override policy feature is enabled for the organization. Requests that set it while that feature is disabled are rejected.
@@ -75615,15 +72811,12 @@ type UpdateTeam struct {
 				Id string `json:"id"`
 
 				// Name Slack channel name
-				Name *string `json:"name,omitempty"`
+				Name string `json:"name"`
 			} `json:"slack_channels,omitempty"`
 
 			// Slug Deprecated. `slug` is derived from `name`; any submitted value is ignored. This property will be removed from the request schema in a future version.
 			// Deprecated: this property has been marked as deprecated upstream, but no `x-deprecated-reason` was set
 			Slug *string `json:"slug,omitempty"`
-
-			// SyncMembersWithSlackAliases Mirror team membership changes to the Slack user groups listed in `slack_aliases`. Only takes effect when the Slack user group sync feature is enabled for the organization.
-			SyncMembersWithSlackAliases *bool `json:"sync_members_with_slack_aliases,omitempty"`
 
 			// UserIds The user ids of the members of this team.
 			UserIds *[]int `json:"user_ids,omitempty"`
@@ -75870,7 +73063,7 @@ type UpdateWorkflow struct {
 			// CommandFeedbackEnabled This will notify you back when the workflow is starting
 			CommandFeedbackEnabled *bool `json:"command_feedback_enabled,omitempty"`
 
-			// ContinuouslyRepeat When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters. Each repeat check where the conditions aren't met still counts toward repeat_condition_number_of_repeats and the workflow run limit.
+			// ContinuouslyRepeat When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters.
 			ContinuouslyRepeat *bool `json:"continuously_repeat,omitempty"`
 
 			// Description The description of the workflow
@@ -75909,7 +73102,7 @@ type UpdateWorkflow struct {
 			// RepeatConditionDurationSinceFirstRun The workflow will stop repeating if its runtime since it's first workflow run exceeds the duration set in this field
 			RepeatConditionDurationSinceFirstRun *string `json:"repeat_condition_duration_since_first_run,omitempty"`
 
-			// RepeatConditionNumberOfRepeats The workflow will stop repeating if the number of repeats exceeds the value set in this field. The first run counts, and so does a run canceled because its conditions weren't met. When continuously_repeat is true, each repeat check where the conditions aren't met also counts, even though no run is created.
+			// RepeatConditionNumberOfRepeats The workflow will stop repeating if the number of repeats exceeds the value set in this field
 			RepeatConditionNumberOfRepeats *int `json:"repeat_condition_number_of_repeats,omitempty"`
 
 			// RepeatEveryDuration Repeat workflow every duration
@@ -76265,40 +73458,7 @@ type UserFlatResponse struct {
 // UserList defines model for user_list.
 type UserList struct {
 	Data []struct {
-		Attributes struct {
-			// CreatedAt Date of creation
-			CreatedAt string `json:"created_at"`
-
-			// Email The email of the user
-			Email string `json:"email"`
-
-			// FirstName First name of the user
-			FirstName *string `json:"first_name,omitempty"`
-
-			// FullName The full name of the user
-			FullName *string `json:"full_name,omitempty"`
-
-			// FullNameWithTeam The full name with team of the user
-			FullNameWithTeam *string `json:"full_name_with_team,omitempty"`
-
-			// JoinedVia How the user most recently joined the requesting organization. `scim` is SCIM provisioning, `invite` is accepting an invitation, `google_directory_sync` is Google Directory Sync, `sso` is SAML sign-in, `sso_google` and `sso_slack` are Google and Slack sign-in, `rootly_admin` is added by Rootly staff, `import` is a Rootly import or migration from an external tool, `web` is email sign-up or creating the organization, and `unknown` is a member who joined before this was recorded without a known source.
-			JoinedVia *UserListDataAttributesJoinedVia `json:"joined_via,omitempty"`
-
-			// LastName Last name of the user
-			LastName *string `json:"last_name,omitempty"`
-
-			// ScimExternalId The externalId this organization's identity provider sent for the user over SCIM, or the linked organization's for synced users, or null.
-			ScimExternalId *string `json:"scim_external_id,omitempty"`
-
-			// ScimManaged Whether the user's membership in this organization is provisioned by its SCIM integration, or synced in by a linked organization's SCIM integration.
-			ScimManaged *bool `json:"scim_managed,omitempty"`
-
-			// TimeZone Configured time zone
-			TimeZone *string `json:"time_zone,omitempty"`
-
-			// UpdatedAt Date of last update
-			UpdatedAt string `json:"updated_at"`
-		} `json:"attributes"`
+		Attributes User `json:"attributes"`
 
 		// Id Unique ID of the user
 		Id            string             `json:"id"`
@@ -76309,9 +73469,6 @@ type UserList struct {
 	Links    Links                      `json:"links"`
 	Meta     Meta                       `json:"meta"`
 }
-
-// UserListDataAttributesJoinedVia How the user most recently joined the requesting organization. `scim` is SCIM provisioning, `invite` is accepting an invitation, `google_directory_sync` is Google Directory Sync, `sso` is SAML sign-in, `sso_google` and `sso_slack` are Google and Slack sign-in, `rootly_admin` is added by Rootly staff, `import` is a Rootly import or migration from an external tool, `web` is email sign-up or creating the organization, and `unknown` is a member who joined before this was recorded without a known source.
-type UserListDataAttributesJoinedVia string
 
 // UserListDataType defines model for UserList.Data.Type.
 type UserListDataType string
@@ -76695,7 +73852,7 @@ type Workflow struct {
 	// CommandFeedbackEnabled This will notify you back when the workflow is starting
 	CommandFeedbackEnabled *bool `json:"command_feedback_enabled,omitempty"`
 
-	// ContinuouslyRepeat When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters. Each repeat check where the conditions aren't met still counts toward repeat_condition_number_of_repeats and the workflow run limit.
+	// ContinuouslyRepeat When continuously repeat is true, repeat workflows aren't automatically stopped when conditions aren't met. This setting won't override your conditions set by repeat_condition_duration_since_first_run and repeat_condition_number_of_repeats parameters.
 	ContinuouslyRepeat *bool `json:"continuously_repeat,omitempty"`
 
 	// CreatedAt Date of creation
@@ -76737,14 +73894,12 @@ type Workflow struct {
 	// RepeatConditionDurationSinceFirstRun The workflow will stop repeating if its runtime since it's first workflow run exceeds the duration set in this field
 	RepeatConditionDurationSinceFirstRun *string `json:"repeat_condition_duration_since_first_run,omitempty"`
 
-	// RepeatConditionNumberOfRepeats The workflow will stop repeating if the number of repeats exceeds the value set in this field. The first run counts, and so does a run canceled because its conditions weren't met. When continuously_repeat is true, each repeat check where the conditions aren't met also counts, even though no run is created.
+	// RepeatConditionNumberOfRepeats The workflow will stop repeating if the number of repeats exceeds the value set in this field
 	RepeatConditionNumberOfRepeats *int `json:"repeat_condition_number_of_repeats,omitempty"`
 
 	// RepeatEveryDuration Repeat workflow every duration
-	RepeatEveryDuration *string `json:"repeat_every_duration,omitempty"`
-
-	// RepeatOn Weekdays the workflow repeats on. When repeat_every_duration is set and this is empty, the workflow never repeats.
-	RepeatOn *[]WorkflowRepeatOn `json:"repeat_on,omitempty"`
+	RepeatEveryDuration *string             `json:"repeat_every_duration,omitempty"`
+	RepeatOn            *[]WorkflowRepeatOn `json:"repeat_on,omitempty"`
 
 	// RunOncePerResource When true, the workflow runs at most once per incident. Later triggers on the same incident create a canceled run instead. Manual runs and repeats are not affected. Only applies to incident workflows.
 	RunOncePerResource *bool     `json:"run_once_per_resource,omitempty"`
@@ -77192,62 +74347,6 @@ type ListAllIncidentActionItemsParams struct {
 	Sort                       *string `form:"sort,omitempty" json:"sort,omitempty"`
 }
 
-// ListAIAutomationsParams defines parameters for ListAIAutomations.
-type ListAIAutomationsParams struct {
-	FilterSearch  *string `form:"filter[search],omitempty" json:"filter[search],omitempty"`
-	FilterEnabled *bool   `form:"filter[enabled],omitempty" json:"filter[enabled],omitempty"`
-
-	// FilterTriggerKind Comma-separated values; any matching trigger kind is included.
-	FilterTriggerKind *string `form:"filter[trigger_kind],omitempty" json:"filter[trigger_kind],omitempty"`
-
-	// FilterEventName Comma-separated values; any matching event name is included.
-	FilterEventName    *string                      `form:"filter[event_name],omitempty" json:"filter[event_name],omitempty"`
-	FilterCreatedAtGte *time.Time                   `form:"filter[created_at][gte],omitempty" json:"filter[created_at][gte],omitempty"`
-	FilterCreatedAtLte *time.Time                   `form:"filter[created_at][lte],omitempty" json:"filter[created_at][lte],omitempty"`
-	Sort               *ListAIAutomationsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
-}
-
-// ListAIAutomationsParamsSort defines parameters for ListAIAutomations.
-type ListAIAutomationsParamsSort string
-
-// ListAIAutomationSlackChannelsParams defines parameters for ListAIAutomationSlackChannels.
-type ListAIAutomationSlackChannelsParams struct {
-	FilterSearch *string `form:"filter[search],omitempty" json:"filter[search],omitempty"`
-	PageNumber   *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
-	PageSize     *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
-}
-
-// ListAIAutomationSlackUserGroupsParams defines parameters for ListAIAutomationSlackUserGroups.
-type ListAIAutomationSlackUserGroupsParams struct {
-	FilterSearch *string `form:"filter[search],omitempty" json:"filter[search],omitempty"`
-	PageNumber   *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
-	PageSize     *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
-}
-
-// ListAIAutomationSlackUsersParams defines parameters for ListAIAutomationSlackUsers.
-type ListAIAutomationSlackUsersParams struct {
-	FilterSearch *string `form:"filter[search],omitempty" json:"filter[search],omitempty"`
-	PageNumber   *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
-	PageSize     *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
-}
-
-// ListAIAutomationRunsParams defines parameters for ListAIAutomationRuns.
-type ListAIAutomationRunsParams struct {
-	// FilterStatus Comma-separated statuses; any matching status is included.
-	FilterStatus *string `form:"filter[status],omitempty" json:"filter[status],omitempty"`
-
-	// FilterTriggerKind Comma-separated trigger kinds; any matching kind is included.
-	FilterTriggerKind *string `form:"filter[trigger_kind],omitempty" json:"filter[trigger_kind],omitempty"`
-
-	// FilterScanCursor Opaque encrypted cursor from meta.next_scan_cursor.
-	FilterScanCursor   *string    `form:"filter[scan_cursor],omitempty" json:"filter[scan_cursor],omitempty"`
-	FilterCreatedAtGte *time.Time `form:"filter[created_at][gte],omitempty" json:"filter[created_at][gte],omitempty"`
-	FilterCreatedAtLte *time.Time `form:"filter[created_at][lte],omitempty" json:"filter[created_at][lte],omitempty"`
-}
-
-// RotateAIAutomationWebhookSecretApplicationVndAPIPlusJSONBody defines parameters for RotateAIAutomationWebhookSecret.
-type RotateAIAutomationWebhookSecretApplicationVndAPIPlusJSONBody = map[string]interface{}
-
 // CreateAiChatParams defines parameters for CreateAiChat.
 type CreateAiChatParams struct {
 	// Message Message to send. Required unless checkpoint_id is supplied.
@@ -77320,19 +74419,61 @@ type StreamAiChatParams struct {
 // StreamAiChatParamsDecision defines parameters for StreamAiChat.
 type StreamAiChatParamsDecision string
 
-// ListInvestigationsParams defines parameters for ListInvestigations.
-type ListInvestigationsParams struct {
-	FilterAlertId    *openapi_types.UUID `form:"filter[alert_id],omitempty" json:"filter[alert_id],omitempty"`
-	FilterIncidentId *openapi_types.UUID `form:"filter[incident_id],omitempty" json:"filter[incident_id],omitempty"`
+// ListAIAutomationsParams defines parameters for ListAIAutomations.
+type ListAIAutomationsParams struct {
+	FilterSearch  *string `form:"filter[search],omitempty" json:"filter[search],omitempty"`
+	FilterEnabled *bool   `form:"filter[enabled],omitempty" json:"filter[enabled],omitempty"`
 
-	// FilterStatus Comma-separated statuses.
+	// FilterTriggerKind Comma-separated values; any matching trigger kind is included.
+	FilterTriggerKind *string `form:"filter[trigger_kind],omitempty" json:"filter[trigger_kind],omitempty"`
+
+	// FilterEventName Comma-separated values; any matching event name is included.
+	FilterEventName    *string                      `form:"filter[event_name],omitempty" json:"filter[event_name],omitempty"`
+	FilterCreatedAtGte *time.Time                   `form:"filter[created_at][gte],omitempty" json:"filter[created_at][gte],omitempty"`
+	FilterCreatedAtLte *time.Time                   `form:"filter[created_at][lte],omitempty" json:"filter[created_at][lte],omitempty"`
+	Sort               *ListAIAutomationsParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
+}
+
+// ListAIAutomationsParamsSort defines parameters for ListAIAutomations.
+type ListAIAutomationsParamsSort string
+
+// ListAIAutomationSlackChannelsParams defines parameters for ListAIAutomationSlackChannels.
+type ListAIAutomationSlackChannelsParams struct {
+	FilterSearch *string `form:"filter[search],omitempty" json:"filter[search],omitempty"`
+	PageNumber   *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
+	PageSize     *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
+}
+
+// ListAIAutomationSlackUserGroupsParams defines parameters for ListAIAutomationSlackUserGroups.
+type ListAIAutomationSlackUserGroupsParams struct {
+	FilterSearch *string `form:"filter[search],omitempty" json:"filter[search],omitempty"`
+	PageNumber   *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
+	PageSize     *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
+}
+
+// ListAIAutomationSlackUsersParams defines parameters for ListAIAutomationSlackUsers.
+type ListAIAutomationSlackUsersParams struct {
+	FilterSearch *string `form:"filter[search],omitempty" json:"filter[search],omitempty"`
+	PageNumber   *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
+	PageSize     *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
+}
+
+// ListAIAutomationRunsParams defines parameters for ListAIAutomationRuns.
+type ListAIAutomationRunsParams struct {
+	// FilterStatus Comma-separated statuses; any matching status is included.
 	FilterStatus *string `form:"filter[status],omitempty" json:"filter[status],omitempty"`
 
-	// FilterOutcome Comma-separated outcome values, as returned in `outcome`.
-	FilterOutcome *string `form:"filter[outcome],omitempty" json:"filter[outcome],omitempty"`
-	PageNumber    *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
-	PageSize      *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
+	// FilterTriggerKind Comma-separated trigger kinds; any matching kind is included.
+	FilterTriggerKind *string `form:"filter[trigger_kind],omitempty" json:"filter[trigger_kind],omitempty"`
+
+	// FilterScanCursor Opaque encrypted cursor from meta.next_scan_cursor.
+	FilterScanCursor   *string    `form:"filter[scan_cursor],omitempty" json:"filter[scan_cursor],omitempty"`
+	FilterCreatedAtGte *time.Time `form:"filter[created_at][gte],omitempty" json:"filter[created_at][gte],omitempty"`
+	FilterCreatedAtLte *time.Time `form:"filter[created_at][lte],omitempty" json:"filter[created_at][lte],omitempty"`
 }
+
+// RotateAIAutomationWebhookSecretApplicationVndAPIPlusJSONBody defines parameters for RotateAIAutomationWebhookSecret.
+type RotateAIAutomationWebhookSecretApplicationVndAPIPlusJSONBody = map[string]interface{}
 
 // ListAISkillsParams defines parameters for ListAISkills.
 type ListAISkillsParams struct {
@@ -77352,21 +74493,6 @@ type ListAISkillsParams struct {
 
 // ListAISkillsParamsSort defines parameters for ListAISkills.
 type ListAISkillsParamsSort string
-
-// GetAISkillParams defines parameters for GetAISkill.
-type GetAISkillParams struct {
-	// Load Set to true when an agent loads the skill to follow it. Rootly MCP server requests then count as a skill load.
-	Load *bool `form:"load,omitempty" json:"load,omitempty"`
-}
-
-// ListInvestigationRulesParams defines parameters for ListInvestigationRules.
-type ListInvestigationRulesParams struct {
-	FilterName         *string `form:"filter[name],omitempty" json:"filter[name],omitempty"`
-	FilterStatus       *string `form:"filter[status],omitempty" json:"filter[status],omitempty"`
-	FilterResourceType *string `form:"filter[resource_type],omitempty" json:"filter[resource_type],omitempty"`
-	PageNumber         *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
-	PageSize           *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
-}
 
 // ListAiToolCallEventsParams defines parameters for ListAiToolCallEvents.
 type ListAiToolCallEventsParams struct {
@@ -77442,12 +74568,7 @@ type ListAlertFieldsParams struct {
 
 // ListAlertGroupsParams defines parameters for ListAlertGroups.
 type ListAlertGroupsParams struct {
-	Include    *string `form:"include,omitempty" json:"include,omitempty"`
-	PageNumber *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
-	PageSize   *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
-
-	// Sort Comma-separated fields to sort by, prefixed with - for descending: id, team_id, name, slug, description, time_window, condition_type, position, created_at, updated_at. Defaults to -created_at. When alert grouping rule ordering is enabled for the organization, sort by position to list rules in the order they are evaluated. When it is off, position does not set the evaluation order.
-	Sort            *string `form:"sort,omitempty" json:"sort,omitempty"`
+	Include         *string `form:"include,omitempty" json:"include,omitempty"`
 	FilterSlugEq    *string `form:"filter[slug][eq],omitempty" json:"filter[slug][eq],omitempty"`
 	FilterSlugNotEq *string `form:"filter[slug][not_eq],omitempty" json:"filter[slug][not_eq],omitempty"`
 	FilterSlugIn    *string `form:"filter[slug][in],omitempty" json:"filter[slug][in],omitempty"`
@@ -77537,56 +74658,53 @@ type ListAlertUrgenciesParams struct {
 // ListAlertsParams defines parameters for ListAlerts.
 type ListAlertsParams struct {
 	// Include comma separated if needed. eg: environments,services,groups
-	Include            *ListAlertsParamsInclude `form:"include,omitempty" json:"include,omitempty"`
-	FilterStatus       *string                  `form:"filter[status],omitempty" json:"filter[status],omitempty"`
-	FilterSource       *string                  `form:"filter[source],omitempty" json:"filter[source],omitempty"`
-	FilterServices     *string                  `form:"filter[services],omitempty" json:"filter[services],omitempty"`
-	FilterEnvironments *string                  `form:"filter[environments],omitempty" json:"filter[environments],omitempty"`
-	FilterGroups       *string                  `form:"filter[groups],omitempty" json:"filter[groups],omitempty"`
-	FilterLabels       *string                  `form:"filter[labels],omitempty" json:"filter[labels],omitempty"`
-
-	// FilterAlertFields Filter by custom alert field values, keyed by alert field slug or id, e.g. filter[alert_fields][region]=us-east-1. Matches values containing the given text, case-insensitive. Separate several values with commas to match any of them. Up to 5 fields and 10 values per field. Unknown fields return 400. Results come from the search index and can lag new or updated alerts by a few seconds.
-	FilterAlertFields       *map[string]string `json:"filter[alert_fields],omitempty"`
-	FilterStartedAtGt       *string            `form:"filter[started_at][gt],omitempty" json:"filter[started_at][gt],omitempty"`
-	FilterStartedAtGte      *string            `form:"filter[started_at][gte],omitempty" json:"filter[started_at][gte],omitempty"`
-	FilterStartedAtLt       *string            `form:"filter[started_at][lt],omitempty" json:"filter[started_at][lt],omitempty"`
-	FilterStartedAtLte      *string            `form:"filter[started_at][lte],omitempty" json:"filter[started_at][lte],omitempty"`
-	FilterEndedAtGt         *string            `form:"filter[ended_at][gt],omitempty" json:"filter[ended_at][gt],omitempty"`
-	FilterEndedAtGte        *string            `form:"filter[ended_at][gte],omitempty" json:"filter[ended_at][gte],omitempty"`
-	FilterEndedAtLt         *string            `form:"filter[ended_at][lt],omitempty" json:"filter[ended_at][lt],omitempty"`
-	FilterEndedAtLte        *string            `form:"filter[ended_at][lte],omitempty" json:"filter[ended_at][lte],omitempty"`
-	FilterCreatedAtGt       *string            `form:"filter[created_at][gt],omitempty" json:"filter[created_at][gt],omitempty"`
-	FilterCreatedAtGte      *string            `form:"filter[created_at][gte],omitempty" json:"filter[created_at][gte],omitempty"`
-	FilterCreatedAtLt       *string            `form:"filter[created_at][lt],omitempty" json:"filter[created_at][lt],omitempty"`
-	FilterCreatedAtLte      *string            `form:"filter[created_at][lte],omitempty" json:"filter[created_at][lte],omitempty"`
-	FilterUpdatedAtGt       *string            `form:"filter[updated_at][gt],omitempty" json:"filter[updated_at][gt],omitempty"`
-	FilterUpdatedAtGte      *string            `form:"filter[updated_at][gte],omitempty" json:"filter[updated_at][gte],omitempty"`
-	FilterUpdatedAtLt       *string            `form:"filter[updated_at][lt],omitempty" json:"filter[updated_at][lt],omitempty"`
-	FilterUpdatedAtLte      *string            `form:"filter[updated_at][lte],omitempty" json:"filter[updated_at][lte],omitempty"`
-	FilterStatusEq          *string            `form:"filter[status][eq],omitempty" json:"filter[status][eq],omitempty"`
-	FilterStatusNotEq       *string            `form:"filter[status][not_eq],omitempty" json:"filter[status][not_eq],omitempty"`
-	FilterStatusIn          *string            `form:"filter[status][in],omitempty" json:"filter[status][in],omitempty"`
-	FilterStatusNotIn       *string            `form:"filter[status][not_in],omitempty" json:"filter[status][not_in],omitempty"`
-	FilterSourceEq          *string            `form:"filter[source][eq],omitempty" json:"filter[source][eq],omitempty"`
-	FilterSourceNotEq       *string            `form:"filter[source][not_eq],omitempty" json:"filter[source][not_eq],omitempty"`
-	FilterSourceIn          *string            `form:"filter[source][in],omitempty" json:"filter[source][in],omitempty"`
-	FilterSourceNotIn       *string            `form:"filter[source][not_in],omitempty" json:"filter[source][not_in],omitempty"`
-	FilterServicesEq        *string            `form:"filter[services][eq],omitempty" json:"filter[services][eq],omitempty"`
-	FilterServicesNotEq     *string            `form:"filter[services][not_eq],omitempty" json:"filter[services][not_eq],omitempty"`
-	FilterServicesIn        *string            `form:"filter[services][in],omitempty" json:"filter[services][in],omitempty"`
-	FilterServicesNotIn     *string            `form:"filter[services][not_in],omitempty" json:"filter[services][not_in],omitempty"`
-	FilterGroupsEq          *string            `form:"filter[groups][eq],omitempty" json:"filter[groups][eq],omitempty"`
-	FilterGroupsNotEq       *string            `form:"filter[groups][not_eq],omitempty" json:"filter[groups][not_eq],omitempty"`
-	FilterGroupsIn          *string            `form:"filter[groups][in],omitempty" json:"filter[groups][in],omitempty"`
-	FilterGroupsNotIn       *string            `form:"filter[groups][not_in],omitempty" json:"filter[groups][not_in],omitempty"`
-	FilterEnvironmentsEq    *string            `form:"filter[environments][eq],omitempty" json:"filter[environments][eq],omitempty"`
-	FilterEnvironmentsNotEq *string            `form:"filter[environments][not_eq],omitempty" json:"filter[environments][not_eq],omitempty"`
-	FilterEnvironmentsIn    *string            `form:"filter[environments][in],omitempty" json:"filter[environments][in],omitempty"`
-	FilterEnvironmentsNotIn *string            `form:"filter[environments][not_in],omitempty" json:"filter[environments][not_in],omitempty"`
-	FilterLabelsEq          *string            `form:"filter[labels][eq],omitempty" json:"filter[labels][eq],omitempty"`
-	FilterLabelsNotEq       *string            `form:"filter[labels][not_eq],omitempty" json:"filter[labels][not_eq],omitempty"`
-	FilterLabelsIn          *string            `form:"filter[labels][in],omitempty" json:"filter[labels][in],omitempty"`
-	FilterLabelsNotIn       *string            `form:"filter[labels][not_in],omitempty" json:"filter[labels][not_in],omitempty"`
+	Include                 *ListAlertsParamsInclude `form:"include,omitempty" json:"include,omitempty"`
+	FilterStatus            *string                  `form:"filter[status],omitempty" json:"filter[status],omitempty"`
+	FilterSource            *string                  `form:"filter[source],omitempty" json:"filter[source],omitempty"`
+	FilterServices          *string                  `form:"filter[services],omitempty" json:"filter[services],omitempty"`
+	FilterEnvironments      *string                  `form:"filter[environments],omitempty" json:"filter[environments],omitempty"`
+	FilterGroups            *string                  `form:"filter[groups],omitempty" json:"filter[groups],omitempty"`
+	FilterLabels            *string                  `form:"filter[labels],omitempty" json:"filter[labels],omitempty"`
+	FilterStartedAtGt       *string                  `form:"filter[started_at][gt],omitempty" json:"filter[started_at][gt],omitempty"`
+	FilterStartedAtGte      *string                  `form:"filter[started_at][gte],omitempty" json:"filter[started_at][gte],omitempty"`
+	FilterStartedAtLt       *string                  `form:"filter[started_at][lt],omitempty" json:"filter[started_at][lt],omitempty"`
+	FilterStartedAtLte      *string                  `form:"filter[started_at][lte],omitempty" json:"filter[started_at][lte],omitempty"`
+	FilterEndedAtGt         *string                  `form:"filter[ended_at][gt],omitempty" json:"filter[ended_at][gt],omitempty"`
+	FilterEndedAtGte        *string                  `form:"filter[ended_at][gte],omitempty" json:"filter[ended_at][gte],omitempty"`
+	FilterEndedAtLt         *string                  `form:"filter[ended_at][lt],omitempty" json:"filter[ended_at][lt],omitempty"`
+	FilterEndedAtLte        *string                  `form:"filter[ended_at][lte],omitempty" json:"filter[ended_at][lte],omitempty"`
+	FilterCreatedAtGt       *string                  `form:"filter[created_at][gt],omitempty" json:"filter[created_at][gt],omitempty"`
+	FilterCreatedAtGte      *string                  `form:"filter[created_at][gte],omitempty" json:"filter[created_at][gte],omitempty"`
+	FilterCreatedAtLt       *string                  `form:"filter[created_at][lt],omitempty" json:"filter[created_at][lt],omitempty"`
+	FilterCreatedAtLte      *string                  `form:"filter[created_at][lte],omitempty" json:"filter[created_at][lte],omitempty"`
+	FilterUpdatedAtGt       *string                  `form:"filter[updated_at][gt],omitempty" json:"filter[updated_at][gt],omitempty"`
+	FilterUpdatedAtGte      *string                  `form:"filter[updated_at][gte],omitempty" json:"filter[updated_at][gte],omitempty"`
+	FilterUpdatedAtLt       *string                  `form:"filter[updated_at][lt],omitempty" json:"filter[updated_at][lt],omitempty"`
+	FilterUpdatedAtLte      *string                  `form:"filter[updated_at][lte],omitempty" json:"filter[updated_at][lte],omitempty"`
+	FilterStatusEq          *string                  `form:"filter[status][eq],omitempty" json:"filter[status][eq],omitempty"`
+	FilterStatusNotEq       *string                  `form:"filter[status][not_eq],omitempty" json:"filter[status][not_eq],omitempty"`
+	FilterStatusIn          *string                  `form:"filter[status][in],omitempty" json:"filter[status][in],omitempty"`
+	FilterStatusNotIn       *string                  `form:"filter[status][not_in],omitempty" json:"filter[status][not_in],omitempty"`
+	FilterSourceEq          *string                  `form:"filter[source][eq],omitempty" json:"filter[source][eq],omitempty"`
+	FilterSourceNotEq       *string                  `form:"filter[source][not_eq],omitempty" json:"filter[source][not_eq],omitempty"`
+	FilterSourceIn          *string                  `form:"filter[source][in],omitempty" json:"filter[source][in],omitempty"`
+	FilterSourceNotIn       *string                  `form:"filter[source][not_in],omitempty" json:"filter[source][not_in],omitempty"`
+	FilterServicesEq        *string                  `form:"filter[services][eq],omitempty" json:"filter[services][eq],omitempty"`
+	FilterServicesNotEq     *string                  `form:"filter[services][not_eq],omitempty" json:"filter[services][not_eq],omitempty"`
+	FilterServicesIn        *string                  `form:"filter[services][in],omitempty" json:"filter[services][in],omitempty"`
+	FilterServicesNotIn     *string                  `form:"filter[services][not_in],omitempty" json:"filter[services][not_in],omitempty"`
+	FilterGroupsEq          *string                  `form:"filter[groups][eq],omitempty" json:"filter[groups][eq],omitempty"`
+	FilterGroupsNotEq       *string                  `form:"filter[groups][not_eq],omitempty" json:"filter[groups][not_eq],omitempty"`
+	FilterGroupsIn          *string                  `form:"filter[groups][in],omitempty" json:"filter[groups][in],omitempty"`
+	FilterGroupsNotIn       *string                  `form:"filter[groups][not_in],omitempty" json:"filter[groups][not_in],omitempty"`
+	FilterEnvironmentsEq    *string                  `form:"filter[environments][eq],omitempty" json:"filter[environments][eq],omitempty"`
+	FilterEnvironmentsNotEq *string                  `form:"filter[environments][not_eq],omitempty" json:"filter[environments][not_eq],omitempty"`
+	FilterEnvironmentsIn    *string                  `form:"filter[environments][in],omitempty" json:"filter[environments][in],omitempty"`
+	FilterEnvironmentsNotIn *string                  `form:"filter[environments][not_in],omitempty" json:"filter[environments][not_in],omitempty"`
+	FilterLabelsEq          *string                  `form:"filter[labels][eq],omitempty" json:"filter[labels][eq],omitempty"`
+	FilterLabelsNotEq       *string                  `form:"filter[labels][not_eq],omitempty" json:"filter[labels][not_eq],omitempty"`
+	FilterLabelsIn          *string                  `form:"filter[labels][in],omitempty" json:"filter[labels][in],omitempty"`
+	FilterLabelsNotIn       *string                  `form:"filter[labels][not_in],omitempty" json:"filter[labels][not_in],omitempty"`
 
 	// PageAfter The cursor to fetch results using cursor pagination. A cursor is provided in meta.next_cursor in the response.
 	PageAfter  *string `form:"page[after],omitempty" json:"page[after],omitempty"`
@@ -78209,29 +75327,6 @@ type CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionActionType stri
 
 // CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersType defines parameters for CreateEdgeConnectorAction.
 type CreateEdgeConnectorActionApplicationVndAPIPlusJSONBodyActionMetadataParametersType string
-
-// CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBody defines parameters for CreateEdgeConnectorActionRun.
-type CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBody struct {
-	Data struct {
-		Attributes struct {
-			// EntityId Must be provided together with entity_type. A missing or unreadable entity returns 404.
-			EntityId *openapi_types.UUID `json:"entity_id,omitempty"`
-
-			// EntityType Must be provided together with entity_id. A missing or unreadable entity returns 404.
-			EntityType *CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataAttributesEntityType `json:"entity_type,omitempty"`
-
-			// Parameters Null is treated as {}.
-			Parameters *map[string]interface{} `json:"parameters,omitempty"`
-		} `json:"attributes"`
-		Type CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataType `json:"type"`
-	} `json:"data"`
-}
-
-// CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataAttributesEntityType defines parameters for CreateEdgeConnectorActionRun.
-type CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataAttributesEntityType string
-
-// CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataType defines parameters for CreateEdgeConnectorActionRun.
-type CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBodyDataType string
 
 // DeleteEdgeConnectorActionParamsId0 defines parameters for DeleteEdgeConnectorAction.
 type DeleteEdgeConnectorActionParamsId0 = openapi_types.UUID
@@ -79011,12 +76106,6 @@ type ListMeetingRecordingsParams struct {
 type CreateMeetingRecordingParams struct {
 	// Platform Meeting platform
 	Platform *CreateMeetingRecordingParamsPlatform `form:"platform,omitempty" json:"platform,omitempty"`
-
-	// MeetingUrl A Zoom, Google Meet, Microsoft Teams or Webex meeting link to send the bot to, instead of the incident's meeting. The platform comes from the link.
-	MeetingUrl *string `form:"meeting_url,omitempty" json:"meeting_url,omitempty"`
-
-	// Title A name for the call, used when meeting_url adds a new call to the incident
-	Title *string `form:"title,omitempty" json:"title,omitempty"`
 }
 
 // CreateMeetingRecordingParamsPlatform defines parameters for CreateMeetingRecording.
@@ -79027,9 +76116,6 @@ type ListIncidentStatusPagesParams struct {
 	Include    *string `form:"include,omitempty" json:"include,omitempty"`
 	PageNumber *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
 	PageSize   *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
-
-	// Sort Comma-separated sort fields: created_at, updated_at, started_at. Prefix with - for descending. Unsupported fields are ignored. Defaults to -started_at,created_at (latest published first).
-	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
 }
 
 // ListIncidentSubStatusesParams defines parameters for ListIncidentSubStatuses.
@@ -79053,6 +76139,26 @@ type ListIncidentSubStatusesParamsInclude string
 
 // ListIncidentSubStatusesParamsSort defines parameters for ListIncidentSubStatuses.
 type ListIncidentSubStatusesParamsSort string
+
+// ListInvestigationsParams defines parameters for ListInvestigations.
+type ListInvestigationsParams struct {
+	FilterAlertId    *openapi_types.UUID `form:"filter[alert_id],omitempty" json:"filter[alert_id],omitempty"`
+	FilterIncidentId *openapi_types.UUID `form:"filter[incident_id],omitempty" json:"filter[incident_id],omitempty"`
+
+	// FilterStatus Comma-separated statuses.
+	FilterStatus *string `form:"filter[status],omitempty" json:"filter[status],omitempty"`
+
+	// FilterOutcome Comma-separated outcomes.
+	FilterOutcome *string `form:"filter[outcome],omitempty" json:"filter[outcome],omitempty"`
+	PageNumber    *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
+	PageSize      *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
+}
+
+// GetInvestigationProgressParams defines parameters for GetInvestigationProgress.
+type GetInvestigationProgressParams struct {
+	// After next_cursor from the previous call.
+	After *string `form:"after,omitempty" json:"after,omitempty"`
+}
 
 // ListLiveCallRoutersParams defines parameters for ListLiveCallRouters.
 type ListLiveCallRoutersParams struct {
@@ -79287,9 +76393,6 @@ type ListIncidentPostMortemsParams struct {
 	FilterType     *string `form:"filter[type],omitempty" json:"filter[type],omitempty"`
 	FilterUserId   *int    `form:"filter[user_id],omitempty" json:"filter[user_id],omitempty"`
 
-	// FilterIncidentId Filter by incident IDs (UUIDs), comma-separated
-	FilterIncidentId *string `form:"filter[incident_id],omitempty" json:"filter[incident_id],omitempty"`
-
 	// FilterTypes Filter by incident type slugs
 	FilterTypes *string `form:"filter[types],omitempty" json:"filter[types],omitempty"`
 
@@ -79342,12 +76445,6 @@ type ListIncidentPostMortemsParams struct {
 	FilterResolvedAtLt   *string `form:"filter[resolved_at][lt],omitempty" json:"filter[resolved_at][lt],omitempty"`
 	FilterResolvedAtLte  *string `form:"filter[resolved_at][lte],omitempty" json:"filter[resolved_at][lte],omitempty"`
 	Sort                 *string `form:"sort,omitempty" json:"sort,omitempty"`
-}
-
-// ListIncidentPostMortemCommentsParams defines parameters for ListIncidentPostMortemComments.
-type ListIncidentPostMortemCommentsParams struct {
-	PageNumber *int `form:"page[number],omitempty" json:"page[number],omitempty"`
-	PageSize   *int `form:"page[size],omitempty" json:"page[size],omitempty"`
 }
 
 // ListPrivateAgentsParams defines parameters for ListPrivateAgents.
@@ -79729,16 +76826,6 @@ type ListSLAsParams struct {
 	Sort               *string `form:"sort,omitempty" json:"sort,omitempty"`
 }
 
-// ListStatusPageSamlConfigurationsParams defines parameters for ListStatusPageSamlConfigurations.
-type ListStatusPageSamlConfigurationsParams struct {
-	PageNumber *int    `form:"page[number],omitempty" json:"page[number],omitempty"`
-	PageSize   *int    `form:"page[size],omitempty" json:"page[size],omitempty"`
-	FilterName *string `form:"filter[name],omitempty" json:"filter[name],omitempty"`
-
-	// Sort Sort by name, created_at or updated_at. Prefix with - for descending.
-	Sort *string `form:"sort,omitempty" json:"sort,omitempty"`
-}
-
 // ListStatusPagesParams defines parameters for ListStatusPages.
 type ListStatusPagesParams struct {
 	Include            *string `form:"include,omitempty" json:"include,omitempty"`
@@ -79919,15 +77006,6 @@ type ListUsersParams struct {
 	FilterCreatedAtGte *string `form:"filter[created_at][gte],omitempty" json:"filter[created_at][gte],omitempty"`
 	FilterCreatedAtLt  *string `form:"filter[created_at][lt],omitempty" json:"filter[created_at][lt],omitempty"`
 	FilterCreatedAtLte *string `form:"filter[created_at][lte],omitempty" json:"filter[created_at][lte],omitempty"`
-
-	// FilterScimManaged `true` returns only users whose membership in this organization is managed by SCIM, including users synced in by a linked organization's SCIM integration, `false` returns only users whose membership isn't. Other values are ignored.
-	FilterScimManaged *bool `form:"filter[scim_managed],omitempty" json:"filter[scim_managed],omitempty"`
-
-	// FilterRoleId Returns only users whose Incident Response role matches. Accepts one role ID or a comma-separated list. Role IDs come from `GET /v1/roles`.
-	FilterRoleId *string `form:"filter[role_id],omitempty" json:"filter[role_id],omitempty"`
-
-	// FilterOnCallRoleId Returns only users whose On-Call role matches. Accepts one On-Call role ID or a comma-separated list. On-Call role IDs come from `GET /v1/on_call_roles`.
-	FilterOnCallRoleId *string `form:"filter[on_call_role_id],omitempty" json:"filter[on_call_role_id],omitempty"`
 
 	// Sort comma separated if needed. eg: created_at,updated_at
 	Sort *ListUsersParamsSort `form:"sort,omitempty" json:"sort,omitempty"`
@@ -80119,6 +77197,9 @@ type ListWorkflowTasksParams struct {
 // UpdateIncidentActionItemApplicationVndAPIPlusJSONRequestBody defines body for UpdateIncidentActionItem for application/vnd.api+json ContentType.
 type UpdateIncidentActionItemApplicationVndAPIPlusJSONRequestBody = UpdateIncidentActionItem
 
+// UpdateAiChatSessionApplicationVndAPIPlusJSONRequestBody defines body for UpdateAiChatSession for application/vnd.api+json ContentType.
+type UpdateAiChatSessionApplicationVndAPIPlusJSONRequestBody = UpdateAiChatSession
+
 // CreateAIAutomationApplicationVndAPIPlusJSONRequestBody defines body for CreateAIAutomation for application/vnd.api+json ContentType.
 type CreateAIAutomationApplicationVndAPIPlusJSONRequestBody = NewAiAutomation
 
@@ -80134,12 +77215,6 @@ type PutAIAutomationApplicationVndAPIPlusJSONRequestBody = UpdateAiAutomation
 // RotateAIAutomationWebhookSecretApplicationVndAPIPlusJSONRequestBody defines body for RotateAIAutomationWebhookSecret for application/vnd.api+json ContentType.
 type RotateAIAutomationWebhookSecretApplicationVndAPIPlusJSONRequestBody = RotateAIAutomationWebhookSecretApplicationVndAPIPlusJSONBody
 
-// UpdateAiChatSessionApplicationVndAPIPlusJSONRequestBody defines body for UpdateAiChatSession for application/vnd.api+json ContentType.
-type UpdateAiChatSessionApplicationVndAPIPlusJSONRequestBody = UpdateAiChatSession
-
-// CreateInvestigationApplicationVndAPIPlusJSONRequestBody defines body for CreateInvestigation for application/vnd.api+json ContentType.
-type CreateInvestigationApplicationVndAPIPlusJSONRequestBody = NewInvestigation
-
 // CreateAISkillApplicationVndAPIPlusJSONRequestBody defines body for CreateAISkill for application/vnd.api+json ContentType.
 type CreateAISkillApplicationVndAPIPlusJSONRequestBody = NewAiSkill
 
@@ -80148,21 +77223,6 @@ type UpdateAISkillApplicationVndAPIPlusJSONRequestBody = UpdateAiSkill
 
 // PutAISkillApplicationVndAPIPlusJSONRequestBody defines body for PutAISkill for application/vnd.api+json ContentType.
 type PutAISkillApplicationVndAPIPlusJSONRequestBody = UpdateAiSkill
-
-// PatchAIInstructionApplicationVndAPIPlusJSONRequestBody defines body for PatchAIInstruction for application/vnd.api+json ContentType.
-type PatchAIInstructionApplicationVndAPIPlusJSONRequestBody = AiInstructionUpdate
-
-// UpdateAIInstructionApplicationVndAPIPlusJSONRequestBody defines body for UpdateAIInstruction for application/vnd.api+json ContentType.
-type UpdateAIInstructionApplicationVndAPIPlusJSONRequestBody = AiInstructionUpdate
-
-// CreateInvestigationRuleApplicationVndAPIPlusJSONRequestBody defines body for CreateInvestigationRule for application/vnd.api+json ContentType.
-type CreateInvestigationRuleApplicationVndAPIPlusJSONRequestBody = InvestigationRuleCreate
-
-// PatchInvestigationRuleApplicationVndAPIPlusJSONRequestBody defines body for PatchInvestigationRule for application/vnd.api+json ContentType.
-type PatchInvestigationRuleApplicationVndAPIPlusJSONRequestBody = InvestigationRuleUpdate
-
-// UpdateInvestigationRuleApplicationVndAPIPlusJSONRequestBody defines body for UpdateInvestigationRule for application/vnd.api+json ContentType.
-type UpdateInvestigationRuleApplicationVndAPIPlusJSONRequestBody = InvestigationRuleUpdate
 
 // UpdateAlertConfigurationApplicationVndAPIPlusJSONRequestBody defines body for UpdateAlertConfiguration for application/vnd.api+json ContentType.
 type UpdateAlertConfigurationApplicationVndAPIPlusJSONRequestBody = UpdateAlertConfiguration
@@ -80178,9 +77238,6 @@ type UpdateAlertFieldApplicationVndAPIPlusJSONRequestBody = UpdateAlertField
 
 // CreateAlertGroupApplicationVndAPIPlusJSONRequestBody defines body for CreateAlertGroup for application/vnd.api+json ContentType.
 type CreateAlertGroupApplicationVndAPIPlusJSONRequestBody = NewAlertGroup
-
-// UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody defines body for UpdateAlertGroupOrder for application/vnd.api+json ContentType.
-type UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody = UpdateAlertGroupOrder
 
 // UpdateAlertGroupApplicationVndAPIPlusJSONRequestBody defines body for UpdateAlertGroup for application/vnd.api+json ContentType.
 type UpdateAlertGroupApplicationVndAPIPlusJSONRequestBody = UpdateAlertGroup
@@ -80355,9 +77412,6 @@ type CreateEdgeConnectorApplicationVndAPIPlusJSONRequestBody CreateEdgeConnector
 
 // CreateEdgeConnectorActionApplicationVndAPIPlusJSONRequestBody defines body for CreateEdgeConnectorAction for application/vnd.api+json ContentType.
 type CreateEdgeConnectorActionApplicationVndAPIPlusJSONRequestBody CreateEdgeConnectorActionApplicationVndAPIPlusJSONBody
-
-// CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONRequestBody defines body for CreateEdgeConnectorActionRun for application/vnd.api+json ContentType.
-type CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONRequestBody CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONBody
 
 // UpdateEdgeConnectorActionApplicationVndAPIPlusJSONRequestBody defines body for UpdateEdgeConnectorAction for application/vnd.api+json ContentType.
 type UpdateEdgeConnectorActionApplicationVndAPIPlusJSONRequestBody UpdateEdgeConnectorActionApplicationVndAPIPlusJSONBody
@@ -80593,6 +77647,9 @@ type CreateIncidentStatusPageApplicationVndAPIPlusJSONRequestBody = NewIncidentS
 // CreateIncidentSubStatusApplicationVndAPIPlusJSONRequestBody defines body for CreateIncidentSubStatus for application/vnd.api+json ContentType.
 type CreateIncidentSubStatusApplicationVndAPIPlusJSONRequestBody = NewIncidentSubStatus
 
+// CreateInvestigationApplicationVndAPIPlusJSONRequestBody defines body for CreateInvestigation for application/vnd.api+json ContentType.
+type CreateInvestigationApplicationVndAPIPlusJSONRequestBody = NewInvestigation
+
 // PatchIpAllowlistApplicationVndAPIPlusJSONRequestBody defines body for PatchIpAllowlist for application/vnd.api+json ContentType.
 type PatchIpAllowlistApplicationVndAPIPlusJSONRequestBody = UpdateIpAllowlist
 
@@ -80757,12 +77814,6 @@ type UpdateSLAApplicationVndAPIPlusJSONRequestBody = UpdateSla
 
 // UpdateIncidentStatusPageApplicationVndAPIPlusJSONRequestBody defines body for UpdateIncidentStatusPage for application/vnd.api+json ContentType.
 type UpdateIncidentStatusPageApplicationVndAPIPlusJSONRequestBody = UpdateIncidentStatusPageEvent
-
-// CreateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody defines body for CreateStatusPageSamlConfiguration for application/vnd.api+json ContentType.
-type CreateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody = NewStatusPageSamlConfiguration
-
-// UpdateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody defines body for UpdateStatusPageSamlConfiguration for application/vnd.api+json ContentType.
-type UpdateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody = UpdateStatusPageSamlConfiguration
 
 // CreateStatusPageApplicationVndAPIPlusJSONRequestBody defines body for CreateStatusPage for application/vnd.api+json ContentType.
 type CreateStatusPageApplicationVndAPIPlusJSONRequestBody = NewStatusPage
@@ -87074,32 +84125,6 @@ func (t *NewWorkflowTask_Data_Attributes_TaskParams) MergeCreateAnthropicChatCom
 	return err
 }
 
-// AsStartAiSreInvestigationTaskParams returns the union data inside the NewWorkflowTask_Data_Attributes_TaskParams as a StartAiSreInvestigationTaskParams
-func (t NewWorkflowTask_Data_Attributes_TaskParams) AsStartAiSreInvestigationTaskParams() (StartAiSreInvestigationTaskParams, error) {
-	var body StartAiSreInvestigationTaskParams
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromStartAiSreInvestigationTaskParams overwrites any union data inside the NewWorkflowTask_Data_Attributes_TaskParams as the provided StartAiSreInvestigationTaskParams
-func (t *NewWorkflowTask_Data_Attributes_TaskParams) FromStartAiSreInvestigationTaskParams(v StartAiSreInvestigationTaskParams) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeStartAiSreInvestigationTaskParams performs a merge with any union data inside the NewWorkflowTask_Data_Attributes_TaskParams, using the provided StartAiSreInvestigationTaskParams
-func (t *NewWorkflowTask_Data_Attributes_TaskParams) MergeStartAiSreInvestigationTaskParams(v StartAiSreInvestigationTaskParams) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsRunAiSkillTaskParams returns the union data inside the NewWorkflowTask_Data_Attributes_TaskParams as a RunAiSkillTaskParams
 func (t NewWorkflowTask_Data_Attributes_TaskParams) AsRunAiSkillTaskParams() (RunAiSkillTaskParams, error) {
 	var body RunAiSkillTaskParams
@@ -87116,32 +84141,6 @@ func (t *NewWorkflowTask_Data_Attributes_TaskParams) FromRunAiSkillTaskParams(v 
 
 // MergeRunAiSkillTaskParams performs a merge with any union data inside the NewWorkflowTask_Data_Attributes_TaskParams, using the provided RunAiSkillTaskParams
 func (t *NewWorkflowTask_Data_Attributes_TaskParams) MergeRunAiSkillTaskParams(v RunAiSkillTaskParams) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRunEdgeConnectorActionTaskParams returns the union data inside the NewWorkflowTask_Data_Attributes_TaskParams as a RunEdgeConnectorActionTaskParams
-func (t NewWorkflowTask_Data_Attributes_TaskParams) AsRunEdgeConnectorActionTaskParams() (RunEdgeConnectorActionTaskParams, error) {
-	var body RunEdgeConnectorActionTaskParams
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRunEdgeConnectorActionTaskParams overwrites any union data inside the NewWorkflowTask_Data_Attributes_TaskParams as the provided RunEdgeConnectorActionTaskParams
-func (t *NewWorkflowTask_Data_Attributes_TaskParams) FromRunEdgeConnectorActionTaskParams(v RunEdgeConnectorActionTaskParams) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRunEdgeConnectorActionTaskParams performs a merge with any union data inside the NewWorkflowTask_Data_Attributes_TaskParams, using the provided RunEdgeConnectorActionTaskParams
-func (t *NewWorkflowTask_Data_Attributes_TaskParams) MergeRunEdgeConnectorActionTaskParams(v RunEdgeConnectorActionTaskParams) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -92550,32 +89549,6 @@ func (t *UpdateWorkflowTask_Data_Attributes_TaskParams) MergeCreateAnthropicChat
 	return err
 }
 
-// AsStartAiSreInvestigationTaskParams returns the union data inside the UpdateWorkflowTask_Data_Attributes_TaskParams as a StartAiSreInvestigationTaskParams
-func (t UpdateWorkflowTask_Data_Attributes_TaskParams) AsStartAiSreInvestigationTaskParams() (StartAiSreInvestigationTaskParams, error) {
-	var body StartAiSreInvestigationTaskParams
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromStartAiSreInvestigationTaskParams overwrites any union data inside the UpdateWorkflowTask_Data_Attributes_TaskParams as the provided StartAiSreInvestigationTaskParams
-func (t *UpdateWorkflowTask_Data_Attributes_TaskParams) FromStartAiSreInvestigationTaskParams(v StartAiSreInvestigationTaskParams) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeStartAiSreInvestigationTaskParams performs a merge with any union data inside the UpdateWorkflowTask_Data_Attributes_TaskParams, using the provided StartAiSreInvestigationTaskParams
-func (t *UpdateWorkflowTask_Data_Attributes_TaskParams) MergeStartAiSreInvestigationTaskParams(v StartAiSreInvestigationTaskParams) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsRunAiSkillTaskParams returns the union data inside the UpdateWorkflowTask_Data_Attributes_TaskParams as a RunAiSkillTaskParams
 func (t UpdateWorkflowTask_Data_Attributes_TaskParams) AsRunAiSkillTaskParams() (RunAiSkillTaskParams, error) {
 	var body RunAiSkillTaskParams
@@ -92592,32 +89565,6 @@ func (t *UpdateWorkflowTask_Data_Attributes_TaskParams) FromRunAiSkillTaskParams
 
 // MergeRunAiSkillTaskParams performs a merge with any union data inside the UpdateWorkflowTask_Data_Attributes_TaskParams, using the provided RunAiSkillTaskParams
 func (t *UpdateWorkflowTask_Data_Attributes_TaskParams) MergeRunAiSkillTaskParams(v RunAiSkillTaskParams) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRunEdgeConnectorActionTaskParams returns the union data inside the UpdateWorkflowTask_Data_Attributes_TaskParams as a RunEdgeConnectorActionTaskParams
-func (t UpdateWorkflowTask_Data_Attributes_TaskParams) AsRunEdgeConnectorActionTaskParams() (RunEdgeConnectorActionTaskParams, error) {
-	var body RunEdgeConnectorActionTaskParams
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRunEdgeConnectorActionTaskParams overwrites any union data inside the UpdateWorkflowTask_Data_Attributes_TaskParams as the provided RunEdgeConnectorActionTaskParams
-func (t *UpdateWorkflowTask_Data_Attributes_TaskParams) FromRunEdgeConnectorActionTaskParams(v RunEdgeConnectorActionTaskParams) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRunEdgeConnectorActionTaskParams performs a merge with any union data inside the UpdateWorkflowTask_Data_Attributes_TaskParams, using the provided RunEdgeConnectorActionTaskParams
-func (t *UpdateWorkflowTask_Data_Attributes_TaskParams) MergeRunEdgeConnectorActionTaskParams(v RunEdgeConnectorActionTaskParams) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -96769,32 +93716,6 @@ func (t *WorkflowTask_TaskParams) MergeCreateAnthropicChatCompletionTaskParams(v
 	return err
 }
 
-// AsStartAiSreInvestigationTaskParams returns the union data inside the WorkflowTask_TaskParams as a StartAiSreInvestigationTaskParams
-func (t WorkflowTask_TaskParams) AsStartAiSreInvestigationTaskParams() (StartAiSreInvestigationTaskParams, error) {
-	var body StartAiSreInvestigationTaskParams
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromStartAiSreInvestigationTaskParams overwrites any union data inside the WorkflowTask_TaskParams as the provided StartAiSreInvestigationTaskParams
-func (t *WorkflowTask_TaskParams) FromStartAiSreInvestigationTaskParams(v StartAiSreInvestigationTaskParams) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeStartAiSreInvestigationTaskParams performs a merge with any union data inside the WorkflowTask_TaskParams, using the provided StartAiSreInvestigationTaskParams
-func (t *WorkflowTask_TaskParams) MergeStartAiSreInvestigationTaskParams(v StartAiSreInvestigationTaskParams) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
 // AsRunAiSkillTaskParams returns the union data inside the WorkflowTask_TaskParams as a RunAiSkillTaskParams
 func (t WorkflowTask_TaskParams) AsRunAiSkillTaskParams() (RunAiSkillTaskParams, error) {
 	var body RunAiSkillTaskParams
@@ -96811,32 +93732,6 @@ func (t *WorkflowTask_TaskParams) FromRunAiSkillTaskParams(v RunAiSkillTaskParam
 
 // MergeRunAiSkillTaskParams performs a merge with any union data inside the WorkflowTask_TaskParams, using the provided RunAiSkillTaskParams
 func (t *WorkflowTask_TaskParams) MergeRunAiSkillTaskParams(v RunAiSkillTaskParams) error {
-	b, err := json.Marshal(v)
-	if err != nil {
-		return err
-	}
-
-	merged, err := runtime.JSONMerge(t.union, b)
-	t.union = merged
-	return err
-}
-
-// AsRunEdgeConnectorActionTaskParams returns the union data inside the WorkflowTask_TaskParams as a RunEdgeConnectorActionTaskParams
-func (t WorkflowTask_TaskParams) AsRunEdgeConnectorActionTaskParams() (RunEdgeConnectorActionTaskParams, error) {
-	var body RunEdgeConnectorActionTaskParams
-	err := json.Unmarshal(t.union, &body)
-	return body, err
-}
-
-// FromRunEdgeConnectorActionTaskParams overwrites any union data inside the WorkflowTask_TaskParams as the provided RunEdgeConnectorActionTaskParams
-func (t *WorkflowTask_TaskParams) FromRunEdgeConnectorActionTaskParams(v RunEdgeConnectorActionTaskParams) error {
-	b, err := json.Marshal(v)
-	t.union = b
-	return err
-}
-
-// MergeRunEdgeConnectorActionTaskParams performs a merge with any union data inside the WorkflowTask_TaskParams, using the provided RunEdgeConnectorActionTaskParams
-func (t *WorkflowTask_TaskParams) MergeRunEdgeConnectorActionTaskParams(v RunEdgeConnectorActionTaskParams) error {
 	b, err := json.Marshal(v)
 	if err != nil {
 		return err
@@ -96944,6 +93839,26 @@ type ClientInterface interface {
 
 	UpdateIncidentActionItemWithApplicationVndAPIPlusJSONBody(ctx context.Context, id string, body UpdateIncidentActionItemApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// CreateAiChat request
+	CreateAiChat(ctx context.Context, params *CreateAiChatParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAiChatSessions request
+	ListAiChatSessions(ctx context.Context, params *ListAiChatSessionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DeleteAiChatSession request
+	DeleteAiChatSession(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// UpdateAiChatSessionWithBody request with any body
+	UpdateAiChatSessionWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	UpdateAiChatSessionWithApplicationVndAPIPlusJSONBody(ctx context.Context, id openapi_types.UUID, body UpdateAiChatSessionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// ListAiChatSessionMessages request
+	ListAiChatSessionMessages(ctx context.Context, sessionId openapi_types.UUID, params *ListAiChatSessionMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StreamAiChat request
+	StreamAiChat(ctx context.Context, params *StreamAiChatParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetAIAutomationRun request
 	GetAIAutomationRun(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -96996,40 +93911,6 @@ type ClientInterface interface {
 
 	RotateAIAutomationWebhookSecretWithApplicationVndAPIPlusJSONBody(ctx context.Context, id string, triggerId string, body RotateAIAutomationWebhookSecretApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
-	// CreateAiChat request
-	CreateAiChat(ctx context.Context, params *CreateAiChatParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListAiChatSessions request
-	ListAiChatSessions(ctx context.Context, params *ListAiChatSessionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteAiChatSession request
-	DeleteAiChatSession(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateAiChatSessionWithBody request with any body
-	UpdateAiChatSessionWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	UpdateAiChatSessionWithApplicationVndAPIPlusJSONBody(ctx context.Context, id openapi_types.UUID, body UpdateAiChatSessionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListAiChatSessionMessages request
-	ListAiChatSessionMessages(ctx context.Context, sessionId openapi_types.UUID, params *ListAiChatSessionMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// StreamAiChat request
-	StreamAiChat(ctx context.Context, params *StreamAiChatParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListInvestigations request
-	ListInvestigations(ctx context.Context, params *ListInvestigationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateInvestigationWithBody request with any body
-	CreateInvestigationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	CreateInvestigationWithApplicationVndAPIPlusJSONBody(ctx context.Context, body CreateInvestigationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetInvestigation request
-	GetInvestigation(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CancelInvestigation request
-	CancelInvestigation(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
 	// ListAISkills request
 	ListAISkills(ctx context.Context, params *ListAISkillsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -97048,7 +93929,7 @@ type ClientInterface interface {
 	DeleteAISkill(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// GetAISkill request
-	GetAISkill(ctx context.Context, id string, params *GetAISkillParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+	GetAISkill(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// UpdateAISkillWithBody request with any body
 	UpdateAISkillWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -97059,49 +93940,6 @@ type ClientInterface interface {
 	PutAISkillWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	PutAISkillWithApplicationVndAPIPlusJSONBody(ctx context.Context, id string, body PutAISkillApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListAIInstructions request
-	ListAIInstructions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteAIInstruction request
-	DeleteAIInstruction(ctx context.Context, surface string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetAIInstruction request
-	GetAIInstruction(ctx context.Context, surface string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PatchAIInstructionWithBody request with any body
-	PatchAIInstructionWithBody(ctx context.Context, surface string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	PatchAIInstructionWithApplicationVndAPIPlusJSONBody(ctx context.Context, surface string, body PatchAIInstructionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateAIInstructionWithBody request with any body
-	UpdateAIInstructionWithBody(ctx context.Context, surface string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	UpdateAIInstructionWithApplicationVndAPIPlusJSONBody(ctx context.Context, surface string, body UpdateAIInstructionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListInvestigationRules request
-	ListInvestigationRules(ctx context.Context, params *ListInvestigationRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateInvestigationRuleWithBody request with any body
-	CreateInvestigationRuleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	CreateInvestigationRuleWithApplicationVndAPIPlusJSONBody(ctx context.Context, body CreateInvestigationRuleApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteInvestigationRule request
-	DeleteInvestigationRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetInvestigationRule request
-	GetInvestigationRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// PatchInvestigationRuleWithBody request with any body
-	PatchInvestigationRuleWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	PatchInvestigationRuleWithApplicationVndAPIPlusJSONBody(ctx context.Context, id openapi_types.UUID, body PatchInvestigationRuleApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateInvestigationRuleWithBody request with any body
-	UpdateInvestigationRuleWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	UpdateInvestigationRuleWithApplicationVndAPIPlusJSONBody(ctx context.Context, id openapi_types.UUID, body UpdateInvestigationRuleApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListAiToolCallEvents request
 	ListAiToolCallEvents(ctx context.Context, params *ListAiToolCallEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -97154,11 +93992,6 @@ type ClientInterface interface {
 	CreateAlertGroupWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	CreateAlertGroupWithApplicationVndAPIPlusJSONBody(ctx context.Context, body CreateAlertGroupApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateAlertGroupOrderWithBody request with any body
-	UpdateAlertGroupOrderWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBody(ctx context.Context, body UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteAlertGroup request
 	DeleteAlertGroup(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -97704,14 +94537,6 @@ type ClientInterface interface {
 	CreateEdgeConnectorActionWithBody(ctx context.Context, edgeConnectorId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	CreateEdgeConnectorActionWithApplicationVndAPIPlusJSONBody(ctx context.Context, edgeConnectorId string, body CreateEdgeConnectorActionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateEdgeConnectorActionRunWithBody request with any body
-	CreateEdgeConnectorActionRunWithBody(ctx context.Context, edgeConnectorId string, actionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	CreateEdgeConnectorActionRunWithApplicationVndAPIPlusJSONBody(ctx context.Context, edgeConnectorId string, actionId string, body CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetEdgeConnectorActionRun request
-	GetEdgeConnectorActionRun(ctx context.Context, edgeConnectorId string, actionId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// DeleteEdgeConnectorAction request
 	DeleteEdgeConnectorAction(ctx context.Context, edgeConnectorId string, id struct {
@@ -98429,6 +95254,23 @@ type ClientInterface interface {
 
 	CreateIncidentSubStatusWithApplicationVndAPIPlusJSONBody(ctx context.Context, incidentId string, body CreateIncidentSubStatusApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ListInvestigations request
+	ListInvestigations(ctx context.Context, params *ListInvestigationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CreateInvestigationWithBody request with any body
+	CreateInvestigationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	CreateInvestigationWithApplicationVndAPIPlusJSONBody(ctx context.Context, body CreateInvestigationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetInvestigation request
+	GetInvestigation(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// CancelInvestigation request
+	CancelInvestigation(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetInvestigationProgress request
+	GetInvestigationProgress(ctx context.Context, id openapi_types.UUID, params *GetInvestigationProgressParams, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// GetIpAllowlist request
 	GetIpAllowlist(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -98666,9 +95508,6 @@ type ClientInterface interface {
 	UpdateIncidentPostmortemWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	UpdateIncidentPostmortemWithApplicationVndAPIPlusJSONBody(ctx context.Context, id string, body UpdateIncidentPostmortemApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListIncidentPostMortemComments request
-	ListIncidentPostMortemComments(ctx context.Context, incidentPostMortemId string, params *ListIncidentPostMortemCommentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListPrivateAgents request
 	ListPrivateAgents(ctx context.Context, params *ListPrivateAgentsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -99021,25 +95860,6 @@ type ClientInterface interface {
 	UpdateIncidentStatusPageWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	UpdateIncidentStatusPageWithApplicationVndAPIPlusJSONBody(ctx context.Context, id string, body UpdateIncidentStatusPageApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// ListStatusPageSamlConfigurations request
-	ListStatusPageSamlConfigurations(ctx context.Context, params *ListStatusPageSamlConfigurationsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// CreateStatusPageSamlConfigurationWithBody request with any body
-	CreateStatusPageSamlConfigurationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	CreateStatusPageSamlConfigurationWithApplicationVndAPIPlusJSONBody(ctx context.Context, body CreateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// DeleteStatusPageSamlConfiguration request
-	DeleteStatusPageSamlConfiguration(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// GetStatusPageSamlConfiguration request
-	GetStatusPageSamlConfiguration(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	// UpdateStatusPageSamlConfigurationWithBody request with any body
-	UpdateStatusPageSamlConfigurationWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
-
-	UpdateStatusPageSamlConfigurationWithApplicationVndAPIPlusJSONBody(ctx context.Context, id string, body UpdateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	// ListStatusPages request
 	ListStatusPages(ctx context.Context, params *ListStatusPagesParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -99451,6 +96271,90 @@ func (c *Client) UpdateIncidentActionItemWithApplicationVndAPIPlusJSONBody(ctx c
 	return c.Client.Do(req)
 }
 
+func (c *Client) CreateAiChat(ctx context.Context, params *CreateAiChatParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateAiChatRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListAiChatSessions(ctx context.Context, params *ListAiChatSessionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAiChatSessionsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) DeleteAiChatSession(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDeleteAiChatSessionRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateAiChatSessionWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAiChatSessionRequestWithBody(c.Server, id, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) UpdateAiChatSessionWithApplicationVndAPIPlusJSONBody(ctx context.Context, id openapi_types.UUID, body UpdateAiChatSessionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewUpdateAiChatSessionRequestWithApplicationVndAPIPlusJSONBody(c.Server, id, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ListAiChatSessionMessages(ctx context.Context, sessionId openapi_types.UUID, params *ListAiChatSessionMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListAiChatSessionMessagesRequest(c.Server, sessionId, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) StreamAiChat(ctx context.Context, params *StreamAiChatParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStreamAiChatRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) GetAIAutomationRun(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetAIAutomationRunRequest(c.Server, id)
 	if err != nil {
@@ -99679,150 +96583,6 @@ func (c *Client) RotateAIAutomationWebhookSecretWithApplicationVndAPIPlusJSONBod
 	return c.Client.Do(req)
 }
 
-func (c *Client) CreateAiChat(ctx context.Context, params *CreateAiChatParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateAiChatRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) ListAiChatSessions(ctx context.Context, params *ListAiChatSessionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListAiChatSessionsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) DeleteAiChatSession(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAiChatSessionRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) UpdateAiChatSessionWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAiChatSessionRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) UpdateAiChatSessionWithApplicationVndAPIPlusJSONBody(ctx context.Context, id openapi_types.UUID, body UpdateAiChatSessionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAiChatSessionRequestWithApplicationVndAPIPlusJSONBody(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) ListAiChatSessionMessages(ctx context.Context, sessionId openapi_types.UUID, params *ListAiChatSessionMessagesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListAiChatSessionMessagesRequest(c.Server, sessionId, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) StreamAiChat(ctx context.Context, params *StreamAiChatParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewStreamAiChatRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) ListInvestigations(ctx context.Context, params *ListInvestigationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListInvestigationsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) CreateInvestigationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateInvestigationRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) CreateInvestigationWithApplicationVndAPIPlusJSONBody(ctx context.Context, body CreateInvestigationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateInvestigationRequestWithApplicationVndAPIPlusJSONBody(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) GetInvestigation(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetInvestigationRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) CancelInvestigation(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCancelInvestigationRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
 func (c *Client) ListAISkills(ctx context.Context, params *ListAISkillsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewListAISkillsRequest(c.Server, params)
 	if err != nil {
@@ -99895,8 +96655,8 @@ func (c *Client) DeleteAISkill(ctx context.Context, id string, reqEditors ...Req
 	return c.Client.Do(req)
 }
 
-func (c *Client) GetAISkill(ctx context.Context, id string, params *GetAISkillParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAISkillRequest(c.Server, id, params)
+func (c *Client) GetAISkill(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetAISkillRequest(c.Server, id)
 	if err != nil {
 		return nil, err
 	}
@@ -99945,198 +96705,6 @@ func (c *Client) PutAISkillWithBody(ctx context.Context, id string, contentType 
 
 func (c *Client) PutAISkillWithApplicationVndAPIPlusJSONBody(ctx context.Context, id string, body PutAISkillApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewPutAISkillRequestWithApplicationVndAPIPlusJSONBody(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) ListAIInstructions(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListAIInstructionsRequest(c.Server)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) DeleteAIInstruction(ctx context.Context, surface string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteAIInstructionRequest(c.Server, surface)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) GetAIInstruction(ctx context.Context, surface string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetAIInstructionRequest(c.Server, surface)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) PatchAIInstructionWithBody(ctx context.Context, surface string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchAIInstructionRequestWithBody(c.Server, surface, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) PatchAIInstructionWithApplicationVndAPIPlusJSONBody(ctx context.Context, surface string, body PatchAIInstructionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchAIInstructionRequestWithApplicationVndAPIPlusJSONBody(c.Server, surface, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) UpdateAIInstructionWithBody(ctx context.Context, surface string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAIInstructionRequestWithBody(c.Server, surface, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) UpdateAIInstructionWithApplicationVndAPIPlusJSONBody(ctx context.Context, surface string, body UpdateAIInstructionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAIInstructionRequestWithApplicationVndAPIPlusJSONBody(c.Server, surface, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) ListInvestigationRules(ctx context.Context, params *ListInvestigationRulesParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListInvestigationRulesRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) CreateInvestigationRuleWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateInvestigationRuleRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) CreateInvestigationRuleWithApplicationVndAPIPlusJSONBody(ctx context.Context, body CreateInvestigationRuleApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateInvestigationRuleRequestWithApplicationVndAPIPlusJSONBody(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) DeleteInvestigationRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteInvestigationRuleRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) GetInvestigationRule(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetInvestigationRuleRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) PatchInvestigationRuleWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchInvestigationRuleRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) PatchInvestigationRuleWithApplicationVndAPIPlusJSONBody(ctx context.Context, id openapi_types.UUID, body PatchInvestigationRuleApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewPatchInvestigationRuleRequestWithApplicationVndAPIPlusJSONBody(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) UpdateInvestigationRuleWithBody(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateInvestigationRuleRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) UpdateInvestigationRuleWithApplicationVndAPIPlusJSONBody(ctx context.Context, id openapi_types.UUID, body UpdateInvestigationRuleApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateInvestigationRuleRequestWithApplicationVndAPIPlusJSONBody(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -100365,30 +96933,6 @@ func (c *Client) CreateAlertGroupWithBody(ctx context.Context, contentType strin
 
 func (c *Client) CreateAlertGroupWithApplicationVndAPIPlusJSONBody(ctx context.Context, body CreateAlertGroupApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateAlertGroupRequestWithApplicationVndAPIPlusJSONBody(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) UpdateAlertGroupOrderWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAlertGroupOrderRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBody(ctx context.Context, body UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateAlertGroupOrderRequestWithApplicationVndAPIPlusJSONBody(c.Server, body)
 	if err != nil {
 		return nil, err
 	}
@@ -102801,42 +99345,6 @@ func (c *Client) CreateEdgeConnectorActionWithBody(ctx context.Context, edgeConn
 
 func (c *Client) CreateEdgeConnectorActionWithApplicationVndAPIPlusJSONBody(ctx context.Context, edgeConnectorId string, body CreateEdgeConnectorActionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewCreateEdgeConnectorActionRequestWithApplicationVndAPIPlusJSONBody(c.Server, edgeConnectorId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) CreateEdgeConnectorActionRunWithBody(ctx context.Context, edgeConnectorId string, actionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateEdgeConnectorActionRunRequestWithBody(c.Server, edgeConnectorId, actionId, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) CreateEdgeConnectorActionRunWithApplicationVndAPIPlusJSONBody(ctx context.Context, edgeConnectorId string, actionId string, body CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateEdgeConnectorActionRunRequestWithApplicationVndAPIPlusJSONBody(c.Server, edgeConnectorId, actionId, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) GetEdgeConnectorActionRun(ctx context.Context, edgeConnectorId string, actionId string, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetEdgeConnectorActionRunRequest(c.Server, edgeConnectorId, actionId, id)
 	if err != nil {
 		return nil, err
 	}
@@ -105999,6 +102507,78 @@ func (c *Client) CreateIncidentSubStatusWithApplicationVndAPIPlusJSONBody(ctx co
 	return c.Client.Do(req)
 }
 
+func (c *Client) ListInvestigations(ctx context.Context, params *ListInvestigationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewListInvestigationsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateInvestigationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateInvestigationRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CreateInvestigationWithApplicationVndAPIPlusJSONBody(ctx context.Context, body CreateInvestigationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCreateInvestigationRequestWithApplicationVndAPIPlusJSONBody(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetInvestigation(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetInvestigationRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) CancelInvestigation(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewCancelInvestigationRequest(c.Server, id)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetInvestigationProgress(ctx context.Context, id openapi_types.UUID, params *GetInvestigationProgressParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetInvestigationProgressRequest(c.Server, id, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 func (c *Client) GetIpAllowlist(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewGetIpAllowlistRequest(c.Server)
 	if err != nil {
@@ -107021,18 +103601,6 @@ func (c *Client) UpdateIncidentPostmortemWithBody(ctx context.Context, id string
 
 func (c *Client) UpdateIncidentPostmortemWithApplicationVndAPIPlusJSONBody(ctx context.Context, id string, body UpdateIncidentPostmortemApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateIncidentPostmortemRequestWithApplicationVndAPIPlusJSONBody(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) ListIncidentPostMortemComments(ctx context.Context, incidentPostMortemId string, params *ListIncidentPostMortemCommentsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListIncidentPostMortemCommentsRequest(c.Server, incidentPostMortemId, params)
 	if err != nil {
 		return nil, err
 	}
@@ -108581,90 +105149,6 @@ func (c *Client) UpdateIncidentStatusPageWithBody(ctx context.Context, id string
 
 func (c *Client) UpdateIncidentStatusPageWithApplicationVndAPIPlusJSONBody(ctx context.Context, id string, body UpdateIncidentStatusPageApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewUpdateIncidentStatusPageRequestWithApplicationVndAPIPlusJSONBody(c.Server, id, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) ListStatusPageSamlConfigurations(ctx context.Context, params *ListStatusPageSamlConfigurationsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewListStatusPageSamlConfigurationsRequest(c.Server, params)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) CreateStatusPageSamlConfigurationWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateStatusPageSamlConfigurationRequestWithBody(c.Server, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) CreateStatusPageSamlConfigurationWithApplicationVndAPIPlusJSONBody(ctx context.Context, body CreateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewCreateStatusPageSamlConfigurationRequestWithApplicationVndAPIPlusJSONBody(c.Server, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) DeleteStatusPageSamlConfiguration(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewDeleteStatusPageSamlConfigurationRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) GetStatusPageSamlConfiguration(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewGetStatusPageSamlConfigurationRequest(c.Server, id)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) UpdateStatusPageSamlConfigurationWithBody(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateStatusPageSamlConfigurationRequestWithBody(c.Server, id, contentType, body)
-	if err != nil {
-		return nil, err
-	}
-	req = req.WithContext(ctx)
-	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
-		return nil, err
-	}
-	return c.Client.Do(req)
-}
-
-func (c *Client) UpdateStatusPageSamlConfigurationWithApplicationVndAPIPlusJSONBody(ctx context.Context, id string, body UpdateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
-	req, err := NewUpdateStatusPageSamlConfigurationRequestWithApplicationVndAPIPlusJSONBody(c.Server, id, body)
 	if err != nil {
 		return nil, err
 	}
@@ -110800,839 +107284,6 @@ func NewUpdateIncidentActionItemRequestWithBody(server string, id string, conten
 	return req, nil
 }
 
-// NewGetAIAutomationRunRequest generates requests for GetAIAutomationRun
-func NewGetAIAutomationRunRequest(server string, id openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automation_runs/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListAIAutomationsRequest generates requests for ListAIAutomations
-func NewListAIAutomationsRequest(server string, params *ListAIAutomationsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.FilterSearch != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[search]", *params.FilterSearch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterEnabled != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[enabled]", *params.FilterEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterTriggerKind != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[trigger_kind]", *params.FilterTriggerKind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterEventName != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[event_name]", *params.FilterEventName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterCreatedAtGte != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[created_at][gte]", *params.FilterCreatedAtGte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterCreatedAtLte != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[created_at][lte]", *params.FilterCreatedAtLte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Sort != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateAIAutomationRequestWithApplicationVndAPIPlusJSONBody calls the generic CreateAIAutomation builder with application/vnd.api+json body
-func NewCreateAIAutomationRequestWithApplicationVndAPIPlusJSONBody(server string, body CreateAIAutomationApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateAIAutomationRequestWithBody(server, "application/vnd.api+json", bodyReader)
-}
-
-// NewCreateAIAutomationRequestWithBody generates requests for CreateAIAutomation with any type of body
-func NewCreateAIAutomationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListAIAutomationSlackChannelsRequest generates requests for ListAIAutomationSlackChannels
-func NewListAIAutomationSlackChannelsRequest(server string, params *ListAIAutomationSlackChannelsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations/slack_channels")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.FilterSearch != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[search]", *params.FilterSearch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PageNumber != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[number]", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PageSize != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListAIAutomationSlackUserGroupsRequest generates requests for ListAIAutomationSlackUserGroups
-func NewListAIAutomationSlackUserGroupsRequest(server string, params *ListAIAutomationSlackUserGroupsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations/slack_user_groups")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.FilterSearch != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[search]", *params.FilterSearch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PageNumber != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[number]", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PageSize != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListAIAutomationSlackUsersRequest generates requests for ListAIAutomationSlackUsers
-func NewListAIAutomationSlackUsersRequest(server string, params *ListAIAutomationSlackUsersParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations/slack_users")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.FilterSearch != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[search]", *params.FilterSearch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PageNumber != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[number]", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PageSize != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetAIAutomationTriggerOptionsRequest generates requests for GetAIAutomationTriggerOptions
-func NewGetAIAutomationTriggerOptionsRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations/trigger_options")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewListAIAutomationRunsRequest generates requests for ListAIAutomationRuns
-func NewListAIAutomationRunsRequest(server string, aiAutomationId openapi_types.UUID, params *ListAIAutomationRunsParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "ai_automation_id", aiAutomationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations/%s/runs", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.FilterStatus != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[status]", *params.FilterStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterTriggerKind != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[trigger_kind]", *params.FilterTriggerKind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterScanCursor != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[scan_cursor]", *params.FilterScanCursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterCreatedAtGte != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[created_at][gte]", *params.FilterCreatedAtGte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterCreatedAtLte != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[created_at][lte]", *params.FilterCreatedAtLte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewRunAIAutomationRequestWithApplicationVndAPIPlusJSONBody calls the generic RunAIAutomation builder with application/vnd.api+json body
-func NewRunAIAutomationRequestWithApplicationVndAPIPlusJSONBody(server string, aiAutomationId openapi_types.UUID, body RunAIAutomationApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewRunAIAutomationRequestWithBody(server, aiAutomationId, "application/vnd.api+json", bodyReader)
-}
-
-// NewRunAIAutomationRequestWithBody generates requests for RunAIAutomation with any type of body
-func NewRunAIAutomationRequestWithBody(server string, aiAutomationId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "ai_automation_id", aiAutomationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations/%s/runs", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteAIAutomationRequest generates requests for DeleteAIAutomation
-func NewDeleteAIAutomationRequest(server string, id openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetAIAutomationRequest generates requests for GetAIAutomation
-func NewGetAIAutomationRequest(server string, id openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUpdateAIAutomationRequestWithApplicationVndAPIPlusJSONBody calls the generic UpdateAIAutomation builder with application/vnd.api+json body
-func NewUpdateAIAutomationRequestWithApplicationVndAPIPlusJSONBody(server string, id openapi_types.UUID, body UpdateAIAutomationApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateAIAutomationRequestWithBody(server, id, "application/vnd.api+json", bodyReader)
-}
-
-// NewUpdateAIAutomationRequestWithBody generates requests for UpdateAIAutomation with any type of body
-func NewUpdateAIAutomationRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewPutAIAutomationRequestWithApplicationVndAPIPlusJSONBody calls the generic PutAIAutomation builder with application/vnd.api+json body
-func NewPutAIAutomationRequestWithApplicationVndAPIPlusJSONBody(server string, id openapi_types.UUID, body PutAIAutomationApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPutAIAutomationRequestWithBody(server, id, "application/vnd.api+json", bodyReader)
-}
-
-// NewPutAIAutomationRequestWithBody generates requests for PutAIAutomation with any type of body
-func NewPutAIAutomationRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewRotateAIAutomationWebhookSecretRequestWithApplicationVndAPIPlusJSONBody calls the generic RotateAIAutomationWebhookSecret builder with application/vnd.api+json body
-func NewRotateAIAutomationWebhookSecretRequestWithApplicationVndAPIPlusJSONBody(server string, id string, triggerId string, body RotateAIAutomationWebhookSecretApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewRotateAIAutomationWebhookSecretRequestWithBody(server, id, triggerId, "application/vnd.api+json", bodyReader)
-}
-
-// NewRotateAIAutomationWebhookSecretRequestWithBody generates requests for RotateAIAutomationWebhookSecret with any type of body
-func NewRotateAIAutomationWebhookSecretRequestWithBody(server string, id string, triggerId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "trigger_id", triggerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/automations/%s/triggers/%s/webhook_secret", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewCreateAiChatRequest generates requests for CreateAiChat
 func NewCreateAiChatRequest(server string, params *CreateAiChatParams) (*http.Request, error) {
 	var err error
@@ -112105,8 +107756,42 @@ func NewStreamAiChatRequest(server string, params *StreamAiChatParams) (*http.Re
 	return req, nil
 }
 
-// NewListInvestigationsRequest generates requests for ListInvestigations
-func NewListInvestigationsRequest(server string, params *ListInvestigationsParams) (*http.Request, error) {
+// NewGetAIAutomationRunRequest generates requests for GetAIAutomationRun
+func NewGetAIAutomationRunRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai_automation_runs/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListAIAutomationsRequest generates requests for ListAIAutomations
+func NewListAIAutomationsRequest(server string, params *ListAIAutomationsParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -112114,7 +107799,7 @@ func NewListInvestigationsRequest(server string, params *ListInvestigationsParam
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/investigations")
+	operationPath := fmt.Sprintf("/v1/ai_automations")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -112133,9 +107818,9 @@ func NewListInvestigationsRequest(server string, params *ListInvestigationsParam
 		// per the OpenAPI spec (e.g. "color=blue,black,brown").
 		var rawQueryFragments []string
 
-		if params.FilterAlertId != nil {
+		if params.FilterSearch != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[alert_id]", *params.FilterAlertId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[search]", *params.FilterSearch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -112145,9 +107830,9 @@ func NewListInvestigationsRequest(server string, params *ListInvestigationsParam
 
 		}
 
-		if params.FilterIncidentId != nil {
+		if params.FilterEnabled != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[incident_id]", *params.FilterIncidentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[enabled]", *params.FilterEnabled, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -112157,9 +107842,9 @@ func NewListInvestigationsRequest(server string, params *ListInvestigationsParam
 
 		}
 
-		if params.FilterStatus != nil {
+		if params.FilterTriggerKind != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[status]", *params.FilterStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[trigger_kind]", *params.FilterTriggerKind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -112169,9 +107854,139 @@ func NewListInvestigationsRequest(server string, params *ListInvestigationsParam
 
 		}
 
-		if params.FilterOutcome != nil {
+		if params.FilterEventName != nil {
 
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[outcome]", *params.FilterOutcome, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[event_name]", *params.FilterEventName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterCreatedAtGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[created_at][gte]", *params.FilterCreatedAtGte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterCreatedAtLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[created_at][lte]", *params.FilterCreatedAtLte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.Sort != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateAIAutomationRequestWithApplicationVndAPIPlusJSONBody calls the generic CreateAIAutomation builder with application/vnd.api+json body
+func NewCreateAIAutomationRequestWithApplicationVndAPIPlusJSONBody(server string, body CreateAIAutomationApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateAIAutomationRequestWithBody(server, "application/vnd.api+json", bodyReader)
+}
+
+// NewCreateAIAutomationRequestWithBody generates requests for CreateAIAutomation with any type of body
+func NewCreateAIAutomationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai_automations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListAIAutomationSlackChannelsRequest generates requests for ListAIAutomationSlackChannels
+func NewListAIAutomationSlackChannelsRequest(server string, params *ListAIAutomationSlackChannelsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai_automations/slack_channels")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.FilterSearch != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[search]", *params.FilterSearch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -112219,19 +108034,8 @@ func NewListInvestigationsRequest(server string, params *ListInvestigationsParam
 	return req, nil
 }
 
-// NewCreateInvestigationRequestWithApplicationVndAPIPlusJSONBody calls the generic CreateInvestigation builder with application/vnd.api+json body
-func NewCreateInvestigationRequestWithApplicationVndAPIPlusJSONBody(server string, body CreateInvestigationApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateInvestigationRequestWithBody(server, "application/vnd.api+json", bodyReader)
-}
-
-// NewCreateInvestigationRequestWithBody generates requests for CreateInvestigation with any type of body
-func NewCreateInvestigationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+// NewListAIAutomationSlackUserGroupsRequest generates requests for ListAIAutomationSlackUserGroups
+func NewListAIAutomationSlackUserGroupsRequest(server string, params *ListAIAutomationSlackUserGroupsParams) (*http.Request, error) {
 	var err error
 
 	serverURL, err := url.Parse(server)
@@ -112239,7 +108043,317 @@ func NewCreateInvestigationRequestWithBody(server string, contentType string, bo
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/investigations")
+	operationPath := fmt.Sprintf("/v1/ai_automations/slack_user_groups")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.FilterSearch != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[search]", *params.FilterSearch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[number]", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListAIAutomationSlackUsersRequest generates requests for ListAIAutomationSlackUsers
+func NewListAIAutomationSlackUsersRequest(server string, params *ListAIAutomationSlackUsersParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai_automations/slack_users")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.FilterSearch != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[search]", *params.FilterSearch, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[number]", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetAIAutomationTriggerOptionsRequest generates requests for GetAIAutomationTriggerOptions
+func NewGetAIAutomationTriggerOptionsRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai_automations/trigger_options")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewListAIAutomationRunsRequest generates requests for ListAIAutomationRuns
+func NewListAIAutomationRunsRequest(server string, aiAutomationId openapi_types.UUID, params *ListAIAutomationRunsParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "ai_automation_id", aiAutomationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai_automations/%s/runs", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.FilterStatus != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[status]", *params.FilterStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterTriggerKind != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[trigger_kind]", *params.FilterTriggerKind, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterScanCursor != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[scan_cursor]", *params.FilterScanCursor, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterCreatedAtGte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[created_at][gte]", *params.FilterCreatedAtGte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterCreatedAtLte != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[created_at][lte]", *params.FilterCreatedAtLte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "date-time"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewRunAIAutomationRequestWithApplicationVndAPIPlusJSONBody calls the generic RunAIAutomation builder with application/vnd.api+json body
+func NewRunAIAutomationRequestWithApplicationVndAPIPlusJSONBody(server string, aiAutomationId openapi_types.UUID, body RunAIAutomationApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRunAIAutomationRequestWithBody(server, aiAutomationId, "application/vnd.api+json", bodyReader)
+}
+
+// NewRunAIAutomationRequestWithBody generates requests for RunAIAutomation with any type of body
+func NewRunAIAutomationRequestWithBody(server string, aiAutomationId openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "ai_automation_id", aiAutomationId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai_automations/%s/runs", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -112259,8 +108373,8 @@ func NewCreateInvestigationRequestWithBody(server string, contentType string, bo
 	return req, nil
 }
 
-// NewGetInvestigationRequest generates requests for GetInvestigation
-func NewGetInvestigationRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+// NewDeleteAIAutomationRequest generates requests for DeleteAIAutomation
+func NewDeleteAIAutomationRequest(server string, id openapi_types.UUID) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -112275,7 +108389,41 @@ func NewGetInvestigationRequest(server string, id openapi_types.UUID) (*http.Req
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/investigations/%s", pathParam0)
+	operationPath := fmt.Sprintf("/v1/ai_automations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetAIAutomationRequest generates requests for GetAIAutomation
+func NewGetAIAutomationRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai_automations/%s", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -112293,8 +108441,19 @@ func NewGetInvestigationRequest(server string, id openapi_types.UUID) (*http.Req
 	return req, nil
 }
 
-// NewCancelInvestigationRequest generates requests for CancelInvestigation
-func NewCancelInvestigationRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+// NewUpdateAIAutomationRequestWithApplicationVndAPIPlusJSONBody calls the generic UpdateAIAutomation builder with application/vnd.api+json body
+func NewUpdateAIAutomationRequestWithApplicationVndAPIPlusJSONBody(server string, id openapi_types.UUID, body UpdateAIAutomationApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewUpdateAIAutomationRequestWithBody(server, id, "application/vnd.api+json", bodyReader)
+}
+
+// NewUpdateAIAutomationRequestWithBody generates requests for UpdateAIAutomation with any type of body
+func NewUpdateAIAutomationRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -112309,7 +108468,7 @@ func NewCancelInvestigationRequest(server string, id openapi_types.UUID) (*http.
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/investigations/%s/cancel", pathParam0)
+	operationPath := fmt.Sprintf("/v1/ai_automations/%s", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -112319,10 +108478,113 @@ func NewCancelInvestigationRequest(server string, id openapi_types.UUID) (*http.
 		return nil, err
 	}
 
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPutAIAutomationRequestWithApplicationVndAPIPlusJSONBody calls the generic PutAIAutomation builder with application/vnd.api+json body
+func NewPutAIAutomationRequestWithApplicationVndAPIPlusJSONBody(server string, id openapi_types.UUID, body PutAIAutomationApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutAIAutomationRequestWithBody(server, id, "application/vnd.api+json", bodyReader)
+}
+
+// NewPutAIAutomationRequestWithBody generates requests for PutAIAutomation with any type of body
+func NewPutAIAutomationRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai_automations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewRotateAIAutomationWebhookSecretRequestWithApplicationVndAPIPlusJSONBody calls the generic RotateAIAutomationWebhookSecret builder with application/vnd.api+json body
+func NewRotateAIAutomationWebhookSecretRequestWithApplicationVndAPIPlusJSONBody(server string, id string, triggerId string, body RotateAIAutomationWebhookSecretApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewRotateAIAutomationWebhookSecretRequestWithBody(server, id, triggerId, "application/vnd.api+json", bodyReader)
+}
+
+// NewRotateAIAutomationWebhookSecretRequestWithBody generates requests for RotateAIAutomationWebhookSecret with any type of body
+func NewRotateAIAutomationWebhookSecretRequestWithBody(server string, id string, triggerId string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	var pathParam1 string
+
+	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "trigger_id", triggerId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/ai_automations/%s/triggers/%s/webhook_secret", pathParam0, pathParam1)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
 
 	return req, nil
 }
@@ -112336,7 +108598,7 @@ func NewListAISkillsRequest(server string, params *ListAISkillsParams) (*http.Re
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/skills")
+	operationPath := fmt.Sprintf("/v1/ai_skills")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -112509,7 +108771,7 @@ func NewCreateAISkillRequestWithBody(server string, contentType string, body io.
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/skills")
+	operationPath := fmt.Sprintf("/v1/ai_skills")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -112545,7 +108807,7 @@ func NewListAISkillVersionsRequest(server string, aiSkillId string) (*http.Reque
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/skills/%s/versions", pathParam0)
+	operationPath := fmt.Sprintf("/v1/ai_skills/%s/versions", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -112586,7 +108848,7 @@ func NewGetAISkillVersionRequest(server string, aiSkillId string, version int) (
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/skills/%s/versions/%s", pathParam0, pathParam1)
+	operationPath := fmt.Sprintf("/v1/ai_skills/%s/versions/%s", pathParam0, pathParam1)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -112620,7 +108882,7 @@ func NewDeleteAISkillRequest(server string, id string) (*http.Request, error) {
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/skills/%s", pathParam0)
+	operationPath := fmt.Sprintf("/v1/ai_skills/%s", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -112639,7 +108901,7 @@ func NewDeleteAISkillRequest(server string, id string) (*http.Request, error) {
 }
 
 // NewGetAISkillRequest generates requests for GetAISkill
-func NewGetAISkillRequest(server string, id string, params *GetAISkillParams) (*http.Request, error) {
+func NewGetAISkillRequest(server string, id string) (*http.Request, error) {
 	var err error
 
 	var pathParam0 string
@@ -112654,7 +108916,7 @@ func NewGetAISkillRequest(server string, id string, params *GetAISkillParams) (*
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/skills/%s", pathParam0)
+	operationPath := fmt.Sprintf("/v1/ai_skills/%s", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -112662,33 +108924,6 @@ func NewGetAISkillRequest(server string, id string, params *GetAISkillParams) (*
 	queryURL, err := serverURL.Parse(operationPath)
 	if err != nil {
 		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.Load != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "load", *params.Load, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
 	}
 
 	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
@@ -112726,7 +108961,7 @@ func NewUpdateAISkillRequestWithBody(server string, id string, contentType strin
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/skills/%s", pathParam0)
+	operationPath := fmt.Sprintf("/v1/ai_skills/%s", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -112773,500 +109008,7 @@ func NewPutAISkillRequestWithBody(server string, id string, contentType string, 
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/skills/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListAIInstructionsRequest generates requests for ListAIInstructions
-func NewListAIInstructionsRequest(server string) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/sre/instructions")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewDeleteAIInstructionRequest generates requests for DeleteAIInstruction
-func NewDeleteAIInstructionRequest(server string, surface string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "surface", surface, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/sre/instructions/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetAIInstructionRequest generates requests for GetAIInstruction
-func NewGetAIInstructionRequest(server string, surface string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "surface", surface, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/sre/instructions/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewPatchAIInstructionRequestWithApplicationVndAPIPlusJSONBody calls the generic PatchAIInstruction builder with application/vnd.api+json body
-func NewPatchAIInstructionRequestWithApplicationVndAPIPlusJSONBody(server string, surface string, body PatchAIInstructionApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPatchAIInstructionRequestWithBody(server, surface, "application/vnd.api+json", bodyReader)
-}
-
-// NewPatchAIInstructionRequestWithBody generates requests for PatchAIInstruction with any type of body
-func NewPatchAIInstructionRequestWithBody(server string, surface string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "surface", surface, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/sre/instructions/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewUpdateAIInstructionRequestWithApplicationVndAPIPlusJSONBody calls the generic UpdateAIInstruction builder with application/vnd.api+json body
-func NewUpdateAIInstructionRequestWithApplicationVndAPIPlusJSONBody(server string, surface string, body UpdateAIInstructionApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateAIInstructionRequestWithBody(server, surface, "application/vnd.api+json", bodyReader)
-}
-
-// NewUpdateAIInstructionRequestWithBody generates requests for UpdateAIInstruction with any type of body
-func NewUpdateAIInstructionRequestWithBody(server string, surface string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "surface", surface, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/sre/instructions/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListInvestigationRulesRequest generates requests for ListInvestigationRules
-func NewListInvestigationRulesRequest(server string, params *ListInvestigationRulesParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/sre/investigation_rules")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.FilterName != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[name]", *params.FilterName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterStatus != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[status]", *params.FilterStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterResourceType != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[resource_type]", *params.FilterResourceType, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PageNumber != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[number]", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PageSize != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateInvestigationRuleRequestWithApplicationVndAPIPlusJSONBody calls the generic CreateInvestigationRule builder with application/vnd.api+json body
-func NewCreateInvestigationRuleRequestWithApplicationVndAPIPlusJSONBody(server string, body CreateInvestigationRuleApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateInvestigationRuleRequestWithBody(server, "application/vnd.api+json", bodyReader)
-}
-
-// NewCreateInvestigationRuleRequestWithBody generates requests for CreateInvestigationRule with any type of body
-func NewCreateInvestigationRuleRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/sre/investigation_rules")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteInvestigationRuleRequest generates requests for DeleteInvestigationRule
-func NewDeleteInvestigationRuleRequest(server string, id openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/sre/investigation_rules/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetInvestigationRuleRequest generates requests for GetInvestigationRule
-func NewGetInvestigationRuleRequest(server string, id openapi_types.UUID) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/sre/investigation_rules/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewPatchInvestigationRuleRequestWithApplicationVndAPIPlusJSONBody calls the generic PatchInvestigationRule builder with application/vnd.api+json body
-func NewPatchInvestigationRuleRequestWithApplicationVndAPIPlusJSONBody(server string, id openapi_types.UUID, body PatchInvestigationRuleApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewPatchInvestigationRuleRequestWithBody(server, id, "application/vnd.api+json", bodyReader)
-}
-
-// NewPatchInvestigationRuleRequestWithBody generates requests for PatchInvestigationRule with any type of body
-func NewPatchInvestigationRuleRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/sre/investigation_rules/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPatch, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewUpdateInvestigationRuleRequestWithApplicationVndAPIPlusJSONBody calls the generic UpdateInvestigationRule builder with application/vnd.api+json body
-func NewUpdateInvestigationRuleRequestWithApplicationVndAPIPlusJSONBody(server string, id openapi_types.UUID, body UpdateInvestigationRuleApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateInvestigationRuleRequestWithBody(server, id, "application/vnd.api+json", bodyReader)
-}
-
-// NewUpdateInvestigationRuleRequestWithBody generates requests for UpdateInvestigationRule with any type of body
-func NewUpdateInvestigationRuleRequestWithBody(server string, id openapi_types.UUID, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/ai/sre/investigation_rules/%s", pathParam0)
+	operationPath := fmt.Sprintf("/v1/ai_skills/%s", pathParam0)
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -113295,7 +109037,7 @@ func NewListAiToolCallEventsRequest(server string, params *ListAiToolCallEventsP
 		return nil, err
 	}
 
-	operationPath := fmt.Sprintf("/v1/ai/tool_call_events")
+	operationPath := fmt.Sprintf("/v1/ai_tool_call_events")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -114257,42 +109999,6 @@ func NewListAlertGroupsRequest(server string, params *ListAlertGroupsParams) (*h
 
 		}
 
-		if params.PageNumber != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[number]", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PageSize != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Sort != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
 		if params.FilterSlugEq != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[slug][eq]", *params.FilterSlugEq, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -114434,46 +110140,6 @@ func NewCreateAlertGroupRequestWithBody(server string, contentType string, body 
 	}
 
 	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewUpdateAlertGroupOrderRequestWithApplicationVndAPIPlusJSONBody calls the generic UpdateAlertGroupOrder builder with application/vnd.api+json body
-func NewUpdateAlertGroupOrderRequestWithApplicationVndAPIPlusJSONBody(server string, body UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateAlertGroupOrderRequestWithBody(server, "application/vnd.api+json", bodyReader)
-}
-
-// NewUpdateAlertGroupOrderRequestWithBody generates requests for UpdateAlertGroupOrder with any type of body
-func NewUpdateAlertGroupOrderRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/alert_groups/order")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
 	if err != nil {
 		return nil, err
 	}
@@ -116211,18 +111877,6 @@ func NewListAlertsRequest(server string, params *ListAlertsParams) (*http.Reques
 		if params.FilterLabels != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[labels]", *params.FilterLabels, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterAlertFields != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("deepObject", true, "filter[alert_fields]", *params.FilterAlertFields, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "object", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -125107,108 +120761,6 @@ func NewCreateEdgeConnectorActionRequestWithBody(server string, edgeConnectorId 
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewCreateEdgeConnectorActionRunRequestWithApplicationVndAPIPlusJSONBody calls the generic CreateEdgeConnectorActionRun builder with application/vnd.api+json body
-func NewCreateEdgeConnectorActionRunRequestWithApplicationVndAPIPlusJSONBody(server string, edgeConnectorId string, actionId string, body CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateEdgeConnectorActionRunRequestWithBody(server, edgeConnectorId, actionId, "application/vnd.api+json", bodyReader)
-}
-
-// NewCreateEdgeConnectorActionRunRequestWithBody generates requests for CreateEdgeConnectorActionRun with any type of body
-func NewCreateEdgeConnectorActionRunRequestWithBody(server string, edgeConnectorId string, actionId string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "edge_connector_id", edgeConnectorId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "action_id", actionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/edge_connectors/%s/actions/%s/runs", pathParam0, pathParam1)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewGetEdgeConnectorActionRunRequest generates requests for GetEdgeConnectorActionRun
-func NewGetEdgeConnectorActionRunRequest(server string, edgeConnectorId string, actionId string, id string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "edge_connector_id", edgeConnectorId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam1 string
-
-	pathParam1, err = runtime.StyleParamWithOptions("simple", false, "action_id", actionId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	var pathParam2 string
-
-	pathParam2, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/edge_connectors/%s/actions/%s/runs/%s", pathParam0, pathParam1, pathParam2)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -138219,30 +133771,6 @@ func NewCreateMeetingRecordingRequest(server string, incidentId string, params *
 
 		}
 
-		if params.MeetingUrl != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "meeting_url", *params.MeetingUrl, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Title != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "title", *params.Title, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
 		if encoded := queryValues.Encode(); encoded != "" {
 			rawQueryFragments = append(rawQueryFragments, encoded)
 		}
@@ -138366,18 +133894,6 @@ func NewListIncidentStatusPagesRequest(server string, incidentId string, params 
 		if params.PageSize != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Sort != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -138648,6 +134164,289 @@ func NewCreateIncidentSubStatusRequestWithBody(server string, incidentId string,
 	}
 
 	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewListInvestigationsRequest generates requests for ListInvestigations
+func NewListInvestigationsRequest(server string, params *ListInvestigationsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/investigations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.FilterAlertId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[alert_id]", *params.FilterAlertId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterIncidentId != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[incident_id]", *params.FilterIncidentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: "uuid"}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterStatus != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[status]", *params.FilterStatus, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.FilterOutcome != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[outcome]", *params.FilterOutcome, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageNumber != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[number]", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if params.PageSize != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCreateInvestigationRequestWithApplicationVndAPIPlusJSONBody calls the generic CreateInvestigation builder with application/vnd.api+json body
+func NewCreateInvestigationRequestWithApplicationVndAPIPlusJSONBody(server string, body CreateInvestigationApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewCreateInvestigationRequestWithBody(server, "application/vnd.api+json", bodyReader)
+}
+
+// NewCreateInvestigationRequestWithBody generates requests for CreateInvestigation with any type of body
+func NewCreateInvestigationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/investigations")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewGetInvestigationRequest generates requests for GetInvestigation
+func NewGetInvestigationRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/investigations/%s", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewCancelInvestigationRequest generates requests for CancelInvestigation
+func NewCancelInvestigationRequest(server string, id openapi_types.UUID) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/investigations/%s/cancel", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest(http.MethodPost, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetInvestigationProgressRequest generates requests for GetInvestigationProgress
+func NewGetInvestigationProgressRequest(server string, id openapi_types.UUID, params *GetInvestigationProgressParams) (*http.Request, error) {
+	var err error
+
+	var pathParam0 string
+
+	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: "uuid"})
+	if err != nil {
+		return nil, err
+	}
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/v1/investigations/%s/progress", pathParam0)
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+		// queryValues collects non-styled parameters (passthrough, JSON)
+		// that are safe to round-trip through url.Values.Encode().
+		queryValues := queryURL.Query()
+		// rawQueryFragments collects pre-encoded query fragments from
+		// styled parameters, preserving literal commas as delimiters
+		// per the OpenAPI spec (e.g. "color=blue,black,brown").
+		var rawQueryFragments []string
+
+		if params.After != nil {
+
+			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "after", *params.After, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
+				return nil, err
+			} else {
+				for _, qp := range strings.Split(queryFrag, "&") {
+					rawQueryFragments = append(rawQueryFragments, qp)
+				}
+			}
+
+		}
+
+		if encoded := queryValues.Encode(); encoded != "" {
+			rawQueryFragments = append(rawQueryFragments, encoded)
+		}
+		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
+	}
+
+	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
 
 	return req, nil
 }
@@ -142123,18 +137922,6 @@ func NewListIncidentPostMortemsRequest(server string, params *ListIncidentPostMo
 
 		}
 
-		if params.FilterIncidentId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[incident_id]", *params.FilterIncidentId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
 		if params.FilterTypes != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[types]", *params.FilterTypes, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
@@ -142574,79 +138361,6 @@ func NewUpdateIncidentPostmortemRequestWithBody(server string, id string, conten
 	}
 
 	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewListIncidentPostMortemCommentsRequest generates requests for ListIncidentPostMortemComments
-func NewListIncidentPostMortemCommentsRequest(server string, incidentPostMortemId string, params *ListIncidentPostMortemCommentsParams) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "incident_post_mortem_id", incidentPostMortemId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/post_mortems/%s/comments", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.PageNumber != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[number]", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PageSize != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
 
 	return req, nil
 }
@@ -149210,251 +144924,6 @@ func NewUpdateIncidentStatusPageRequestWithBody(server string, id string, conten
 	return req, nil
 }
 
-// NewListStatusPageSamlConfigurationsRequest generates requests for ListStatusPageSamlConfigurations
-func NewListStatusPageSamlConfigurationsRequest(server string, params *ListStatusPageSamlConfigurationsParams) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/status-page-saml-configurations")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	if params != nil {
-		// queryValues collects non-styled parameters (passthrough, JSON)
-		// that are safe to round-trip through url.Values.Encode().
-		queryValues := queryURL.Query()
-		// rawQueryFragments collects pre-encoded query fragments from
-		// styled parameters, preserving literal commas as delimiters
-		// per the OpenAPI spec (e.g. "color=blue,black,brown").
-		var rawQueryFragments []string
-
-		if params.PageNumber != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[number]", *params.PageNumber, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.PageSize != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "page[size]", *params.PageSize, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "integer", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterName != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[name]", *params.FilterName, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.Sort != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "sort", *params.Sort, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if encoded := queryValues.Encode(); encoded != "" {
-			rawQueryFragments = append(rawQueryFragments, encoded)
-		}
-		queryURL.RawQuery = strings.Join(rawQueryFragments, "&")
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewCreateStatusPageSamlConfigurationRequestWithApplicationVndAPIPlusJSONBody calls the generic CreateStatusPageSamlConfiguration builder with application/vnd.api+json body
-func NewCreateStatusPageSamlConfigurationRequestWithApplicationVndAPIPlusJSONBody(server string, body CreateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewCreateStatusPageSamlConfigurationRequestWithBody(server, "application/vnd.api+json", bodyReader)
-}
-
-// NewCreateStatusPageSamlConfigurationRequestWithBody generates requests for CreateStatusPageSamlConfiguration with any type of body
-func NewCreateStatusPageSamlConfigurationRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/status-page-saml-configurations")
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPost, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
-// NewDeleteStatusPageSamlConfigurationRequest generates requests for DeleteStatusPageSamlConfiguration
-func NewDeleteStatusPageSamlConfigurationRequest(server string, id string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/status-page-saml-configurations/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodDelete, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewGetStatusPageSamlConfigurationRequest generates requests for GetStatusPageSamlConfiguration
-func NewGetStatusPageSamlConfigurationRequest(server string, id string) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/status-page-saml-configurations/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodGet, queryURL.String(), nil)
-	if err != nil {
-		return nil, err
-	}
-
-	return req, nil
-}
-
-// NewUpdateStatusPageSamlConfigurationRequestWithApplicationVndAPIPlusJSONBody calls the generic UpdateStatusPageSamlConfiguration builder with application/vnd.api+json body
-func NewUpdateStatusPageSamlConfigurationRequestWithApplicationVndAPIPlusJSONBody(server string, id string, body UpdateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody) (*http.Request, error) {
-	var bodyReader io.Reader
-	buf, err := json.Marshal(body)
-	if err != nil {
-		return nil, err
-	}
-	bodyReader = bytes.NewReader(buf)
-	return NewUpdateStatusPageSamlConfigurationRequestWithBody(server, id, "application/vnd.api+json", bodyReader)
-}
-
-// NewUpdateStatusPageSamlConfigurationRequestWithBody generates requests for UpdateStatusPageSamlConfiguration with any type of body
-func NewUpdateStatusPageSamlConfigurationRequestWithBody(server string, id string, contentType string, body io.Reader) (*http.Request, error) {
-	var err error
-
-	var pathParam0 string
-
-	pathParam0, err = runtime.StyleParamWithOptions("simple", false, "id", id, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationPath, Type: "string", Format: ""})
-	if err != nil {
-		return nil, err
-	}
-
-	serverURL, err := url.Parse(server)
-	if err != nil {
-		return nil, err
-	}
-
-	operationPath := fmt.Sprintf("/v1/status-page-saml-configurations/%s", pathParam0)
-	if operationPath[0] == '/' {
-		operationPath = "." + operationPath
-	}
-
-	queryURL, err := serverURL.Parse(operationPath)
-	if err != nil {
-		return nil, err
-	}
-
-	req, err := http.NewRequest(http.MethodPut, queryURL.String(), body)
-	if err != nil {
-		return nil, err
-	}
-
-	req.Header.Add("Content-Type", contentType)
-
-	return req, nil
-}
-
 // NewListStatusPagesRequest generates requests for ListStatusPages
 func NewListStatusPagesRequest(server string, params *ListStatusPagesParams) (*http.Request, error) {
 	var err error
@@ -152370,42 +147839,6 @@ func NewListUsersRequest(server string, params *ListUsersParams) (*http.Request,
 		if params.FilterCreatedAtLte != nil {
 
 			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[created_at][lte]", *params.FilterCreatedAtLte, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterScimManaged != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[scim_managed]", *params.FilterScimManaged, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "boolean", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterRoleId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[role_id]", *params.FilterRoleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
-				return nil, err
-			} else {
-				for _, qp := range strings.Split(queryFrag, "&") {
-					rawQueryFragments = append(rawQueryFragments, qp)
-				}
-			}
-
-		}
-
-		if params.FilterOnCallRoleId != nil {
-
-			if queryFrag, err := runtime.StyleParamWithOptions("form", true, "filter[on_call_role_id]", *params.FilterOnCallRoleId, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationQuery, Type: "string", Format: ""}); err != nil {
 				return nil, err
 			} else {
 				for _, qp := range strings.Split(queryFrag, "&") {
@@ -155801,6 +151234,26 @@ type ClientWithResponsesInterface interface {
 
 	UpdateIncidentActionItemWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id string, body UpdateIncidentActionItemApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateIncidentActionItemResponse, error)
 
+	// CreateAiChatWithResponse request
+	CreateAiChatWithResponse(ctx context.Context, params *CreateAiChatParams, reqEditors ...RequestEditorFn) (*CreateAiChatResponse, error)
+
+	// ListAiChatSessionsWithResponse request
+	ListAiChatSessionsWithResponse(ctx context.Context, params *ListAiChatSessionsParams, reqEditors ...RequestEditorFn) (*ListAiChatSessionsResponse, error)
+
+	// DeleteAiChatSessionWithResponse request
+	DeleteAiChatSessionWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteAiChatSessionResponse, error)
+
+	// UpdateAiChatSessionWithBodyWithResponse request with any body
+	UpdateAiChatSessionWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAiChatSessionResponse, error)
+
+	UpdateAiChatSessionWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateAiChatSessionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiChatSessionResponse, error)
+
+	// ListAiChatSessionMessagesWithResponse request
+	ListAiChatSessionMessagesWithResponse(ctx context.Context, sessionId openapi_types.UUID, params *ListAiChatSessionMessagesParams, reqEditors ...RequestEditorFn) (*ListAiChatSessionMessagesResponse, error)
+
+	// StreamAiChatWithResponse request
+	StreamAiChatWithResponse(ctx context.Context, params *StreamAiChatParams, reqEditors ...RequestEditorFn) (*StreamAiChatResponse, error)
+
 	// GetAIAutomationRunWithResponse request
 	GetAIAutomationRunWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetAIAutomationRunResponse, error)
 
@@ -155853,40 +151306,6 @@ type ClientWithResponsesInterface interface {
 
 	RotateAIAutomationWebhookSecretWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id string, triggerId string, body RotateAIAutomationWebhookSecretApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*RotateAIAutomationWebhookSecretResponse, error)
 
-	// CreateAiChatWithResponse request
-	CreateAiChatWithResponse(ctx context.Context, params *CreateAiChatParams, reqEditors ...RequestEditorFn) (*CreateAiChatResponse, error)
-
-	// ListAiChatSessionsWithResponse request
-	ListAiChatSessionsWithResponse(ctx context.Context, params *ListAiChatSessionsParams, reqEditors ...RequestEditorFn) (*ListAiChatSessionsResponse, error)
-
-	// DeleteAiChatSessionWithResponse request
-	DeleteAiChatSessionWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteAiChatSessionResponse, error)
-
-	// UpdateAiChatSessionWithBodyWithResponse request with any body
-	UpdateAiChatSessionWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAiChatSessionResponse, error)
-
-	UpdateAiChatSessionWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateAiChatSessionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiChatSessionResponse, error)
-
-	// ListAiChatSessionMessagesWithResponse request
-	ListAiChatSessionMessagesWithResponse(ctx context.Context, sessionId openapi_types.UUID, params *ListAiChatSessionMessagesParams, reqEditors ...RequestEditorFn) (*ListAiChatSessionMessagesResponse, error)
-
-	// StreamAiChatWithResponse request
-	StreamAiChatWithResponse(ctx context.Context, params *StreamAiChatParams, reqEditors ...RequestEditorFn) (*StreamAiChatResponse, error)
-
-	// ListInvestigationsWithResponse request
-	ListInvestigationsWithResponse(ctx context.Context, params *ListInvestigationsParams, reqEditors ...RequestEditorFn) (*ListInvestigationsResponse, error)
-
-	// CreateInvestigationWithBodyWithResponse request with any body
-	CreateInvestigationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateInvestigationResponse, error)
-
-	CreateInvestigationWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body CreateInvestigationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInvestigationResponse, error)
-
-	// GetInvestigationWithResponse request
-	GetInvestigationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetInvestigationResponse, error)
-
-	// CancelInvestigationWithResponse request
-	CancelInvestigationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*CancelInvestigationResponse, error)
-
 	// ListAISkillsWithResponse request
 	ListAISkillsWithResponse(ctx context.Context, params *ListAISkillsParams, reqEditors ...RequestEditorFn) (*ListAISkillsResponse, error)
 
@@ -155905,7 +151324,7 @@ type ClientWithResponsesInterface interface {
 	DeleteAISkillWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteAISkillResponse, error)
 
 	// GetAISkillWithResponse request
-	GetAISkillWithResponse(ctx context.Context, id string, params *GetAISkillParams, reqEditors ...RequestEditorFn) (*GetAISkillResponse, error)
+	GetAISkillWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetAISkillResponse, error)
 
 	// UpdateAISkillWithBodyWithResponse request with any body
 	UpdateAISkillWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAISkillResponse, error)
@@ -155916,49 +151335,6 @@ type ClientWithResponsesInterface interface {
 	PutAISkillWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutAISkillResponse, error)
 
 	PutAISkillWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id string, body PutAISkillApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*PutAISkillResponse, error)
-
-	// ListAIInstructionsWithResponse request
-	ListAIInstructionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListAIInstructionsResponse, error)
-
-	// DeleteAIInstructionWithResponse request
-	DeleteAIInstructionWithResponse(ctx context.Context, surface string, reqEditors ...RequestEditorFn) (*DeleteAIInstructionResponse, error)
-
-	// GetAIInstructionWithResponse request
-	GetAIInstructionWithResponse(ctx context.Context, surface string, reqEditors ...RequestEditorFn) (*GetAIInstructionResponse, error)
-
-	// PatchAIInstructionWithBodyWithResponse request with any body
-	PatchAIInstructionWithBodyWithResponse(ctx context.Context, surface string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchAIInstructionResponse, error)
-
-	PatchAIInstructionWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, surface string, body PatchAIInstructionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchAIInstructionResponse, error)
-
-	// UpdateAIInstructionWithBodyWithResponse request with any body
-	UpdateAIInstructionWithBodyWithResponse(ctx context.Context, surface string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAIInstructionResponse, error)
-
-	UpdateAIInstructionWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, surface string, body UpdateAIInstructionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAIInstructionResponse, error)
-
-	// ListInvestigationRulesWithResponse request
-	ListInvestigationRulesWithResponse(ctx context.Context, params *ListInvestigationRulesParams, reqEditors ...RequestEditorFn) (*ListInvestigationRulesResponse, error)
-
-	// CreateInvestigationRuleWithBodyWithResponse request with any body
-	CreateInvestigationRuleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateInvestigationRuleResponse, error)
-
-	CreateInvestigationRuleWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body CreateInvestigationRuleApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInvestigationRuleResponse, error)
-
-	// DeleteInvestigationRuleWithResponse request
-	DeleteInvestigationRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteInvestigationRuleResponse, error)
-
-	// GetInvestigationRuleWithResponse request
-	GetInvestigationRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetInvestigationRuleResponse, error)
-
-	// PatchInvestigationRuleWithBodyWithResponse request with any body
-	PatchInvestigationRuleWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchInvestigationRuleResponse, error)
-
-	PatchInvestigationRuleWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id openapi_types.UUID, body PatchInvestigationRuleApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchInvestigationRuleResponse, error)
-
-	// UpdateInvestigationRuleWithBodyWithResponse request with any body
-	UpdateInvestigationRuleWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateInvestigationRuleResponse, error)
-
-	UpdateInvestigationRuleWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateInvestigationRuleApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateInvestigationRuleResponse, error)
 
 	// ListAiToolCallEventsWithResponse request
 	ListAiToolCallEventsWithResponse(ctx context.Context, params *ListAiToolCallEventsParams, reqEditors ...RequestEditorFn) (*ListAiToolCallEventsResponse, error)
@@ -156011,11 +151387,6 @@ type ClientWithResponsesInterface interface {
 	CreateAlertGroupWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateAlertGroupResponse, error)
 
 	CreateAlertGroupWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body CreateAlertGroupApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateAlertGroupResponse, error)
-
-	// UpdateAlertGroupOrderWithBodyWithResponse request with any body
-	UpdateAlertGroupOrderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAlertGroupOrderResponse, error)
-
-	UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAlertGroupOrderResponse, error)
 
 	// DeleteAlertGroupWithResponse request
 	DeleteAlertGroupWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteAlertGroupResponse, error)
@@ -156561,14 +151932,6 @@ type ClientWithResponsesInterface interface {
 	CreateEdgeConnectorActionWithBodyWithResponse(ctx context.Context, edgeConnectorId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateEdgeConnectorActionResponse, error)
 
 	CreateEdgeConnectorActionWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, edgeConnectorId string, body CreateEdgeConnectorActionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateEdgeConnectorActionResponse, error)
-
-	// CreateEdgeConnectorActionRunWithBodyWithResponse request with any body
-	CreateEdgeConnectorActionRunWithBodyWithResponse(ctx context.Context, edgeConnectorId string, actionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateEdgeConnectorActionRunResponse, error)
-
-	CreateEdgeConnectorActionRunWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, edgeConnectorId string, actionId string, body CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateEdgeConnectorActionRunResponse, error)
-
-	// GetEdgeConnectorActionRunWithResponse request
-	GetEdgeConnectorActionRunWithResponse(ctx context.Context, edgeConnectorId string, actionId string, id string, reqEditors ...RequestEditorFn) (*GetEdgeConnectorActionRunResponse, error)
 
 	// DeleteEdgeConnectorActionWithResponse request
 	DeleteEdgeConnectorActionWithResponse(ctx context.Context, edgeConnectorId string, id struct {
@@ -157286,6 +152649,23 @@ type ClientWithResponsesInterface interface {
 
 	CreateIncidentSubStatusWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, incidentId string, body CreateIncidentSubStatusApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateIncidentSubStatusResponse, error)
 
+	// ListInvestigationsWithResponse request
+	ListInvestigationsWithResponse(ctx context.Context, params *ListInvestigationsParams, reqEditors ...RequestEditorFn) (*ListInvestigationsResponse, error)
+
+	// CreateInvestigationWithBodyWithResponse request with any body
+	CreateInvestigationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateInvestigationResponse, error)
+
+	CreateInvestigationWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body CreateInvestigationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInvestigationResponse, error)
+
+	// GetInvestigationWithResponse request
+	GetInvestigationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetInvestigationResponse, error)
+
+	// CancelInvestigationWithResponse request
+	CancelInvestigationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*CancelInvestigationResponse, error)
+
+	// GetInvestigationProgressWithResponse request
+	GetInvestigationProgressWithResponse(ctx context.Context, id openapi_types.UUID, params *GetInvestigationProgressParams, reqEditors ...RequestEditorFn) (*GetInvestigationProgressResponse, error)
+
 	// GetIpAllowlistWithResponse request
 	GetIpAllowlistWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetIpAllowlistResponse, error)
 
@@ -157523,9 +152903,6 @@ type ClientWithResponsesInterface interface {
 	UpdateIncidentPostmortemWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateIncidentPostmortemResponse, error)
 
 	UpdateIncidentPostmortemWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id string, body UpdateIncidentPostmortemApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateIncidentPostmortemResponse, error)
-
-	// ListIncidentPostMortemCommentsWithResponse request
-	ListIncidentPostMortemCommentsWithResponse(ctx context.Context, incidentPostMortemId string, params *ListIncidentPostMortemCommentsParams, reqEditors ...RequestEditorFn) (*ListIncidentPostMortemCommentsResponse, error)
 
 	// ListPrivateAgentsWithResponse request
 	ListPrivateAgentsWithResponse(ctx context.Context, params *ListPrivateAgentsParams, reqEditors ...RequestEditorFn) (*ListPrivateAgentsResponse, error)
@@ -157878,25 +153255,6 @@ type ClientWithResponsesInterface interface {
 	UpdateIncidentStatusPageWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateIncidentStatusPageResponse, error)
 
 	UpdateIncidentStatusPageWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id string, body UpdateIncidentStatusPageApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateIncidentStatusPageResponse, error)
-
-	// ListStatusPageSamlConfigurationsWithResponse request
-	ListStatusPageSamlConfigurationsWithResponse(ctx context.Context, params *ListStatusPageSamlConfigurationsParams, reqEditors ...RequestEditorFn) (*ListStatusPageSamlConfigurationsResponse, error)
-
-	// CreateStatusPageSamlConfigurationWithBodyWithResponse request with any body
-	CreateStatusPageSamlConfigurationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateStatusPageSamlConfigurationResponse, error)
-
-	CreateStatusPageSamlConfigurationWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body CreateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateStatusPageSamlConfigurationResponse, error)
-
-	// DeleteStatusPageSamlConfigurationWithResponse request
-	DeleteStatusPageSamlConfigurationWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteStatusPageSamlConfigurationResponse, error)
-
-	// GetStatusPageSamlConfigurationWithResponse request
-	GetStatusPageSamlConfigurationWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetStatusPageSamlConfigurationResponse, error)
-
-	// UpdateStatusPageSamlConfigurationWithBodyWithResponse request with any body
-	UpdateStatusPageSamlConfigurationWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateStatusPageSamlConfigurationResponse, error)
-
-	UpdateStatusPageSamlConfigurationWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id string, body UpdateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateStatusPageSamlConfigurationResponse, error)
 
 	// ListStatusPagesWithResponse request
 	ListStatusPagesWithResponse(ctx context.Context, params *ListStatusPagesParams, reqEditors ...RequestEditorFn) (*ListStatusPagesResponse, error)
@@ -158372,6 +153730,194 @@ func (r UpdateIncidentActionItemResponse) ContentType() string {
 	return ""
 }
 
+type CreateAiChatResponse struct {
+	Body                     []byte
+	HTTPResponse             *http.Response
+	ApplicationvndApiJSON200 *AiChatResponse
+	ApplicationvndApiJSON403 *AiChatErrorResponse
+	ApplicationvndApiJSON404 *AiChatErrorResponse
+	ApplicationvndApiJSON422 *AiChatErrorResponse
+	ApplicationvndApiJSON429 *AiChatErrorResponse
+	ApplicationvndApiJSON500 *AiChatErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateAiChatResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateAiChatResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateAiChatResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAiChatSessionsResponse struct {
+	Body                     []byte
+	HTTPResponse             *http.Response
+	ApplicationvndApiJSON200 *AiChatSessionList
+	ApplicationvndApiJSON403 *AiChatErrorResponse
+	ApplicationvndApiJSON422 *AiChatErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAiChatSessionsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAiChatSessionsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAiChatSessionsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type DeleteAiChatSessionResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r DeleteAiChatSessionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DeleteAiChatSessionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r DeleteAiChatSessionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type UpdateAiChatSessionResponse struct {
+	Body                     []byte
+	HTTPResponse             *http.Response
+	ApplicationvndApiJSON200 *AiChatSessionTitle
+	ApplicationvndApiJSON403 *AiChatErrorResponse
+	ApplicationvndApiJSON404 *AiChatErrorResponse
+	ApplicationvndApiJSON422 *AiChatErrorResponse
+}
+
+// Status returns HTTPResponse.Status
+func (r UpdateAiChatSessionResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r UpdateAiChatSessionResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r UpdateAiChatSessionResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type ListAiChatSessionMessagesResponse struct {
+	Body                     []byte
+	HTTPResponse             *http.Response
+	ApplicationvndApiJSON200 *AiChatSessionMessageList
+}
+
+// Status returns HTTPResponse.Status
+func (r ListAiChatSessionMessagesResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListAiChatSessionMessagesResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListAiChatSessionMessagesResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type StreamAiChatResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r StreamAiChatResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StreamAiChatResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r StreamAiChatResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetAIAutomationRunResponse struct {
 	Body                     []byte
 	HTTPResponse             *http.Response
@@ -158815,324 +154361,6 @@ func (r RotateAIAutomationWebhookSecretResponse) ContentType() string {
 	return ""
 }
 
-type CreateAiChatResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *AiChatResponse
-	ApplicationvndApiJSON403 *AiChatErrorResponse
-	ApplicationvndApiJSON404 *AiChatErrorResponse
-	ApplicationvndApiJSON422 *AiChatErrorResponse
-	ApplicationvndApiJSON429 *AiChatErrorResponse
-	ApplicationvndApiJSON500 *AiChatErrorResponse
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateAiChatResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateAiChatResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateAiChatResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListAiChatSessionsResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *AiChatSessionList
-	ApplicationvndApiJSON403 *AiChatErrorResponse
-	ApplicationvndApiJSON422 *AiChatErrorResponse
-}
-
-// Status returns HTTPResponse.Status
-func (r ListAiChatSessionsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListAiChatSessionsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListAiChatSessionsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteAiChatSessionResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteAiChatSessionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteAiChatSessionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteAiChatSessionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateAiChatSessionResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *AiChatSessionTitle
-	ApplicationvndApiJSON403 *AiChatErrorResponse
-	ApplicationvndApiJSON404 *AiChatErrorResponse
-	ApplicationvndApiJSON422 *AiChatErrorResponse
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateAiChatSessionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateAiChatSessionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateAiChatSessionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListAiChatSessionMessagesResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *AiChatSessionMessageList
-}
-
-// Status returns HTTPResponse.Status
-func (r ListAiChatSessionMessagesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListAiChatSessionMessagesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListAiChatSessionMessagesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type StreamAiChatResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r StreamAiChatResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r StreamAiChatResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r StreamAiChatResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListInvestigationsResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *InvestigationList
-	ApplicationvndApiJSON403 *ErrorsList
-	ApplicationvndApiJSON422 *ErrorsList
-}
-
-// Status returns HTTPResponse.Status
-func (r ListInvestigationsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListInvestigationsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListInvestigationsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateInvestigationResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON202 *Investigation
-	ApplicationvndApiJSON403 *ErrorsList
-	ApplicationvndApiJSON404 *ErrorsList
-	ApplicationvndApiJSON409 *ErrorsList
-	ApplicationvndApiJSON422 *ErrorsList
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateInvestigationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateInvestigationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateInvestigationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetInvestigationResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *Investigation
-	ApplicationvndApiJSON403 *ErrorsList
-	ApplicationvndApiJSON404 *ErrorsList
-}
-
-// Status returns HTTPResponse.Status
-func (r GetInvestigationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetInvestigationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetInvestigationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CancelInvestigationResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *Investigation
-	ApplicationvndApiJSON403 *ErrorsList
-	ApplicationvndApiJSON409 *ErrorsList
-}
-
-// Status returns HTTPResponse.Status
-func (r CancelInvestigationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CancelInvestigationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CancelInvestigationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
 type ListAISkillsResponse struct {
 	Body                     []byte
 	HTTPResponse             *http.Response
@@ -159266,7 +154494,6 @@ type DeleteAISkillResponse struct {
 	HTTPResponse             *http.Response
 	ApplicationvndApiJSON200 *AiSkillResponse
 	ApplicationvndApiJSON404 *ErrorsList
-	ApplicationvndApiJSON422 *ErrorsList
 }
 
 // Status returns HTTPResponse.Status
@@ -159381,335 +154608,6 @@ func (r PutAISkillResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r PutAISkillResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListAIInstructionsResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *AiInstructionList
-}
-
-// Status returns HTTPResponse.Status
-func (r ListAIInstructionsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListAIInstructionsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListAIInstructionsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteAIInstructionResponse struct {
-	Body         []byte
-	HTTPResponse *http.Response
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteAIInstructionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteAIInstructionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteAIInstructionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetAIInstructionResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *AiInstruction
-}
-
-// Status returns HTTPResponse.Status
-func (r GetAIInstructionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetAIInstructionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetAIInstructionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PatchAIInstructionResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *AiInstruction
-}
-
-// Status returns HTTPResponse.Status
-func (r PatchAIInstructionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PatchAIInstructionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PatchAIInstructionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateAIInstructionResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *AiInstruction
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateAIInstructionResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateAIInstructionResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateAIInstructionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListInvestigationRulesResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *InvestigationRuleList
-}
-
-// Status returns HTTPResponse.Status
-func (r ListInvestigationRulesResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListInvestigationRulesResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListInvestigationRulesResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateInvestigationRuleResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON201 *InvestigationRule
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateInvestigationRuleResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateInvestigationRuleResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateInvestigationRuleResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteInvestigationRuleResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *InvestigationRule
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteInvestigationRuleResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteInvestigationRuleResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteInvestigationRuleResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetInvestigationRuleResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *InvestigationRule
-}
-
-// Status returns HTTPResponse.Status
-func (r GetInvestigationRuleResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetInvestigationRuleResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetInvestigationRuleResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type PatchInvestigationRuleResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *InvestigationRule
-}
-
-// Status returns HTTPResponse.Status
-func (r PatchInvestigationRuleResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r PatchInvestigationRuleResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r PatchInvestigationRuleResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateInvestigationRuleResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *InvestigationRule
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateInvestigationRuleResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateInvestigationRuleResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateInvestigationRuleResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -160146,38 +155044,6 @@ func (r CreateAlertGroupResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateAlertGroupResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateAlertGroupOrderResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *AlertGroupList
-	ApplicationvndApiJSON404 *ErrorsList
-	ApplicationvndApiJSON422 *ErrorsList
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateAlertGroupOrderResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateAlertGroupOrderResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateAlertGroupOrderResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -164159,7 +159025,6 @@ type UpdateDashboardPanelResponse struct {
 	Body                     []byte
 	HTTPResponse             *http.Response
 	ApplicationvndApiJSON200 *DashboardPanelResponse
-	ApplicationvndApiJSON404 *ErrorsList
 }
 
 // Status returns HTTPResponse.Status
@@ -164191,7 +159056,6 @@ type DuplicateDashboardPanelResponse struct {
 	HTTPResponse             *http.Response
 	ApplicationvndApiJSON201 *DashboardPanelResponse
 	ApplicationvndApiJSON401 *ErrorsList
-	ApplicationvndApiJSON404 *ErrorsList
 }
 
 // Status returns HTTPResponse.Status
@@ -164315,7 +159179,6 @@ type CreateDashboardPanelResponse struct {
 	HTTPResponse             *http.Response
 	ApplicationvndApiJSON201 *DashboardPanelResponse
 	ApplicationvndApiJSON401 *ErrorsList
-	ApplicationvndApiJSON404 *ErrorsList
 	ApplicationvndApiJSON422 *ErrorsList
 }
 
@@ -164608,66 +159471,6 @@ func (r CreateEdgeConnectorActionResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r CreateEdgeConnectorActionResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateEdgeConnectorActionRunResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON202 *EdgeConnectorActionRunResponse
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateEdgeConnectorActionRunResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateEdgeConnectorActionRunResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateEdgeConnectorActionRunResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetEdgeConnectorActionRunResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *EdgeConnectorActionRunResponse
-}
-
-// Status returns HTTPResponse.Status
-func (r GetEdgeConnectorActionRunResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetEdgeConnectorActionRunResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetEdgeConnectorActionRunResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -169331,7 +164134,6 @@ type DeleteIncidentResponse struct {
 	HTTPResponse             *http.Response
 	ApplicationvndApiJSON200 *IncidentResponse
 	ApplicationvndApiJSON404 *ErrorsList
-	ApplicationvndApiJSON409 *ErrorsList
 }
 
 // Status returns HTTPResponse.Status
@@ -170376,6 +165178,168 @@ func (r CreateIncidentSubStatusResponse) ContentType() string {
 	return ""
 }
 
+type ListInvestigationsResponse struct {
+	Body                     []byte
+	HTTPResponse             *http.Response
+	ApplicationvndApiJSON200 *InvestigationList
+	ApplicationvndApiJSON403 *ErrorsList
+	ApplicationvndApiJSON422 *ErrorsList
+}
+
+// Status returns HTTPResponse.Status
+func (r ListInvestigationsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ListInvestigationsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r ListInvestigationsResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CreateInvestigationResponse struct {
+	Body                     []byte
+	HTTPResponse             *http.Response
+	ApplicationvndApiJSON202 *Investigation
+	ApplicationvndApiJSON403 *ErrorsList
+	ApplicationvndApiJSON404 *ErrorsList
+	ApplicationvndApiJSON409 *ErrorsList
+	ApplicationvndApiJSON422 *ErrorsList
+}
+
+// Status returns HTTPResponse.Status
+func (r CreateInvestigationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CreateInvestigationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CreateInvestigationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetInvestigationResponse struct {
+	Body                     []byte
+	HTTPResponse             *http.Response
+	ApplicationvndApiJSON200 *Investigation
+	ApplicationvndApiJSON403 *ErrorsList
+	ApplicationvndApiJSON404 *ErrorsList
+}
+
+// Status returns HTTPResponse.Status
+func (r GetInvestigationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetInvestigationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetInvestigationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type CancelInvestigationResponse struct {
+	Body                     []byte
+	HTTPResponse             *http.Response
+	ApplicationvndApiJSON200 *Investigation
+	ApplicationvndApiJSON403 *ErrorsList
+	ApplicationvndApiJSON409 *ErrorsList
+}
+
+// Status returns HTTPResponse.Status
+func (r CancelInvestigationResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r CancelInvestigationResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r CancelInvestigationResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
+type GetInvestigationProgressResponse struct {
+	Body                     []byte
+	HTTPResponse             *http.Response
+	ApplicationvndApiJSON200 *InvestigationProgress
+	ApplicationvndApiJSON400 *ErrorsList
+	ApplicationvndApiJSON403 *ErrorsList
+}
+
+// Status returns HTTPResponse.Status
+func (r GetInvestigationProgressResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetInvestigationProgressResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
+func (r GetInvestigationProgressResponse) ContentType() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Header.Get("Content-Type")
+	}
+	return ""
+}
+
 type GetIpAllowlistResponse struct {
 	Body                     []byte
 	HTTPResponse             *http.Response
@@ -170662,7 +165626,6 @@ type UpdateLiveCallRouterResponse struct {
 	HTTPResponse             *http.Response
 	ApplicationvndApiJSON200 *LiveCallRouterResponse
 	ApplicationvndApiJSON404 *ErrorsList
-	ApplicationvndApiJSON422 *ErrorsList
 }
 
 // Status returns HTTPResponse.Status
@@ -172521,38 +167484,6 @@ func (r UpdateIncidentPostmortemResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateIncidentPostmortemResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListIncidentPostMortemCommentsResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *IncidentPostMortemCommentList
-	ApplicationvndApiJSON404 *ErrorsList
-	ApplicationvndApiJSON502 *ErrorsList
-}
-
-// Status returns HTTPResponse.Status
-func (r ListIncidentPostMortemCommentsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListIncidentPostMortemCommentsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListIncidentPostMortemCommentsResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -175095,7 +170026,6 @@ type UpdateSeverityResponse struct {
 	HTTPResponse             *http.Response
 	ApplicationvndApiJSON200 *SeverityResponse
 	ApplicationvndApiJSON404 *ErrorsList
-	ApplicationvndApiJSON422 *ErrorsList
 }
 
 // Status returns HTTPResponse.Status
@@ -175456,162 +170386,6 @@ func (r UpdateIncidentStatusPageResponse) StatusCode() int {
 
 // ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
 func (r UpdateIncidentStatusPageResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type ListStatusPageSamlConfigurationsResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *StatusPageSamlConfigurationList
-	ApplicationvndApiJSON404 *ErrorsList
-}
-
-// Status returns HTTPResponse.Status
-func (r ListStatusPageSamlConfigurationsResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r ListStatusPageSamlConfigurationsResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r ListStatusPageSamlConfigurationsResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type CreateStatusPageSamlConfigurationResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON201 *StatusPageSamlConfigurationResponse
-	ApplicationvndApiJSON403 *ErrorsList
-	ApplicationvndApiJSON422 *ErrorsList
-}
-
-// Status returns HTTPResponse.Status
-func (r CreateStatusPageSamlConfigurationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r CreateStatusPageSamlConfigurationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r CreateStatusPageSamlConfigurationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type DeleteStatusPageSamlConfigurationResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *StatusPageSamlConfigurationResponse
-	ApplicationvndApiJSON422 *ErrorsList
-}
-
-// Status returns HTTPResponse.Status
-func (r DeleteStatusPageSamlConfigurationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r DeleteStatusPageSamlConfigurationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r DeleteStatusPageSamlConfigurationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type GetStatusPageSamlConfigurationResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *StatusPageSamlConfigurationResponse
-	ApplicationvndApiJSON404 *ErrorsList
-}
-
-// Status returns HTTPResponse.Status
-func (r GetStatusPageSamlConfigurationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r GetStatusPageSamlConfigurationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r GetStatusPageSamlConfigurationResponse) ContentType() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Header.Get("Content-Type")
-	}
-	return ""
-}
-
-type UpdateStatusPageSamlConfigurationResponse struct {
-	Body                     []byte
-	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *StatusPageSamlConfigurationResponse
-	ApplicationvndApiJSON422 *ErrorsList
-}
-
-// Status returns HTTPResponse.Status
-func (r UpdateStatusPageSamlConfigurationResponse) Status() string {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.Status
-	}
-	return http.StatusText(0)
-}
-
-// StatusCode returns HTTPResponse.StatusCode
-func (r UpdateStatusPageSamlConfigurationResponse) StatusCode() int {
-	if r.HTTPResponse != nil {
-		return r.HTTPResponse.StatusCode
-	}
-	return 0
-}
-
-// ContentType is a convenience method to retrieve the Content-Type value from the HTTP response headers
-func (r UpdateStatusPageSamlConfigurationResponse) ContentType() string {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.Header.Get("Content-Type")
 	}
@@ -176898,7 +171672,7 @@ func (r DeleteUserResponse) ContentType() string {
 type GetUserResponse struct {
 	Body                     []byte
 	HTTPResponse             *http.Response
-	ApplicationvndApiJSON200 *ScimUserResponse
+	ApplicationvndApiJSON200 *UserResponse
 	ApplicationvndApiJSON404 *ErrorsList
 }
 
@@ -178018,7 +172792,6 @@ type UpdateWorkflowTaskResponse struct {
 	HTTPResponse             *http.Response
 	ApplicationvndApiJSON200 *WorkflowTaskResponse
 	ApplicationvndApiJSON404 *ErrorsList
-	ApplicationvndApiJSON422 *ErrorsList
 }
 
 // Status returns HTTPResponse.Status
@@ -178483,7 +173256,6 @@ type CreateWorkflowTaskResponse struct {
 	HTTPResponse             *http.Response
 	ApplicationvndApiJSON201 *WorkflowTaskResponse
 	ApplicationvndApiJSON401 *ErrorsList
-	ApplicationvndApiJSON422 *ErrorsList
 }
 
 // Status returns HTTPResponse.Status
@@ -178552,6 +173324,68 @@ func (c *ClientWithResponses) UpdateIncidentActionItemWithApplicationVndAPIPlusJ
 		return nil, err
 	}
 	return ParseUpdateIncidentActionItemResponse(rsp)
+}
+
+// CreateAiChatWithResponse request returning *CreateAiChatResponse
+func (c *ClientWithResponses) CreateAiChatWithResponse(ctx context.Context, params *CreateAiChatParams, reqEditors ...RequestEditorFn) (*CreateAiChatResponse, error) {
+	rsp, err := c.CreateAiChat(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateAiChatResponse(rsp)
+}
+
+// ListAiChatSessionsWithResponse request returning *ListAiChatSessionsResponse
+func (c *ClientWithResponses) ListAiChatSessionsWithResponse(ctx context.Context, params *ListAiChatSessionsParams, reqEditors ...RequestEditorFn) (*ListAiChatSessionsResponse, error) {
+	rsp, err := c.ListAiChatSessions(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAiChatSessionsResponse(rsp)
+}
+
+// DeleteAiChatSessionWithResponse request returning *DeleteAiChatSessionResponse
+func (c *ClientWithResponses) DeleteAiChatSessionWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteAiChatSessionResponse, error) {
+	rsp, err := c.DeleteAiChatSession(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDeleteAiChatSessionResponse(rsp)
+}
+
+// UpdateAiChatSessionWithBodyWithResponse request with arbitrary body returning *UpdateAiChatSessionResponse
+func (c *ClientWithResponses) UpdateAiChatSessionWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAiChatSessionResponse, error) {
+	rsp, err := c.UpdateAiChatSessionWithBody(ctx, id, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAiChatSessionResponse(rsp)
+}
+
+func (c *ClientWithResponses) UpdateAiChatSessionWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateAiChatSessionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiChatSessionResponse, error) {
+	rsp, err := c.UpdateAiChatSessionWithApplicationVndAPIPlusJSONBody(ctx, id, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseUpdateAiChatSessionResponse(rsp)
+}
+
+// ListAiChatSessionMessagesWithResponse request returning *ListAiChatSessionMessagesResponse
+func (c *ClientWithResponses) ListAiChatSessionMessagesWithResponse(ctx context.Context, sessionId openapi_types.UUID, params *ListAiChatSessionMessagesParams, reqEditors ...RequestEditorFn) (*ListAiChatSessionMessagesResponse, error) {
+	rsp, err := c.ListAiChatSessionMessages(ctx, sessionId, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListAiChatSessionMessagesResponse(rsp)
+}
+
+// StreamAiChatWithResponse request returning *StreamAiChatResponse
+func (c *ClientWithResponses) StreamAiChatWithResponse(ctx context.Context, params *StreamAiChatParams, reqEditors ...RequestEditorFn) (*StreamAiChatResponse, error) {
+	rsp, err := c.StreamAiChat(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStreamAiChatResponse(rsp)
 }
 
 // GetAIAutomationRunWithResponse request returning *GetAIAutomationRunResponse
@@ -178720,112 +173554,6 @@ func (c *ClientWithResponses) RotateAIAutomationWebhookSecretWithApplicationVndA
 	return ParseRotateAIAutomationWebhookSecretResponse(rsp)
 }
 
-// CreateAiChatWithResponse request returning *CreateAiChatResponse
-func (c *ClientWithResponses) CreateAiChatWithResponse(ctx context.Context, params *CreateAiChatParams, reqEditors ...RequestEditorFn) (*CreateAiChatResponse, error) {
-	rsp, err := c.CreateAiChat(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateAiChatResponse(rsp)
-}
-
-// ListAiChatSessionsWithResponse request returning *ListAiChatSessionsResponse
-func (c *ClientWithResponses) ListAiChatSessionsWithResponse(ctx context.Context, params *ListAiChatSessionsParams, reqEditors ...RequestEditorFn) (*ListAiChatSessionsResponse, error) {
-	rsp, err := c.ListAiChatSessions(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListAiChatSessionsResponse(rsp)
-}
-
-// DeleteAiChatSessionWithResponse request returning *DeleteAiChatSessionResponse
-func (c *ClientWithResponses) DeleteAiChatSessionWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteAiChatSessionResponse, error) {
-	rsp, err := c.DeleteAiChatSession(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteAiChatSessionResponse(rsp)
-}
-
-// UpdateAiChatSessionWithBodyWithResponse request with arbitrary body returning *UpdateAiChatSessionResponse
-func (c *ClientWithResponses) UpdateAiChatSessionWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAiChatSessionResponse, error) {
-	rsp, err := c.UpdateAiChatSessionWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateAiChatSessionResponse(rsp)
-}
-
-func (c *ClientWithResponses) UpdateAiChatSessionWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateAiChatSessionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAiChatSessionResponse, error) {
-	rsp, err := c.UpdateAiChatSessionWithApplicationVndAPIPlusJSONBody(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateAiChatSessionResponse(rsp)
-}
-
-// ListAiChatSessionMessagesWithResponse request returning *ListAiChatSessionMessagesResponse
-func (c *ClientWithResponses) ListAiChatSessionMessagesWithResponse(ctx context.Context, sessionId openapi_types.UUID, params *ListAiChatSessionMessagesParams, reqEditors ...RequestEditorFn) (*ListAiChatSessionMessagesResponse, error) {
-	rsp, err := c.ListAiChatSessionMessages(ctx, sessionId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListAiChatSessionMessagesResponse(rsp)
-}
-
-// StreamAiChatWithResponse request returning *StreamAiChatResponse
-func (c *ClientWithResponses) StreamAiChatWithResponse(ctx context.Context, params *StreamAiChatParams, reqEditors ...RequestEditorFn) (*StreamAiChatResponse, error) {
-	rsp, err := c.StreamAiChat(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseStreamAiChatResponse(rsp)
-}
-
-// ListInvestigationsWithResponse request returning *ListInvestigationsResponse
-func (c *ClientWithResponses) ListInvestigationsWithResponse(ctx context.Context, params *ListInvestigationsParams, reqEditors ...RequestEditorFn) (*ListInvestigationsResponse, error) {
-	rsp, err := c.ListInvestigations(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListInvestigationsResponse(rsp)
-}
-
-// CreateInvestigationWithBodyWithResponse request with arbitrary body returning *CreateInvestigationResponse
-func (c *ClientWithResponses) CreateInvestigationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateInvestigationResponse, error) {
-	rsp, err := c.CreateInvestigationWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateInvestigationResponse(rsp)
-}
-
-func (c *ClientWithResponses) CreateInvestigationWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body CreateInvestigationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInvestigationResponse, error) {
-	rsp, err := c.CreateInvestigationWithApplicationVndAPIPlusJSONBody(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateInvestigationResponse(rsp)
-}
-
-// GetInvestigationWithResponse request returning *GetInvestigationResponse
-func (c *ClientWithResponses) GetInvestigationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetInvestigationResponse, error) {
-	rsp, err := c.GetInvestigation(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetInvestigationResponse(rsp)
-}
-
-// CancelInvestigationWithResponse request returning *CancelInvestigationResponse
-func (c *ClientWithResponses) CancelInvestigationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*CancelInvestigationResponse, error) {
-	rsp, err := c.CancelInvestigation(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCancelInvestigationResponse(rsp)
-}
-
 // ListAISkillsWithResponse request returning *ListAISkillsResponse
 func (c *ClientWithResponses) ListAISkillsWithResponse(ctx context.Context, params *ListAISkillsParams, reqEditors ...RequestEditorFn) (*ListAISkillsResponse, error) {
 	rsp, err := c.ListAISkills(ctx, params, reqEditors...)
@@ -178880,8 +173608,8 @@ func (c *ClientWithResponses) DeleteAISkillWithResponse(ctx context.Context, id 
 }
 
 // GetAISkillWithResponse request returning *GetAISkillResponse
-func (c *ClientWithResponses) GetAISkillWithResponse(ctx context.Context, id string, params *GetAISkillParams, reqEditors ...RequestEditorFn) (*GetAISkillResponse, error) {
-	rsp, err := c.GetAISkill(ctx, id, params, reqEditors...)
+func (c *ClientWithResponses) GetAISkillWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetAISkillResponse, error) {
+	rsp, err := c.GetAISkill(ctx, id, reqEditors...)
 	if err != nil {
 		return nil, err
 	}
@@ -178920,145 +173648,6 @@ func (c *ClientWithResponses) PutAISkillWithApplicationVndAPIPlusJSONBodyWithRes
 		return nil, err
 	}
 	return ParsePutAISkillResponse(rsp)
-}
-
-// ListAIInstructionsWithResponse request returning *ListAIInstructionsResponse
-func (c *ClientWithResponses) ListAIInstructionsWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*ListAIInstructionsResponse, error) {
-	rsp, err := c.ListAIInstructions(ctx, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListAIInstructionsResponse(rsp)
-}
-
-// DeleteAIInstructionWithResponse request returning *DeleteAIInstructionResponse
-func (c *ClientWithResponses) DeleteAIInstructionWithResponse(ctx context.Context, surface string, reqEditors ...RequestEditorFn) (*DeleteAIInstructionResponse, error) {
-	rsp, err := c.DeleteAIInstruction(ctx, surface, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteAIInstructionResponse(rsp)
-}
-
-// GetAIInstructionWithResponse request returning *GetAIInstructionResponse
-func (c *ClientWithResponses) GetAIInstructionWithResponse(ctx context.Context, surface string, reqEditors ...RequestEditorFn) (*GetAIInstructionResponse, error) {
-	rsp, err := c.GetAIInstruction(ctx, surface, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetAIInstructionResponse(rsp)
-}
-
-// PatchAIInstructionWithBodyWithResponse request with arbitrary body returning *PatchAIInstructionResponse
-func (c *ClientWithResponses) PatchAIInstructionWithBodyWithResponse(ctx context.Context, surface string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchAIInstructionResponse, error) {
-	rsp, err := c.PatchAIInstructionWithBody(ctx, surface, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchAIInstructionResponse(rsp)
-}
-
-func (c *ClientWithResponses) PatchAIInstructionWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, surface string, body PatchAIInstructionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchAIInstructionResponse, error) {
-	rsp, err := c.PatchAIInstructionWithApplicationVndAPIPlusJSONBody(ctx, surface, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchAIInstructionResponse(rsp)
-}
-
-// UpdateAIInstructionWithBodyWithResponse request with arbitrary body returning *UpdateAIInstructionResponse
-func (c *ClientWithResponses) UpdateAIInstructionWithBodyWithResponse(ctx context.Context, surface string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAIInstructionResponse, error) {
-	rsp, err := c.UpdateAIInstructionWithBody(ctx, surface, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateAIInstructionResponse(rsp)
-}
-
-func (c *ClientWithResponses) UpdateAIInstructionWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, surface string, body UpdateAIInstructionApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAIInstructionResponse, error) {
-	rsp, err := c.UpdateAIInstructionWithApplicationVndAPIPlusJSONBody(ctx, surface, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateAIInstructionResponse(rsp)
-}
-
-// ListInvestigationRulesWithResponse request returning *ListInvestigationRulesResponse
-func (c *ClientWithResponses) ListInvestigationRulesWithResponse(ctx context.Context, params *ListInvestigationRulesParams, reqEditors ...RequestEditorFn) (*ListInvestigationRulesResponse, error) {
-	rsp, err := c.ListInvestigationRules(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListInvestigationRulesResponse(rsp)
-}
-
-// CreateInvestigationRuleWithBodyWithResponse request with arbitrary body returning *CreateInvestigationRuleResponse
-func (c *ClientWithResponses) CreateInvestigationRuleWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateInvestigationRuleResponse, error) {
-	rsp, err := c.CreateInvestigationRuleWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateInvestigationRuleResponse(rsp)
-}
-
-func (c *ClientWithResponses) CreateInvestigationRuleWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body CreateInvestigationRuleApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInvestigationRuleResponse, error) {
-	rsp, err := c.CreateInvestigationRuleWithApplicationVndAPIPlusJSONBody(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateInvestigationRuleResponse(rsp)
-}
-
-// DeleteInvestigationRuleWithResponse request returning *DeleteInvestigationRuleResponse
-func (c *ClientWithResponses) DeleteInvestigationRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*DeleteInvestigationRuleResponse, error) {
-	rsp, err := c.DeleteInvestigationRule(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteInvestigationRuleResponse(rsp)
-}
-
-// GetInvestigationRuleWithResponse request returning *GetInvestigationRuleResponse
-func (c *ClientWithResponses) GetInvestigationRuleWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetInvestigationRuleResponse, error) {
-	rsp, err := c.GetInvestigationRule(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetInvestigationRuleResponse(rsp)
-}
-
-// PatchInvestigationRuleWithBodyWithResponse request with arbitrary body returning *PatchInvestigationRuleResponse
-func (c *ClientWithResponses) PatchInvestigationRuleWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchInvestigationRuleResponse, error) {
-	rsp, err := c.PatchInvestigationRuleWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchInvestigationRuleResponse(rsp)
-}
-
-func (c *ClientWithResponses) PatchInvestigationRuleWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id openapi_types.UUID, body PatchInvestigationRuleApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchInvestigationRuleResponse, error) {
-	rsp, err := c.PatchInvestigationRuleWithApplicationVndAPIPlusJSONBody(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParsePatchInvestigationRuleResponse(rsp)
-}
-
-// UpdateInvestigationRuleWithBodyWithResponse request with arbitrary body returning *UpdateInvestigationRuleResponse
-func (c *ClientWithResponses) UpdateInvestigationRuleWithBodyWithResponse(ctx context.Context, id openapi_types.UUID, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateInvestigationRuleResponse, error) {
-	rsp, err := c.UpdateInvestigationRuleWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateInvestigationRuleResponse(rsp)
-}
-
-func (c *ClientWithResponses) UpdateInvestigationRuleWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id openapi_types.UUID, body UpdateInvestigationRuleApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateInvestigationRuleResponse, error) {
-	rsp, err := c.UpdateInvestigationRuleWithApplicationVndAPIPlusJSONBody(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateInvestigationRuleResponse(rsp)
 }
 
 // ListAiToolCallEventsWithResponse request returning *ListAiToolCallEventsResponse
@@ -179225,23 +173814,6 @@ func (c *ClientWithResponses) CreateAlertGroupWithApplicationVndAPIPlusJSONBodyW
 		return nil, err
 	}
 	return ParseCreateAlertGroupResponse(rsp)
-}
-
-// UpdateAlertGroupOrderWithBodyWithResponse request with arbitrary body returning *UpdateAlertGroupOrderResponse
-func (c *ClientWithResponses) UpdateAlertGroupOrderWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateAlertGroupOrderResponse, error) {
-	rsp, err := c.UpdateAlertGroupOrderWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateAlertGroupOrderResponse(rsp)
-}
-
-func (c *ClientWithResponses) UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body UpdateAlertGroupOrderApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateAlertGroupOrderResponse, error) {
-	rsp, err := c.UpdateAlertGroupOrderWithApplicationVndAPIPlusJSONBody(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateAlertGroupOrderResponse(rsp)
 }
 
 // DeleteAlertGroupWithResponse request returning *DeleteAlertGroupResponse
@@ -180993,32 +175565,6 @@ func (c *ClientWithResponses) CreateEdgeConnectorActionWithApplicationVndAPIPlus
 		return nil, err
 	}
 	return ParseCreateEdgeConnectorActionResponse(rsp)
-}
-
-// CreateEdgeConnectorActionRunWithBodyWithResponse request with arbitrary body returning *CreateEdgeConnectorActionRunResponse
-func (c *ClientWithResponses) CreateEdgeConnectorActionRunWithBodyWithResponse(ctx context.Context, edgeConnectorId string, actionId string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateEdgeConnectorActionRunResponse, error) {
-	rsp, err := c.CreateEdgeConnectorActionRunWithBody(ctx, edgeConnectorId, actionId, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateEdgeConnectorActionRunResponse(rsp)
-}
-
-func (c *ClientWithResponses) CreateEdgeConnectorActionRunWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, edgeConnectorId string, actionId string, body CreateEdgeConnectorActionRunApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateEdgeConnectorActionRunResponse, error) {
-	rsp, err := c.CreateEdgeConnectorActionRunWithApplicationVndAPIPlusJSONBody(ctx, edgeConnectorId, actionId, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateEdgeConnectorActionRunResponse(rsp)
-}
-
-// GetEdgeConnectorActionRunWithResponse request returning *GetEdgeConnectorActionRunResponse
-func (c *ClientWithResponses) GetEdgeConnectorActionRunWithResponse(ctx context.Context, edgeConnectorId string, actionId string, id string, reqEditors ...RequestEditorFn) (*GetEdgeConnectorActionRunResponse, error) {
-	rsp, err := c.GetEdgeConnectorActionRun(ctx, edgeConnectorId, actionId, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetEdgeConnectorActionRunResponse(rsp)
 }
 
 // DeleteEdgeConnectorActionWithResponse request returning *DeleteEdgeConnectorActionResponse
@@ -183309,6 +177855,59 @@ func (c *ClientWithResponses) CreateIncidentSubStatusWithApplicationVndAPIPlusJS
 	return ParseCreateIncidentSubStatusResponse(rsp)
 }
 
+// ListInvestigationsWithResponse request returning *ListInvestigationsResponse
+func (c *ClientWithResponses) ListInvestigationsWithResponse(ctx context.Context, params *ListInvestigationsParams, reqEditors ...RequestEditorFn) (*ListInvestigationsResponse, error) {
+	rsp, err := c.ListInvestigations(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseListInvestigationsResponse(rsp)
+}
+
+// CreateInvestigationWithBodyWithResponse request with arbitrary body returning *CreateInvestigationResponse
+func (c *ClientWithResponses) CreateInvestigationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateInvestigationResponse, error) {
+	rsp, err := c.CreateInvestigationWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateInvestigationResponse(rsp)
+}
+
+func (c *ClientWithResponses) CreateInvestigationWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body CreateInvestigationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateInvestigationResponse, error) {
+	rsp, err := c.CreateInvestigationWithApplicationVndAPIPlusJSONBody(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCreateInvestigationResponse(rsp)
+}
+
+// GetInvestigationWithResponse request returning *GetInvestigationResponse
+func (c *ClientWithResponses) GetInvestigationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*GetInvestigationResponse, error) {
+	rsp, err := c.GetInvestigation(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetInvestigationResponse(rsp)
+}
+
+// CancelInvestigationWithResponse request returning *CancelInvestigationResponse
+func (c *ClientWithResponses) CancelInvestigationWithResponse(ctx context.Context, id openapi_types.UUID, reqEditors ...RequestEditorFn) (*CancelInvestigationResponse, error) {
+	rsp, err := c.CancelInvestigation(ctx, id, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseCancelInvestigationResponse(rsp)
+}
+
+// GetInvestigationProgressWithResponse request returning *GetInvestigationProgressResponse
+func (c *ClientWithResponses) GetInvestigationProgressWithResponse(ctx context.Context, id openapi_types.UUID, params *GetInvestigationProgressParams, reqEditors ...RequestEditorFn) (*GetInvestigationProgressResponse, error) {
+	rsp, err := c.GetInvestigationProgress(ctx, id, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetInvestigationProgressResponse(rsp)
+}
+
 // GetIpAllowlistWithResponse request returning *GetIpAllowlistResponse
 func (c *ClientWithResponses) GetIpAllowlistWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetIpAllowlistResponse, error) {
 	rsp, err := c.GetIpAllowlist(ctx, reqEditors...)
@@ -184061,15 +178660,6 @@ func (c *ClientWithResponses) UpdateIncidentPostmortemWithApplicationVndAPIPlusJ
 		return nil, err
 	}
 	return ParseUpdateIncidentPostmortemResponse(rsp)
-}
-
-// ListIncidentPostMortemCommentsWithResponse request returning *ListIncidentPostMortemCommentsResponse
-func (c *ClientWithResponses) ListIncidentPostMortemCommentsWithResponse(ctx context.Context, incidentPostMortemId string, params *ListIncidentPostMortemCommentsParams, reqEditors ...RequestEditorFn) (*ListIncidentPostMortemCommentsResponse, error) {
-	rsp, err := c.ListIncidentPostMortemComments(ctx, incidentPostMortemId, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListIncidentPostMortemCommentsResponse(rsp)
 }
 
 // ListPrivateAgentsWithResponse request returning *ListPrivateAgentsResponse
@@ -185196,67 +179786,6 @@ func (c *ClientWithResponses) UpdateIncidentStatusPageWithApplicationVndAPIPlusJ
 		return nil, err
 	}
 	return ParseUpdateIncidentStatusPageResponse(rsp)
-}
-
-// ListStatusPageSamlConfigurationsWithResponse request returning *ListStatusPageSamlConfigurationsResponse
-func (c *ClientWithResponses) ListStatusPageSamlConfigurationsWithResponse(ctx context.Context, params *ListStatusPageSamlConfigurationsParams, reqEditors ...RequestEditorFn) (*ListStatusPageSamlConfigurationsResponse, error) {
-	rsp, err := c.ListStatusPageSamlConfigurations(ctx, params, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseListStatusPageSamlConfigurationsResponse(rsp)
-}
-
-// CreateStatusPageSamlConfigurationWithBodyWithResponse request with arbitrary body returning *CreateStatusPageSamlConfigurationResponse
-func (c *ClientWithResponses) CreateStatusPageSamlConfigurationWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*CreateStatusPageSamlConfigurationResponse, error) {
-	rsp, err := c.CreateStatusPageSamlConfigurationWithBody(ctx, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateStatusPageSamlConfigurationResponse(rsp)
-}
-
-func (c *ClientWithResponses) CreateStatusPageSamlConfigurationWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, body CreateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*CreateStatusPageSamlConfigurationResponse, error) {
-	rsp, err := c.CreateStatusPageSamlConfigurationWithApplicationVndAPIPlusJSONBody(ctx, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseCreateStatusPageSamlConfigurationResponse(rsp)
-}
-
-// DeleteStatusPageSamlConfigurationWithResponse request returning *DeleteStatusPageSamlConfigurationResponse
-func (c *ClientWithResponses) DeleteStatusPageSamlConfigurationWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*DeleteStatusPageSamlConfigurationResponse, error) {
-	rsp, err := c.DeleteStatusPageSamlConfiguration(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseDeleteStatusPageSamlConfigurationResponse(rsp)
-}
-
-// GetStatusPageSamlConfigurationWithResponse request returning *GetStatusPageSamlConfigurationResponse
-func (c *ClientWithResponses) GetStatusPageSamlConfigurationWithResponse(ctx context.Context, id string, reqEditors ...RequestEditorFn) (*GetStatusPageSamlConfigurationResponse, error) {
-	rsp, err := c.GetStatusPageSamlConfiguration(ctx, id, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseGetStatusPageSamlConfigurationResponse(rsp)
-}
-
-// UpdateStatusPageSamlConfigurationWithBodyWithResponse request with arbitrary body returning *UpdateStatusPageSamlConfigurationResponse
-func (c *ClientWithResponses) UpdateStatusPageSamlConfigurationWithBodyWithResponse(ctx context.Context, id string, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*UpdateStatusPageSamlConfigurationResponse, error) {
-	rsp, err := c.UpdateStatusPageSamlConfigurationWithBody(ctx, id, contentType, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateStatusPageSamlConfigurationResponse(rsp)
-}
-
-func (c *ClientWithResponses) UpdateStatusPageSamlConfigurationWithApplicationVndAPIPlusJSONBodyWithResponse(ctx context.Context, id string, body UpdateStatusPageSamlConfigurationApplicationVndAPIPlusJSONRequestBody, reqEditors ...RequestEditorFn) (*UpdateStatusPageSamlConfigurationResponse, error) {
-	rsp, err := c.UpdateStatusPageSamlConfigurationWithApplicationVndAPIPlusJSONBody(ctx, id, body, reqEditors...)
-	if err != nil {
-		return nil, err
-	}
-	return ParseUpdateStatusPageSamlConfigurationResponse(rsp)
 }
 
 // ListStatusPagesWithResponse request returning *ListStatusPagesResponse
@@ -186508,6 +181037,212 @@ func ParseUpdateIncidentActionItemResponse(rsp *http.Response) (*UpdateIncidentA
 	return response, nil
 }
 
+// ParseCreateAiChatResponse parses an HTTP response from a CreateAiChatWithResponse call
+func ParseCreateAiChatResponse(rsp *http.Response) (*CreateAiChatResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateAiChatResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiChatResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest AiChatErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest AiChatErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest AiChatErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON422 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
+		var dest AiChatErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON429 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest AiChatErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAiChatSessionsResponse parses an HTTP response from a ListAiChatSessionsWithResponse call
+func ParseListAiChatSessionsResponse(rsp *http.Response) (*ListAiChatSessionsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAiChatSessionsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiChatSessionList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest AiChatErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest AiChatErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseDeleteAiChatSessionResponse parses an HTTP response from a DeleteAiChatSessionWithResponse call
+func ParseDeleteAiChatSessionResponse(rsp *http.Response) (*DeleteAiChatSessionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DeleteAiChatSessionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
+// ParseUpdateAiChatSessionResponse parses an HTTP response from a UpdateAiChatSessionWithResponse call
+func ParseUpdateAiChatSessionResponse(rsp *http.Response) (*UpdateAiChatSessionResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &UpdateAiChatSessionResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiChatSessionTitle
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest AiChatErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest AiChatErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest AiChatErrorResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseListAiChatSessionMessagesResponse parses an HTTP response from a ListAiChatSessionMessagesWithResponse call
+func ParseListAiChatSessionMessagesResponse(rsp *http.Response) (*ListAiChatSessionMessagesResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListAiChatSessionMessagesResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest AiChatSessionMessageList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON200 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStreamAiChatResponse parses an HTTP response from a StreamAiChatWithResponse call
+func ParseStreamAiChatResponse(rsp *http.Response) (*StreamAiChatResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StreamAiChatResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ParseGetAIAutomationRunResponse parses an HTTP response from a GetAIAutomationRunWithResponse call
 func ParseGetAIAutomationRunResponse(rsp *http.Response) (*GetAIAutomationRunResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -187021,386 +181756,6 @@ func ParseRotateAIAutomationWebhookSecretResponse(rsp *http.Response) (*RotateAI
 	return response, nil
 }
 
-// ParseCreateAiChatResponse parses an HTTP response from a CreateAiChatWithResponse call
-func ParseCreateAiChatResponse(rsp *http.Response) (*CreateAiChatResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateAiChatResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AiChatResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest AiChatErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest AiChatErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest AiChatErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 429:
-		var dest AiChatErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON429 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
-		var dest AiChatErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON500 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListAiChatSessionsResponse parses an HTTP response from a ListAiChatSessionsWithResponse call
-func ParseListAiChatSessionsResponse(rsp *http.Response) (*ListAiChatSessionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListAiChatSessionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AiChatSessionList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest AiChatErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest AiChatErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteAiChatSessionResponse parses an HTTP response from a DeleteAiChatSessionWithResponse call
-func ParseDeleteAiChatSessionResponse(rsp *http.Response) (*DeleteAiChatSessionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteAiChatSessionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseUpdateAiChatSessionResponse parses an HTTP response from a UpdateAiChatSessionWithResponse call
-func ParseUpdateAiChatSessionResponse(rsp *http.Response) (*UpdateAiChatSessionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateAiChatSessionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AiChatSessionTitle
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest AiChatErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest AiChatErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest AiChatErrorResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListAiChatSessionMessagesResponse parses an HTTP response from a ListAiChatSessionMessagesWithResponse call
-func ParseListAiChatSessionMessagesResponse(rsp *http.Response) (*ListAiChatSessionMessagesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListAiChatSessionMessagesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AiChatSessionMessageList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseStreamAiChatResponse parses an HTTP response from a StreamAiChatWithResponse call
-func ParseStreamAiChatResponse(rsp *http.Response) (*StreamAiChatResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &StreamAiChatResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseListInvestigationsResponse parses an HTTP response from a ListInvestigationsWithResponse call
-func ParseListInvestigationsResponse(rsp *http.Response) (*ListInvestigationsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListInvestigationsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest InvestigationList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateInvestigationResponse parses an HTTP response from a CreateInvestigationWithResponse call
-func ParseCreateInvestigationResponse(rsp *http.Response) (*CreateInvestigationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateInvestigationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
-		var dest Investigation
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON202 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON409 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetInvestigationResponse parses an HTTP response from a GetInvestigationWithResponse call
-func ParseGetInvestigationResponse(rsp *http.Response) (*GetInvestigationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetInvestigationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Investigation
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCancelInvestigationResponse parses an HTTP response from a CancelInvestigationWithResponse call
-func ParseCancelInvestigationResponse(rsp *http.Response) (*CancelInvestigationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CancelInvestigationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest Investigation
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON409 = &dest
-
-	}
-
-	return response, nil
-}
-
 // ParseListAISkillsResponse parses an HTTP response from a ListAISkillsWithResponse call
 func ParseListAISkillsResponse(rsp *http.Response) (*ListAISkillsResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -187589,13 +181944,6 @@ func ParseDeleteAISkillResponse(rsp *http.Response) (*DeleteAISkillResponse, err
 		}
 		response.ApplicationvndApiJSON404 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
-
 	}
 
 	return response, nil
@@ -187701,282 +182049,6 @@ func ParsePutAISkillResponse(rsp *http.Response) (*PutAISkillResponse, error) {
 			return nil, err
 		}
 		response.ApplicationvndApiJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListAIInstructionsResponse parses an HTTP response from a ListAIInstructionsWithResponse call
-func ParseListAIInstructionsResponse(rsp *http.Response) (*ListAIInstructionsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListAIInstructionsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AiInstructionList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteAIInstructionResponse parses an HTTP response from a DeleteAIInstructionWithResponse call
-func ParseDeleteAIInstructionResponse(rsp *http.Response) (*DeleteAIInstructionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteAIInstructionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseGetAIInstructionResponse parses an HTTP response from a GetAIInstructionWithResponse call
-func ParseGetAIInstructionResponse(rsp *http.Response) (*GetAIInstructionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetAIInstructionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AiInstruction
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePatchAIInstructionResponse parses an HTTP response from a PatchAIInstructionWithResponse call
-func ParsePatchAIInstructionResponse(rsp *http.Response) (*PatchAIInstructionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PatchAIInstructionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AiInstruction
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateAIInstructionResponse parses an HTTP response from a UpdateAIInstructionWithResponse call
-func ParseUpdateAIInstructionResponse(rsp *http.Response) (*UpdateAIInstructionResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateAIInstructionResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AiInstruction
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListInvestigationRulesResponse parses an HTTP response from a ListInvestigationRulesWithResponse call
-func ParseListInvestigationRulesResponse(rsp *http.Response) (*ListInvestigationRulesResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListInvestigationRulesResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest InvestigationRuleList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateInvestigationRuleResponse parses an HTTP response from a CreateInvestigationRuleWithResponse call
-func ParseCreateInvestigationRuleResponse(rsp *http.Response) (*CreateInvestigationRuleResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateInvestigationRuleResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest InvestigationRule
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON201 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteInvestigationRuleResponse parses an HTTP response from a DeleteInvestigationRuleWithResponse call
-func ParseDeleteInvestigationRuleResponse(rsp *http.Response) (*DeleteInvestigationRuleResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteInvestigationRuleResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest InvestigationRule
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetInvestigationRuleResponse parses an HTTP response from a GetInvestigationRuleWithResponse call
-func ParseGetInvestigationRuleResponse(rsp *http.Response) (*GetInvestigationRuleResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetInvestigationRuleResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest InvestigationRule
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParsePatchInvestigationRuleResponse parses an HTTP response from a PatchInvestigationRuleWithResponse call
-func ParsePatchInvestigationRuleResponse(rsp *http.Response) (*PatchInvestigationRuleResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &PatchInvestigationRuleResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest InvestigationRule
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateInvestigationRuleResponse parses an HTTP response from a UpdateInvestigationRuleWithResponse call
-func ParseUpdateInvestigationRuleResponse(rsp *http.Response) (*UpdateInvestigationRuleResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateInvestigationRuleResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest InvestigationRule
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
 
 	}
 
@@ -188446,46 +182518,6 @@ func ParseCreateAlertGroupResponse(rsp *http.Response) (*CreateAlertGroupRespons
 			return nil, err
 		}
 		response.ApplicationvndApiJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateAlertGroupOrderResponse parses an HTTP response from a UpdateAlertGroupOrderWithResponse call
-func ParseUpdateAlertGroupOrderResponse(rsp *http.Response) (*UpdateAlertGroupOrderResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateAlertGroupOrderResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest AlertGroupList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ErrorsList
@@ -192699,13 +186731,6 @@ func ParseUpdateDashboardPanelResponse(rsp *http.Response) (*UpdateDashboardPane
 		}
 		response.ApplicationvndApiJSON200 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON404 = &dest
-
 	}
 
 	return response, nil
@@ -192738,13 +186763,6 @@ func ParseDuplicateDashboardPanelResponse(rsp *http.Response) (*DuplicateDashboa
 			return nil, err
 		}
 		response.ApplicationvndApiJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON404 = &dest
 
 	}
 
@@ -192870,13 +186888,6 @@ func ParseCreateDashboardPanelResponse(rsp *http.Response) (*CreateDashboardPane
 			return nil, err
 		}
 		response.ApplicationvndApiJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON404 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ErrorsList
@@ -193114,58 +187125,6 @@ func ParseCreateEdgeConnectorActionResponse(rsp *http.Response) (*CreateEdgeConn
 	response := &CreateEdgeConnectorActionResponse{
 		Body:         bodyBytes,
 		HTTPResponse: rsp,
-	}
-
-	return response, nil
-}
-
-// ParseCreateEdgeConnectorActionRunResponse parses an HTTP response from a CreateEdgeConnectorActionRunWithResponse call
-func ParseCreateEdgeConnectorActionRunResponse(rsp *http.Response) (*CreateEdgeConnectorActionRunResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateEdgeConnectorActionRunResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
-		var dest EdgeConnectorActionRunResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON202 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetEdgeConnectorActionRunResponse parses an HTTP response from a GetEdgeConnectorActionRunWithResponse call
-func ParseGetEdgeConnectorActionRunResponse(rsp *http.Response) (*GetEdgeConnectorActionRunResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetEdgeConnectorActionRunResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest EdgeConnectorActionRunResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
 	}
 
 	return response, nil
@@ -198145,13 +192104,6 @@ func ParseDeleteIncidentResponse(rsp *http.Response) (*DeleteIncidentResponse, e
 		}
 		response.ApplicationvndApiJSON404 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON409 = &dest
-
 	}
 
 	return response, nil
@@ -199211,6 +193163,220 @@ func ParseCreateIncidentSubStatusResponse(rsp *http.Response) (*CreateIncidentSu
 	return response, nil
 }
 
+// ParseListInvestigationsResponse parses an HTTP response from a ListInvestigationsWithResponse call
+func ParseListInvestigationsResponse(rsp *http.Response) (*ListInvestigationsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ListInvestigationsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest InvestigationList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorsList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorsList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCreateInvestigationResponse parses an HTTP response from a CreateInvestigationWithResponse call
+func ParseCreateInvestigationResponse(rsp *http.Response) (*CreateInvestigationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CreateInvestigationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 202:
+		var dest Investigation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON202 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorsList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorsList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON404 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorsList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
+		var dest ErrorsList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON422 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetInvestigationResponse parses an HTTP response from a GetInvestigationWithResponse call
+func ParseGetInvestigationResponse(rsp *http.Response) (*GetInvestigationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetInvestigationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Investigation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorsList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest ErrorsList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseCancelInvestigationResponse parses an HTTP response from a CancelInvestigationWithResponse call
+func ParseCancelInvestigationResponse(rsp *http.Response) (*CancelInvestigationResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &CancelInvestigationResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest Investigation
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorsList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON403 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ErrorsList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON409 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetInvestigationProgressResponse parses an HTTP response from a GetInvestigationProgressWithResponse call
+func ParseGetInvestigationProgressResponse(rsp *http.Response) (*GetInvestigationProgressResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetInvestigationProgressResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest InvestigationProgress
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest ErrorsList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
+		var dest ErrorsList
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.ApplicationvndApiJSON403 = &dest
+
+	}
+
+	return response, nil
+}
+
 // ParseGetIpAllowlistResponse parses an HTTP response from a GetIpAllowlistWithResponse call
 func ParseGetIpAllowlistResponse(rsp *http.Response) (*GetIpAllowlistResponse, error) {
 	bodyBytes, err := io.ReadAll(rsp.Body)
@@ -199549,13 +193715,6 @@ func ParseUpdateLiveCallRouterResponse(rsp *http.Response) (*UpdateLiveCallRoute
 			return nil, err
 		}
 		response.ApplicationvndApiJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
 
 	}
 
@@ -201575,46 +195734,6 @@ func ParseUpdateIncidentPostmortemResponse(rsp *http.Response) (*UpdateIncidentP
 			return nil, err
 		}
 		response.ApplicationvndApiJSON503 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListIncidentPostMortemCommentsResponse parses an HTTP response from a ListIncidentPostMortemCommentsWithResponse call
-func ParseListIncidentPostMortemCommentsResponse(rsp *http.Response) (*ListIncidentPostMortemCommentsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListIncidentPostMortemCommentsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest IncidentPostMortemCommentList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 502:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON502 = &dest
 
 	}
 
@@ -204278,13 +198397,6 @@ func ParseUpdateSeverityResponse(rsp *http.Response) (*UpdateSeverityResponse, e
 		}
 		response.ApplicationvndApiJSON404 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
-
 	}
 
 	return response, nil
@@ -204633,178 +198745,6 @@ func ParseUpdateIncidentStatusPageResponse(rsp *http.Response) (*UpdateIncidentS
 			return nil, err
 		}
 		response.ApplicationvndApiJSON404 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseListStatusPageSamlConfigurationsResponse parses an HTTP response from a ListStatusPageSamlConfigurationsWithResponse call
-func ParseListStatusPageSamlConfigurationsResponse(rsp *http.Response) (*ListStatusPageSamlConfigurationsResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &ListStatusPageSamlConfigurationsResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest StatusPageSamlConfigurationList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseCreateStatusPageSamlConfigurationResponse parses an HTTP response from a CreateStatusPageSamlConfigurationWithResponse call
-func ParseCreateStatusPageSamlConfigurationResponse(rsp *http.Response) (*CreateStatusPageSamlConfigurationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &CreateStatusPageSamlConfigurationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
-		var dest StatusPageSamlConfigurationResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON201 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 403:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON403 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseDeleteStatusPageSamlConfigurationResponse parses an HTTP response from a DeleteStatusPageSamlConfigurationWithResponse call
-func ParseDeleteStatusPageSamlConfigurationResponse(rsp *http.Response) (*DeleteStatusPageSamlConfigurationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &DeleteStatusPageSamlConfigurationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest StatusPageSamlConfigurationResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseGetStatusPageSamlConfigurationResponse parses an HTTP response from a GetStatusPageSamlConfigurationWithResponse call
-func ParseGetStatusPageSamlConfigurationResponse(rsp *http.Response) (*GetStatusPageSamlConfigurationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &GetStatusPageSamlConfigurationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest StatusPageSamlConfigurationResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON404 = &dest
-
-	}
-
-	return response, nil
-}
-
-// ParseUpdateStatusPageSamlConfigurationResponse parses an HTTP response from a UpdateStatusPageSamlConfigurationWithResponse call
-func ParseUpdateStatusPageSamlConfigurationResponse(rsp *http.Response) (*UpdateStatusPageSamlConfigurationResponse, error) {
-	bodyBytes, err := io.ReadAll(rsp.Body)
-	defer func() { _ = rsp.Body.Close() }()
-	if err != nil {
-		return nil, err
-	}
-
-	response := &UpdateStatusPageSamlConfigurationResponse{
-		Body:         bodyBytes,
-		HTTPResponse: rsp,
-	}
-
-	switch {
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest StatusPageSamlConfigurationResponse
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON200 = &dest
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
 		var dest ErrorsList
@@ -206228,7 +200168,7 @@ func ParseGetUserResponse(rsp *http.Response) (*GetUserResponse, error) {
 
 	switch {
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
-		var dest ScimUserResponse
+		var dest UserResponse
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -207443,13 +201383,6 @@ func ParseUpdateWorkflowTaskResponse(rsp *http.Response) (*UpdateWorkflowTaskRes
 		}
 		response.ApplicationvndApiJSON404 = &dest
 
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
-
 	}
 
 	return response, nil
@@ -207937,13 +201870,6 @@ func ParseCreateWorkflowTaskResponse(rsp *http.Response) (*CreateWorkflowTaskRes
 			return nil, err
 		}
 		response.ApplicationvndApiJSON401 = &dest
-
-	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 422:
-		var dest ErrorsList
-		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
-			return nil, err
-		}
-		response.ApplicationvndApiJSON422 = &dest
 
 	}
 
