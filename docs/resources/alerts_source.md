@@ -118,12 +118,13 @@ resource "rootly_alerts_source" "example" {
 - `source_type` (String) The alert source type. Value must be one of `email`, `app_dynamics`, `catchpoint`, `cloudflare`, `kibana`, `crowdstrike`, `datadog`, `dynatrace`, `alertmanager`, `google_cloud`, `grafana`, `sentry`, `generic_webhook`, `cloud_watch`, `aws_sns`, `checkly`, `azure`, `new_relic`, `splunk`, `chronosphere`, `app_optics`, `bug_snag`, `honeycomb`, `monte_carlo`, `nagios`, `prtg`.
 - `sourceable_attributes` (Block List, Max: 1) Provide additional attributes for generic_webhook alerts source (see [below for nested schema](#nestedblock--sourceable_attributes))
 - `status` (String) The status of the alert source. Value must be one of `connected`, `setup_complete`, `setup_incomplete`.
-- `webhook_endpoint` (String) The webhook URL generated for non-email alert sources
+- `webhook_endpoint` (String) The webhook URL generated for non-email alert sources. When on-call is enabled, it ends in a `/notify/<TYPE>/<ID>` placeholder that must be replaced before use; use `webhook_endpoint_base` for the URL without the placeholder.
 
 ### Read-Only
 
 - `id` (String) The ID of this resource.
 - `secret` (String, Sensitive) The secret used to authenticate non-email alert sources. Stored in Terraform state unless `skip_secret` is set; use the [`rootly_alerts_source_secret`](../ephemeral-resources/alerts_source_secret.md) ephemeral resource to read it without storing it.
+- `webhook_endpoint_base` (String) The webhook URL for non-email alert sources, without a notification target placeholder. Empty for source types that have no incoming webhook endpoint. Requests must still send `secret` as the source's setup instructions describe; CloudWatch and AWS SNS sources take it as a `?secret=` query parameter. To route alerts to a specific target, append `/notify/<type>/<id>` with the type and ID of the service, team, or escalation policy to page.
 
 <a id="nestedblock--alert_source_fields_attributes"></a>
 ### Nested Schema for `alert_source_fields_attributes`

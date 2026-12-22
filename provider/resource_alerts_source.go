@@ -658,7 +658,18 @@ func resourceAlertsSource() *schema.Resource {
 				Sensitive:   false,
 				ForceNew:    false,
 				WriteOnly:   false,
-				Description: "The webhook URL generated for non-email alert sources",
+				Description: "The webhook URL generated for non-email alert sources. When on-call is enabled, it ends in a `/notify/<TYPE>/<ID>` placeholder that must be replaced before use; use `webhook_endpoint_base` for the URL without the placeholder.",
+			},
+
+			"webhook_endpoint_base": &schema.Schema{
+				Type:        schema.TypeString,
+				Computed:    true,
+				Required:    false,
+				Optional:    false,
+				Sensitive:   false,
+				ForceNew:    false,
+				WriteOnly:   false,
+				Description: "The webhook URL for non-email alert sources, without a notification target placeholder. Empty for source types that have no incoming webhook endpoint. Requests must still send `secret` as the source's setup instructions describe; CloudWatch and AWS SNS sources take it as a `?secret=` query parameter. To route alerts to a specific target, append `/notify/<type>/<id>` with the type and ID of the service, team, or escalation policy to page.",
 			},
 		},
 	}
@@ -1001,6 +1012,7 @@ func resourceAlertsSourceRead(ctx context.Context, d *schema.ResourceData, meta 
 	}
 	d.Set("email", item.Email)
 	d.Set("webhook_endpoint", item.WebhookEndpoint)
+	d.Set("webhook_endpoint_base", item.WebhookEndpointBase)
 
 	return nil
 }
