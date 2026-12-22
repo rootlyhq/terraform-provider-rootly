@@ -32,3 +32,15 @@ resource "rootly_form_field" "test" {
 }
 `, name)
 }
+
+func TestResourceFormFieldValueKindAcceptsAPIValues(t *testing.T) {
+	validate := resourceFormField().Schema["value_kind"].ValidateFunc
+	for _, v := range []string{"inherit", "group", "service", "functionality", "user", "catalog_entity", "environment", "cause", "incident_type"} {
+		if _, errs := validate(v, "value_kind"); len(errs) > 0 {
+			t.Errorf("value_kind %q rejected: %v", v, errs)
+		}
+	}
+	if _, errs := validate("bogus", "value_kind"); len(errs) == 0 {
+		t.Error("value_kind \"bogus\" should be rejected")
+	}
+}
