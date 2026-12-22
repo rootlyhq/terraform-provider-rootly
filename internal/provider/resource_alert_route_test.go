@@ -857,9 +857,9 @@ resource "rootly_alert_route" "test" {
 `, name, rules)
 }
 
-// Rules are evaluated in block order. A `position` that disagrees with block
-// order (0-based, or reversed) used to leave a permanent diff.
-func TestAccResourceAlertRoute_RulePositionConverges(t *testing.T) {
+// Rules are evaluated in block order. A `position` the server renumbers (0-based,
+// or with gaps) used to leave a permanent diff.
+func TestAccResourceAlertRoute_rulePositionConverges(t *testing.T) {
 	resName := "rootly_alert_route.test"
 	rName := acctest.RandomWithPrefix("tf-alert-route")
 
@@ -908,9 +908,10 @@ func TestAccResourceAlertRoute_RulePositionConverges(t *testing.T) {
 	orderChecks := []statecheck.StateCheck{
 		statecheck.ExpectKnownValue(resName, tfjsonpath.New("rules").AtSliceIndex(0).AtMapKey("name"), knownvalue.StringExact("alpha")),
 		statecheck.ExpectKnownValue(resName, tfjsonpath.New("rules").AtSliceIndex(1).AtMapKey("name"), knownvalue.StringExact("bravo")),
+		statecheck.ExpectKnownValue(resName, tfjsonpath.New("rules").AtSliceIndex(0).AtMapKey("id"), knownvalue.NotNull()),
 	}
 
-	resource.Test(t, resource.TestCase{
+	resource.ParallelTest(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
 		Steps: []resource.TestStep{
@@ -920,9 +921,14 @@ func TestAccResourceAlertRoute_RulePositionConverges(t *testing.T) {
 				ConfigStateChecks: orderChecks,
 				Check:             testAccCheckAlertRouteRuleOrder(resName, "alpha", "bravo"),
 			},
-			// Numbering that contradicts block order: block order wins.
+			// Numbering that contradicts block order is rejected.
 			{
-				Config:            testAccResourceAlertRouteRulesConfig(rName, rules(2, 1)),
+				Config:      testAccResourceAlertRouteRulesConfig(rName, rules(2, 1)),
+				ExpectError: regexp.MustCompile("Rule positions contradict block order"),
+			},
+			// Numbering with gaps.
+			{
+				Config:            testAccResourceAlertRouteRulesConfig(rName, rules(10, 20)),
 				ConfigStateChecks: orderChecks,
 				Check:             testAccCheckAlertRouteRuleOrder(resName, "alpha", "bravo"),
 			},
@@ -930,93 +936,7 @@ func TestAccResourceAlertRoute_RulePositionConverges(t *testing.T) {
 	})
 }
 
-// Changing one rule must update rules in place, not delete and recreate them.
-func TestAccResourceAlertRoute_RulesUpdatedInPlace(t *testing.T) {
-	t.Skip("Skipped: the API replaces every rule on update even when the request carries each rule's id")
-	resName := "rootly_alert_route.test"
-	rName := acctest.RandomWithPrefix("tf-alert-route")
-
-	rules := func(secondName string) string {
-		return fmt.Sprintf(`
-			rules {
-				name = "alpha"
-
-				destinations {
-					target_type = "EscalationPolicy"
-					target_id   = rootly_escalation_policy.test.id
-				}
-
-				condition_groups {
-					conditions {
-						property_field_condition_type = "is_one_of"
-						property_field_type           = "payload"
-						property_field_name           = "$.team"
-						property_field_values         = ["alpha"]
-					}
-				}
-			}
-
-			rules {
-				name = "%[1]s"
-
-				destinations {
-					target_type = "EscalationPolicy"
-					target_id   = rootly_escalation_policy.test.id
-				}
-
-				condition_groups {
-					conditions {
-						property_field_condition_type = "is_one_of"
-						property_field_type           = "payload"
-						property_field_name           = "$.team"
-						property_field_values         = ["bravo"]
-					}
-				}
-			}
-		`, secondName)
-	}
-
-	var before []string
-
-	resource.Test(t, resource.TestCase{
-		PreCheck:                 func() { testAccPreCheck(t) },
-		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
-		Steps: []resource.TestStep{
-			{
-				Config: testAccResourceAlertRouteRulesConfig(rName, rules("bravo")),
-				Check: func(s *terraform.State) error {
-					ids, err := testAccAlertRouteRuleIDs(s, resName)
-					before = ids
-					return err
-				},
-			},
-			{
-				Config: testAccResourceAlertRouteRulesConfig(rName, rules("bravo-renamed")),
-				ConfigStateChecks: []statecheck.StateCheck{
-					statecheck.ExpectKnownValue(resName, tfjsonpath.New("rules").AtSliceIndex(1).AtMapKey("name"), knownvalue.StringExact("bravo-renamed")),
-				},
-				Check: func(s *terraform.State) error {
-					after, err := testAccAlertRouteRuleIDs(s, resName)
-					if err != nil {
-						return err
-					}
-					if strings.Join(before, ",") != strings.Join(after, ",") {
-						return fmt.Errorf("expected rules to keep their IDs %v, got %v", before, after)
-					}
-					return nil
-				},
-			},
-			{
-				ResourceName:      resName,
-				ImportState:       true,
-				ImportStateVerify: true,
-			},
-		},
-	})
-}
-
 type alertRouteAPIRule struct {
-	ID       string `json:"id"`
 	Name     string `json:"name"`
 	Position int    `json:"position"`
 }
@@ -1049,21 +969,6 @@ func testAccAlertRouteAPIRules(s *terraform.State, resName string) ([]alertRoute
 	rules := body.Data.Attributes.Rules
 	sort.Slice(rules, func(i, j int) bool { return rules[i].Position < rules[j].Position })
 	return rules, nil
-}
-
-func testAccAlertRouteRuleIDs(s *terraform.State, resName string) ([]string, error) {
-	rules, err := testAccAlertRouteAPIRules(s, resName)
-	if err != nil {
-		return nil, err
-	}
-	ids := make([]string, len(rules))
-	for i, r := range rules {
-		if r.ID == "" {
-			return nil, fmt.Errorf("API returned rule %q without an id", r.Name)
-		}
-		ids[i] = r.ID
-	}
-	return ids, nil
 }
 
 func testAccCheckAlertRouteRuleOrder(resName string, names ...string) resource.TestCheckFunc {

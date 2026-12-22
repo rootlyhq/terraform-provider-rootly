@@ -89,6 +89,7 @@ func resourceAlertRoute() *schema.Resource {
 				}
 			},
 			validateAlertRouteDestinationFields,
+			validateAlertRouteRulePositions,
 		},
 		Schema: map[string]*schema.Schema{
 
@@ -181,7 +182,7 @@ func resourceAlertRoute() *schema.Resource {
 							Sensitive:  false,
 							ForceNew:   false,
 							WriteOnly:  false,
-							Deprecated: "Ignored: rules are evaluated in the order of the `rules` blocks, with the fallback rule last. Remove this attribute.",
+							Deprecated: "Rules are evaluated in the order of the `rules` blocks, with the fallback rule last. Remove this attribute.",
 							// The provider derives position from block order, so a configured value never applies.
 							DiffSuppressFunc: diffsuppressfunc.Skip,
 							Description:      "The 1-based position of the alert routing rule in evaluation order, derived from the order of the `rules` blocks",
@@ -769,6 +770,36 @@ func alertRouteDestinationFieldIsSet(value cty.Value) bool {
 	}
 }
 
+// validateAlertRouteRulePositions rejects positions that contradict block order.
+// Block order wins, so accepting them would silently change which rule pages first.
+func validateAlertRouteRulePositions(_ context.Context, req schema.ValidateResourceConfigFuncRequest, resp *schema.ValidateResourceConfigFuncResponse) {
+	rules := req.RawConfig.GetAttr("rules")
+	if !rules.IsKnown() || rules.IsNull() {
+		return
+	}
+
+	previous := cty.NullVal(cty.Number)
+	for i, rule := range rules.AsValueSlice() {
+		position, fallback := rule.GetAttr("position"), rule.GetAttr("fallback_rule")
+		if !position.IsKnown() || position.IsNull() || !fallback.IsKnown() || (!fallback.IsNull() && fallback.True()) {
+			continue
+		}
+		if !previous.IsNull() && position.LessThan(previous).True() {
+			resp.Diagnostics = append(resp.Diagnostics, diag.Diagnostic{
+				Severity: diag.Error,
+				Summary:  "Rule positions contradict block order",
+				Detail:   "Rules are evaluated in the order of the `rules` blocks, but this rule's `position` is lower than that of an earlier block. Put the `rules` blocks in the order you want them evaluated, then remove `position`.",
+				AttributePath: cty.Path{
+					cty.GetAttrStep{Name: "rules"},
+					cty.IndexStep{Key: cty.NumberIntVal(int64(i))},
+					cty.GetAttrStep{Name: "position"},
+				},
+			})
+		}
+		previous = position
+	}
+}
+
 // alertRouteConditionNullableFields are optional condition attributes that are
 // sent as null when blank, so removing them from config clears them server-side.
 var alertRouteConditionNullableFields = []string{
@@ -786,10 +817,8 @@ func expandAlertRouteRules(rules []interface{}) []interface{} {
 		}
 		// Block order is evaluation order; the server renumbers from 1 and keeps the fallback rule last.
 		ruleMap["position"] = i + 1
-		// Sending the ID makes the server update the rule in place instead of replacing every rule.
-		if id, _ := ruleMap["id"].(string); id == "" {
-			delete(ruleMap, "id")
-		}
+		// State matches IDs to blocks by index, so after an insert or reorder an ID can belong to another rule.
+		delete(ruleMap, "id")
 		ruleMap["destinations"] = expandAlertRouteDestinations(ruleMap["destinations"])
 		if len(alertRouteList(ruleMap["alerts_source_ids"])) == 0 {
 			delete(ruleMap, "alerts_source_ids")

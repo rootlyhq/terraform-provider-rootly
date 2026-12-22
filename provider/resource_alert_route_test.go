@@ -1,10 +1,12 @@
 package provider
 
 import (
+	"context"
 	"fmt"
 	"regexp"
 	"testing"
 
+	"github.com/hashicorp/go-cty/cty"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/acctest"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
@@ -910,6 +912,61 @@ func TestSuppressFallbackRuleDiff(t *testing.T) {
 	} {
 		if got := suppressFallbackRuleDiff(k, "old", "new", d); got != want {
 			t.Errorf("%s: got %v, want %v", k, got, want)
+		}
+	}
+}
+
+func TestValidateAlertRouteRulePositions(t *testing.T) {
+	null := cty.NullVal(cty.Number)
+	unknown := cty.UnknownVal(cty.Number)
+	n := cty.NumberIntVal
+
+	for name, tc := range map[string]struct {
+		positions []cty.Value
+		fallback  int // index of the fallback rule, -1 for none
+		wantErrs  int
+	}{
+		"zero-based":              {[]cty.Value{n(0), n(1)}, -1, 0},
+		"gaps":                    {[]cty.Value{n(10), n(20)}, -1, 0},
+		"equal":                   {[]cty.Value{n(1), n(1)}, -1, 0},
+		"unset":                   {[]cty.Value{null, null}, -1, 0},
+		"unknown":                 {[]cty.Value{n(2), unknown}, -1, 0},
+		"reversed":                {[]cty.Value{n(2), n(1)}, -1, 1},
+		"reversed around unset":   {[]cty.Value{n(2), null, n(1)}, -1, 1},
+		"fallback position first": {[]cty.Value{n(5), n(1)}, 0, 0},
+	} {
+		t.Run(name, func(t *testing.T) {
+			rules := make([]cty.Value, len(tc.positions))
+			for i, position := range tc.positions {
+				rules[i] = cty.ObjectVal(map[string]cty.Value{
+					"position":      position,
+					"fallback_rule": cty.BoolVal(i == tc.fallback),
+				})
+			}
+			req := schema.ValidateResourceConfigFuncRequest{
+				RawConfig: cty.ObjectVal(map[string]cty.Value{"rules": cty.ListVal(rules)}),
+			}
+			resp := &schema.ValidateResourceConfigFuncResponse{}
+			validateAlertRouteRulePositions(context.Background(), req, resp)
+			if len(resp.Diagnostics) != tc.wantErrs {
+				t.Fatalf("got %d diagnostics, want %d: %v", len(resp.Diagnostics), tc.wantErrs, resp.Diagnostics)
+			}
+		})
+	}
+}
+
+func TestExpandAlertRouteRules_positionAndID(t *testing.T) {
+	rules := expandAlertRouteRules([]interface{}{
+		map[string]interface{}{"id": "a", "position": 7},
+		map[string]interface{}{"id": "b", "position": 3},
+	})
+	for i, rule := range rules {
+		ruleMap := rule.(map[string]interface{})
+		if ruleMap["position"] != i+1 {
+			t.Errorf("rule %d: got position %v, want %d", i, ruleMap["position"], i+1)
+		}
+		if _, ok := ruleMap["id"]; ok {
+			t.Errorf("rule %d: id must not be sent", i)
 		}
 	}
 }
