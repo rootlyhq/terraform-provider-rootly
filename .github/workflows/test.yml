@@ -15,6 +15,9 @@ on:
       - master
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   # ensure the code builds...
   build:
@@ -49,7 +52,7 @@ jobs:
 
     - name: Canvas regression tests
       run: |
-        go test ./internal/sdkutils ./provider -run '^(TestProvider$|TestWorkflowTaskSlackCanvas|TestWorkflowTaskObjects|TestCatalogExternalID|TestAlertGroupIdsInEvaluationOrder|TestAlertGroupOrder)'
+        go test ./internal/sdkutils ./provider -run '^(TestProvider$|TestWorkflowTaskSlackCanvas|TestWorkflowTaskObjects|TestCatalogExternalID|TestAlertGroupIdsInEvaluationOrder|TestAlertGroupOrder|TestAlertGroupTarget|TestAlertGroupUpdate)'
         node --test tools/*.test.js
 
   lint:

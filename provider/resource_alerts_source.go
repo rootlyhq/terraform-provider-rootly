@@ -26,6 +26,7 @@ func resourceAlertsSource() *schema.Resource {
 		Importer: &schema.ResourceImporter{
 			StateContext: schema.ImportStatePassthroughContext,
 		},
+		CustomizeDiff: validateAlertsSourceAutoResolve,
 		Schema: map[string]*schema.Schema{
 
 			"name": &schema.Schema{
@@ -60,6 +61,17 @@ func resourceAlertsSource() *schema.Resource {
 				ForceNew:    false,
 				WriteOnly:   false,
 				Description: "ID for the default alert urgency assigned to this alert source",
+			},
+
+			"auto_resolve": &schema.Schema{
+				Type:        schema.TypeBool,
+				Computed:    true,
+				Required:    false,
+				Optional:    true,
+				Sensitive:   false,
+				ForceNew:    false,
+				WriteOnly:   false,
+				Description: "CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable_attributes.auto_resolve instead.",
 			},
 
 			"deduplicate_alerts_by_key": &schema.Schema{
@@ -618,7 +630,13 @@ func resourceAlertsSource() *schema.Resource {
 				Sensitive:   true,
 				ForceNew:    false,
 				WriteOnly:   false,
-				Description: "The secret used to authenticate non-email alert sources",
+				Description: "The secret used to authenticate non-email alert sources. Stored in Terraform state unless `skip_secret` is set; use the [`rootly_alerts_source_secret`](../ephemeral-resources/alerts_source_secret.md) ephemeral resource to read it without storing it.",
+			},
+
+			"skip_secret": &schema.Schema{
+				Type:        schema.TypeBool,
+				Optional:    true,
+				Description: "When `true`, `secret` is not stored in Terraform state and is left as an empty string. Read it with the [`rootly_alerts_source_secret`](../ephemeral-resources/alerts_source_secret.md) ephemeral resource instead. Defaults to `false`.",
 			},
 
 			"email": &schema.Schema{
@@ -691,6 +709,9 @@ func resourceAlertsSourceCreate(ctx context.Context, d *schema.ResourceData, met
 	}
 	if value, ok := d.GetOkExists("deduplicate_alerts_by_key"); ok {
 		s.DeduplicateAlertsByKey = tools.Bool(value.(bool))
+	}
+	if value, ok := d.GetOkExists("auto_resolve"); ok {
+		s.AutoResolve = tools.Bool(value.(bool))
 	}
 	if value, ok := d.GetOkExists("deduplication_key_kind"); ok {
 		s.DeduplicationKeyKind = value.(string)
@@ -779,6 +800,7 @@ func resourceAlertsSourceRead(ctx context.Context, d *schema.ResourceData, meta 
 	d.Set("source_type", item.SourceType)
 	d.Set("alert_urgency_id", item.AlertUrgencyId)
 	d.Set("deduplicate_alerts_by_key", item.DeduplicateAlertsByKey)
+	d.Set("auto_resolve", item.AutoResolve == nil || *item.AutoResolve)
 	d.Set("deduplication_key_kind", item.DeduplicationKeyKind)
 	d.Set("deduplication_key_path", item.DeduplicationKeyPath)
 	d.Set("deduplication_key_regexp", item.DeduplicationKeyRegexp)
@@ -971,7 +993,12 @@ func resourceAlertsSourceRead(ctx context.Context, d *schema.ResourceData, meta 
 	}
 
 	d.Set("status", item.Status)
-	d.Set("secret", item.Secret)
+	// Zero value keeps the secret, so existing and imported state behave as before.
+	if d.Get("skip_secret").(bool) {
+		d.Set("secret", nil)
+	} else {
+		d.Set("secret", item.Secret)
+	}
 	d.Set("email", item.Email)
 	d.Set("webhook_endpoint", item.WebhookEndpoint)
 
@@ -995,6 +1022,9 @@ func resourceAlertsSourceUpdate(ctx context.Context, d *schema.ResourceData, met
 	}
 	if d.HasChange("deduplicate_alerts_by_key") {
 		s.DeduplicateAlertsByKey = tools.Bool(d.Get("deduplicate_alerts_by_key").(bool))
+	}
+	if d.HasChange("auto_resolve") {
+		s.AutoResolve = tools.Bool(d.Get("auto_resolve").(bool))
 	}
 	if d.HasChange("deduplication_key_kind") {
 		s.DeduplicationKeyKind = d.Get("deduplication_key_kind").(string)
@@ -1067,9 +1097,12 @@ func resourceAlertsSourceUpdate(ctx context.Context, d *schema.ResourceData, met
 		s.WebhookEndpoint = d.Get("webhook_endpoint").(string)
 	}
 
-	_, err := c.UpdateAlertsSource(d.Id(), s)
-	if err != nil {
-		return diag.Errorf("Error updating alerts_source: %s", err.Error())
+	// skip_secret is Terraform-only; skip the API call when it is the only change.
+	if d.HasChangesExcept("skip_secret") {
+		_, err := c.UpdateAlertsSource(d.Id(), s)
+		if err != nil {
+			return diag.Errorf("Error updating alerts_source: %s", err.Error())
+		}
 	}
 
 	return resourceAlertsSourceRead(ctx, d, meta)
@@ -1093,5 +1126,20 @@ func resourceAlertsSourceDelete(ctx context.Context, d *schema.ResourceData, met
 
 	d.SetId("")
 
+	return nil
+}
+
+func validateAlertsSourceAutoResolve(_ context.Context, d *schema.ResourceDiff, _ interface{}) error {
+	config := d.GetRawConfig()
+	if config.IsNull() || !d.NewValueKnown("source_type") {
+		return nil
+	}
+	autoResolve := config.GetAttr("auto_resolve")
+	if autoResolve.IsNull() || !autoResolve.IsKnown() || autoResolve.True() {
+		return nil
+	}
+	if sourceType := d.Get("source_type").(string); sourceType != "cloud_watch" {
+		return fmt.Errorf("auto_resolve can only be set to false on cloud_watch alert sources, not %s", sourceType)
+	}
 	return nil
 }
