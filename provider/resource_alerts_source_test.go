@@ -55,6 +55,7 @@ func TestAccResourceAlertsSource_GenericWebhook(t *testing.T) {
 					resource.TestCheckResourceAttrSet(resName, "id"),
 					resource.TestCheckResourceAttrSet(resName, "secret"),
 					resource.TestCheckResourceAttrSet(resName, "webhook_endpoint"),
+					resource.TestCheckResourceAttrSet(resName, "webhook_endpoint_base"),
 				),
 			},
 			{
