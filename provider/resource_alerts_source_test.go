@@ -177,7 +177,10 @@ func TestAccResourceAlertsSource_GenericWebhookAutoResolve(t *testing.T) {
 	})
 }
 
-func TestAccResourceAlertsSource_AutoResolveOffRejectedForOtherSources(t *testing.T) {
+func TestAccResourceAlertsSource_DatadogAutoResolve(t *testing.T) {
+	resName := "rootly_alerts_source.test"
+	alertsSourceName := acctest.RandomWithPrefix("tf-alerts-source")
+
 	resource.ParallelTest(t, resource.TestCase{
 		PreCheck: func() {
 			testAccPreCheck(t)
@@ -185,9 +188,28 @@ func TestAccResourceAlertsSource_AutoResolveOffRejectedForOtherSources(t *testin
 		ProviderFactories: providerFactories,
 		Steps: []resource.TestStep{
 			{
-				Config:      testAccResourceAlertsSourceConfigWithAutoResolve(acctest.RandomWithPrefix("tf-alerts-source"), "datadog", false),
+				Config: testAccResourceAlertsSourceConfigWithAutoResolve(alertsSourceName, "datadog", false),
+				Check:  resource.TestCheckResourceAttr(resName, "auto_resolve", "false"),
+			},
+			{
+				Config: testAccResourceAlertsSourceConfigWithAutoResolve(alertsSourceName, "datadog", true),
+				Check:  resource.TestCheckResourceAttr(resName, "auto_resolve", "true"),
+			},
+		},
+	})
+}
+
+func TestAccResourceAlertsSource_AutoResolveOffRejectedForNeverResolvingSources(t *testing.T) {
+	resource.ParallelTest(t, resource.TestCase{
+		PreCheck: func() {
+			testAccPreCheck(t)
+		},
+		ProviderFactories: providerFactories,
+		Steps: []resource.TestStep{
+			{
+				Config:      testAccResourceAlertsSourceConfigWithAutoResolve(acctest.RandomWithPrefix("tf-alerts-source"), "splunk", false),
 				PlanOnly:    true,
-				ExpectError: regexp.MustCompile(`auto_resolve can only be set to false on cloud_watch and generic_webhook alert sources`),
+				ExpectError: regexp.MustCompile(`auto_resolve cannot be set to false on splunk alert sources`),
 			},
 		},
 	})
