@@ -71,7 +71,7 @@ func resourceAlertsSource() *schema.Resource {
 				Sensitive:   false,
 				ForceNew:    false,
 				WriteOnly:   false,
-				Description: "CloudWatch and generic_webhook sources only. Set to false to keep alerts open. For CloudWatch, Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. For generic_webhook, Rootly adds each payload that matches the resolve condition to the open alert's timeline instead of resolving it. Defaults to true.",
+				Description: "Set to false to keep alerts open when the source sends a resolve. Rootly then adds the resolve to the open alert's timeline instead of resolving it. For CloudWatch, Rootly also adds each repeat ALARM. Not supported on splunk, app_dynamics, app_optics, bug_snag, catchpoint, honeycomb, monte_carlo, nagios and prtg sources, which never send a resolve. Defaults to true.",
 			},
 
 			"deduplicate_alerts_by_key": &schema.Schema{
@@ -1116,6 +1116,18 @@ func resourceAlertsSourceDelete(ctx context.Context, d *schema.ResourceData, met
 	return nil
 }
 
+var neverResolvingSourceTypes = map[string]bool{
+	"app_dynamics": true,
+	"app_optics":   true,
+	"bug_snag":     true,
+	"catchpoint":   true,
+	"honeycomb":    true,
+	"monte_carlo":  true,
+	"nagios":       true,
+	"prtg":         true,
+	"splunk":       true,
+}
+
 func validateAlertsSourceAutoResolve(_ context.Context, d *schema.ResourceDiff, _ interface{}) error {
 	config := d.GetRawConfig()
 	if config.IsNull() || !d.NewValueKnown("source_type") {
@@ -1125,8 +1137,8 @@ func validateAlertsSourceAutoResolve(_ context.Context, d *schema.ResourceDiff, 
 	if autoResolve.IsNull() || !autoResolve.IsKnown() || autoResolve.True() {
 		return nil
 	}
-	if sourceType := d.Get("source_type").(string); sourceType != "cloud_watch" && sourceType != "generic_webhook" {
-		return fmt.Errorf("auto_resolve can only be set to false on cloud_watch and generic_webhook alert sources, not %s", sourceType)
+	if sourceType := d.Get("source_type").(string); neverResolvingSourceTypes[sourceType] {
+		return fmt.Errorf("auto_resolve cannot be set to false on %s alert sources, which never send a resolve", sourceType)
 	}
 	return nil
 }
