@@ -1,6 +1,6 @@
 module github.com/rootlyhq/terraform-provider-rootly/v5
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/buxizhizhoum/inflection v1.0.4
