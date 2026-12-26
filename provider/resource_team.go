@@ -4,10 +4,13 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
+	"time"
 
 	"github.com/hashicorp/go-cty/cty"
 	"github.com/hashicorp/terraform-plugin-log/tflog"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/diag"
+	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/retry"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/schema"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/validation"
 	"github.com/rootlyhq/terraform-provider-rootly/v5/client"
@@ -897,7 +900,16 @@ func resourceTeamDelete(ctx context.Context, d *schema.ResourceData, meta interf
 	c := meta.(*client.Client)
 	tflog.Trace(ctx, fmt.Sprintf("Deleting Team: %s", d.Id()))
 
-	err := c.DeleteTeam(d.Id())
+	err := retry.RetryContext(ctx, 2*time.Minute, func() *retry.RetryError {
+		err := c.DeleteTeam(d.Id())
+		if err == nil {
+			return nil
+		}
+		if strings.Contains(err.Error(), "dependent alert routing rule targets exist") || strings.Contains(err.Error(), "dependent dynamic destination fallbacks exist") {
+			return retry.RetryableError(err)
+		}
+		return retry.NonRetryableError(err)
+	})
 	if err != nil {
 		// In the case of a NotFoundError, it means the resource may have been removed upstream.
 		// We just remove it from the state.
