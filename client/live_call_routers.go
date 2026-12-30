@@ -31,6 +31,7 @@ type LiveCallRouter struct {
 	InformationalNotificationMessage    string                 `jsonapi:"attr,informational_notification_message,omitempty"`
 	AlertUrgencyId                      string                 `jsonapi:"attr,alert_urgency_id,omitempty"`
 	CallingTreePrompt                   string                 `jsonapi:"attr,calling_tree_prompt,omitempty"`
+	VoiceLanguage                       string                 `jsonapi:"attr,voice_language,omitempty"`
 	PagingTargets                       []interface{}          `jsonapi:"attr,paging_targets,omitempty"`
 	EscalationPolicyTriggerParams       map[string]interface{} `jsonapi:"attr,escalation_policy_trigger_params,omitempty"`
 }
