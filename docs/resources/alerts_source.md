@@ -105,7 +105,7 @@ resource "rootly_alerts_source" "example" {
 - `alert_template_attributes` (Block List, Max: 1) Note that when alert fields are enabled at the team level, alert template attributes cannot be provided. Use `alert_source_fields_attributes` instead. (see [below for nested schema](#nestedblock--alert_template_attributes))
 - `alert_urgency_id` (String) ID for the default alert urgency assigned to this alert source
 - `attach_owner_groups_to_alerts` (Boolean) Whether to attach the alert source's owning teams to its alerts. Attached teams are not paged.
-- `auto_resolve` (Boolean) CloudWatch sources only. Set to false to keep alerts open when the alarm returns to OK. Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. Defaults to true. Generic webhook sources use sourceable_attributes.auto_resolve instead.
+- `auto_resolve` (Boolean) CloudWatch and generic_webhook sources only. Set to false to keep alerts open. For CloudWatch, Rootly then adds each OK and repeat ALARM to the open alert's timeline instead of resolving it. For generic_webhook, Rootly adds each payload that matches the resolve condition to the open alert's timeline instead of resolving it. Defaults to true.
 - `deduplicate_alerts_by_key` (Boolean) Toggle alert deduplication using deduplication key. If enabled, deduplication_key_kind and deduplication_key_path are required.. Value must be one of true or false
 - `deduplication_key_kind` (String) Kind of deduplication key.. Value must be one of `payload`.
 - `deduplication_key_path` (String) Path to deduplication key. This is a JSON Path to extract the deduplication key from the request body.
@@ -196,7 +196,7 @@ Optional:
 Optional:
 
 - `accept_threaded_emails` (Boolean) Set this to false to reject threaded emails. Value must be one of true or false
-- `auto_resolve` (Boolean) Set this to true to auto-resolve alerts based on field_mappings_attributes conditions. Value must be one of true or false
+- `auto_resolve` (Boolean, Deprecated) Set this to true to auto-resolve alerts based on field_mappings_attributes conditions. Value must be one of true or false
 - `field_mappings_attributes` (Block List) Specify rules to auto resolve alerts (see [below for nested schema](#nestedblock--sourceable_attributes--field_mappings_attributes))
 - `resolve_state` (String) This value is matched with the value extracted from alerts payload using JSON path in field_mappings_attributes
 
